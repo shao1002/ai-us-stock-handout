@@ -1,0 +1,1153 @@
+<!doctype html><html lang="zh-Hant-TW" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 4 章　用 AI 做出第一支投資工具｜講義</title><style>
+:root{color-scheme:light;--bg:#f6f1e7;--panel:#fffdf8;--ink:#2a2723;--muted:#6b6257;--line:#e6dccb;--accent:#ae4823;--rust:#c2562b;--accent-soft:#fbe8dd;--teal:#1f6f6b;--teal-soft:#e0f0ee;--hl:#ffe49a;--warn:#a3381b;--warn-soft:#fdebe4;--tip:#705600;--tip-soft:#fff5cf;--ok:#17683a;--ok-soft:#e7f5ec;--bad:#a32b23;--bad-soft:#fcebe8;--code:#eee8dd;--dot:rgba(120,100,70,.10)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1c1a;--panel:#272723;--ink:#f3eee5;--muted:#c4bbae;--line:#555046;--accent:#ffb18b;--rust:#e78b60;--accent-soft:#483024;--teal:#91d6ce;--teal-soft:#233c39;--hl:#645121;--warn:#ffb39e;--warn-soft:#472d26;--tip:#f4d77d;--tip-soft:#3e3722;--ok:#9de0b5;--ok-soft:#243d2d;--bad:#ffb8ad;--bad-soft:#4a2b28;--code:#3c3932;--dot:rgba(225,204,173,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:136px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;overflow-wrap:anywhere}
+.num,.badge,.qn,.ol,.score,.counter{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-height:44px;max-width:100%;touch-action:manipulation}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:var(--code);padding:.1em .3em;border-radius:4px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;padding:8px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.course{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-short{display:none}
+.top button{flex:none;border-radius:999px;font-size:14px;white-space:nowrap}
+#toc-toggle{border-color:var(--teal);color:var(--teal);font-weight:700}
+.prog{position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--rust);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.wrap{max-width:920px;margin:auto}
+main{padding:18px 34px 90px;min-width:0}
+.hero{margin:16px 0 24px;padding:26px 34px 32px;border:1px solid #214f4a;border-radius:14px;
+ color:#fdf8ec;background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff0b 39px 40px),#173f3c;
+ box-shadow:inset 0 -4px 0 #d39068}
+h1{margin:0;font-size:clamp(25px,3.5vw,37px);line-height:1.38;min-width:0}
+.chapter-kicker{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;color:#c2e4dc;margin-bottom:6px}
+.chapter-title{display:block}
+.chapter+.chapter{margin-top:70px;border-top:1px solid var(--line);padding-top:22px}
+.sec,.sub{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:20px 0;box-shadow:0 3px 0 var(--line);min-width:0}
+.sec::before,.sub::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:6px;border-radius:0 6px 6px 0;background:var(--rust)}
+summary{list-style:none;cursor:pointer;min-height:44px;position:relative}
+summary::-webkit-details-marker{display:none}
+.sec>summary,.sub>summary{display:flex;align-items:center;gap:10px;padding:17px 23px 10px 26px}
+.sec>summary::after,.sub>summary::after{content:"＋";color:var(--muted);margin-left:auto;flex:none;font-size:18px}
+.sec[open]>summary::after,.sub[open]>summary::after{content:"−"}
+h2,h3{margin:0;font-size:19px;line-height:1.65;min-width:0}
+h3{display:flex;align-items:flex-start;gap:10px;font-size:18px}
+h3>span:last-child{min-width:0}
+.db h4{margin:26px 0 6px;font-size:17px;line-height:1.6;color:var(--accent);display:flex;align-items:center;gap:10px}
+.db h4::after{content:"";flex:1;min-width:20px;border-top:1px dashed var(--line)}
+.badge{background:var(--rust);color:#fff;border-radius:8px;padding:1px 9px;white-space:nowrap;font-size:16px;line-height:1.85;flex:none}
+:root[data-theme="dark"] .badge{color:#211c18}
+.db{padding:0 22px 18px 26px;min-width:0}
+.db p{margin:10px 0}
+.db ul,.db ol{padding-left:1.35em;margin:8px 0}
+.db li{margin:10px 0}
+.db img{display:block;max-width:100%;height:auto;margin:10px 0;border:1px solid var(--line,#ccc);border-radius:8px}
+.key-lead>strong:first-child{color:var(--teal)}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.box{border-radius:10px;padding:10px 15px;margin:16px 0;border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box.warn .box-label{color:var(--warn)}
+.box.tip{background:var(--tip-soft);border-color:var(--tip)}
+.box.tip .box-label{color:var(--tip)}
+.box .box-label{font-weight:700;margin:0}
+.box p:last-child{margin-bottom:0}
+.outcomes{border:0;background:none;box-shadow:none;margin:0 0 22px}
+.outcomes::before{display:none}
+.outcomes>summary{padding:0 0 10px;min-height:44px}
+.outcomes>summary h2{font-size:16px;font-weight:400;color:var(--muted)}
+.outcomes>.db{padding:0}
+.outcomes .got{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:result}
+.got>li{margin:0;padding:16px 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 0 var(--line);font-size:16px;line-height:1.8;counter-increment:result}
+.got>li::before{content:"0" counter(result);display:block;color:var(--accent);font:700 16px Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.got strong{color:var(--teal);font-weight:700}
+.chips{position:sticky;top:61px;z-index:15;display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:22px -34px;padding:8px 34px;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel);text-decoration:none;font-size:14px}
+.chips a:hover,.chips a[aria-current]{background:var(--teal);border-color:var(--teal);color:var(--panel)}
+:root[data-theme="dark"] .chips a[aria-current],:root[data-theme="dark"] .chips a:hover{color:var(--bg)}
+.sec:has(>.db>.route){background:none;border:0;box-shadow:none}
+.sec:has(>.db>.route)::before{display:none}
+.sec:has(>.db>.route)>.db{padding:0}
+.sec:has(>.db>.route)>summary{padding-left:0}
+.route{position:relative;margin-left:26px}
+.route::before{content:"";position:absolute;left:-17px;top:20px;bottom:24px;width:2px;background:var(--line)}
+.route-node{position:absolute;left:-28px;top:24px;width:23px;height:23px;border-radius:50%;border:2px solid var(--teal);background:var(--bg);color:var(--teal);font-size:13px;line-height:19px;text-align:center}
+.done .route-node{background:var(--teal);color:var(--panel)}
+.done .route-node::after{content:"✓"}
+.read-mark{display:none;font-weight:700;color:var(--teal);flex:none}
+.tw{margin:16px 0;max-width:100%}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.75}
+th,td{border:1px solid var(--line);padding:11px 12px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th{background:var(--bg);font-weight:700}
+.comparison th:not(:first-child),.comparison td:not(:first-child){background:var(--teal-soft)}
+.comparison th:first-child,.comparison td:first-child{width:34%}
+.comparison th:nth-child(3),.comparison td:nth-child(3){background:var(--accent-soft)}
+.gloss-all{margin:2px 0 8px;color:var(--teal);border-color:var(--teal)}
+.gl-table.enhanced{display:block}
+.gl-table.enhanced thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gl-table.enhanced tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.gl-table.enhanced tr{display:block;border:1px solid var(--line);background:var(--accent-soft);border-radius:12px;min-width:0;overflow:hidden}
+.gl-table.enhanced td{display:block;padding:0;border:0;width:auto}
+.term-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:100px;background:none;border:0;border-radius:0;padding:14px;text-align:left;font-weight:700;line-height:1.65}
+.term-toggle::after{content:"＋";color:var(--accent);flex:none}
+.term-toggle:focus-visible{outline-offset:-4px}
+.term-toggle[aria-expanded="true"]::after{content:"−"}
+.gl-table.enhanced .definition{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease;background:var(--panel)}
+.gl-table.enhanced .definition>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .24s}
+.definition>div>div{padding:12px 14px}
+.gl-table.enhanced .revealed .definition{grid-template-rows:1fr}
+.gl-table.enhanced .revealed .definition>div{visibility:visible}
+.counter,.score{display:block;width:fit-content;background:var(--teal-soft);color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:16px;font-weight:700;margin:4px 0 14px}
+.quizsec>.db>.score{position:sticky;top:72px;z-index:2}
+li.chk{list-style:none;margin-left:-1.35em;border-bottom:1px dashed var(--line)}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 4px;min-height:44px;cursor:pointer}
+.chk input{appearance:none;width:24px;height:24px;border:2px solid var(--teal);border-radius:6px;flex:none;margin:3px 0 0;background:var(--panel);display:grid;place-content:center}
+.chk input:checked{background:var(--teal)}
+.chk input:checked::after{content:"✓";color:var(--panel);font-size:18px;line-height:1}
+.chk input:checked+span{color:var(--muted)}
+.faq ul{list-style:none;padding:0}
+.faq li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.faq li>strong:first-child{flex:none;background:var(--teal-soft);border-radius:7px;color:var(--teal);padding:1px 8px;font-size:15px;white-space:nowrap}
+.fqs{display:grid;gap:10px;margin:12px 0}
+.fq{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
+.fq[open]{border-color:var(--teal);background:var(--panel)}
+.fq>summary{display:flex;align-items:baseline;gap:12px;padding:11px 14px;font-weight:700;line-height:1.7}
+.fq>summary::after{content:"＋";color:var(--accent);margin-left:auto;flex:none;font-size:18px}
+.fq[open]>summary::after{content:"−"}
+.fq-n{flex:none;background:var(--teal-soft);border-radius:7px;color:var(--teal);padding:1px 8px;font-size:15px;white-space:nowrap}
+.fq-q{min-width:0}
+.fq-a{padding:2px 16px 10px;border-top:1px dashed var(--line)}
+.faq .fq-a ul,.faq .fq-a ol{padding-left:1.35em}
+.faq .fq-a ul{list-style:disc}
+.faq .fq-a li{display:list-item;padding:0;border:0;margin:6px 0}
+.faq .fq-a li>strong:first-child{display:inline;background:none;padding:0;font-size:inherit;white-space:normal}
+.quiz{border:2px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:var(--bg)}
+.qq{font-weight:700}
+.qn{display:inline-block;margin-right:10px;color:var(--accent);font-size:18px}
+ol.opts{list-style:none;padding:0;margin:14px 0 0}
+.opts li{margin:8px 0}
+.opt{display:flex;gap:12px;width:100%;text-align:left;align-items:baseline;background:var(--panel);padding:10px 12px;line-height:1.7}
+.ol{color:var(--accent);font-weight:700;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.ok .ol{color:var(--ok)}.opt.bad .ol{color:var(--bad)}
+.fb{font-weight:700}.fb:empty{display:none}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.ans>summary{color:var(--teal);padding:8px 0;min-height:44px}
+@media screen{.js .quiz:not(.answered) .ans{display:none}}.js .quiz .ans>summary{display:none}
+.opt.right{border-color:var(--ok);border-style:dashed}
+.toc{position:fixed;z-index:25;top:74px;right:max(16px,calc((100vw - 920px)/2));width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 94px);overflow:auto;padding:14px 18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 8px 30px #0002;overscroll-behavior:contain}
+.toc[hidden]{display:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toc-search{display:grid;gap:4px;margin:10px 0 12px}
+.toc-search label{font-size:14px;font-weight:700;color:var(--teal)}
+.toc-search input{min-width:0;width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.toc-search input::placeholder{color:var(--muted)}
+.toc-status{margin:4px 0;color:var(--muted);font-size:14px}
+.toc-status:empty{display:none}
+.toc ol{list-style:none;margin:4px 0;padding:0}
+.toc ol ol{padding-left:12px}
+.toc a{display:flex;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px;line-height:1.6}
+.tc>a{font-weight:700;color:var(--accent)}
+.toc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.zoom-shot{display:block;width:fit-content;max-width:100%;margin:10px 0;padding:0;border:0;background:transparent;text-align:left;color:var(--teal);font-size:14px}
+.zoom-shot img{margin:0 0 4px}
+.shot-dialog{width:min(1240px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.shot-dialog::backdrop{background:#091a19d9}
+.shot-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:15px}
+.shot-head button{flex:none}
+.shot-body{overflow:auto}
+.shot-dialog img{display:block;width:auto;max-width:none;height:auto}
+.js-only{display:none}.js .js-only{display:block}.js .toc-tools{display:flex}
+.codebox{position:relative;margin:14px 0}
+.codebox pre{margin:0;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.7}
+.js .codebox pre{padding-right:96px}
+.codebox pre code{background:none;padding:0;border-radius:0;font-size:.9em;white-space:inherit}
+.codebox:not(.promptbox){background:var(--code);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.codebox:not(.promptbox) pre{background:none;border:0}
+.js .codebox .copy{position:absolute;top:10.5px;right:10px;min-height:34px;padding:2px 14px;font-size:14px}
+.no-js-nav{margin:16px 0}.no-js-nav a{display:block;min-height:44px}
+.steps{margin:18px 0;border:2px solid var(--teal);border-radius:16px;background:var(--panel);overflow:hidden;min-width:0}
+.st-top{padding:13px 18px 12px;background:var(--teal-soft);border-bottom:1px solid var(--line)}
+.db .st-kicker{margin:0;font-size:13px;letter-spacing:.12em;color:var(--teal);font-weight:700}
+.db .st-title{margin:2px 0 6px;font-size:18px;font-weight:700;line-height:1.6}
+.js .steps .st-meta{display:flex;align-items:center;gap:12px}
+.st-count{flex:none;font-weight:700;color:var(--teal);font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.st-bar{flex:1;min-width:0;height:8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.st-bar>span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.st-ref{margin:12px 18px 0;font-size:15px;color:var(--muted)}
+.st-ref p{margin:0}
+ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
+.db .st{position:relative;margin:0;padding:12px 0 12px 46px;border-bottom:1px dashed var(--line)}
+.st:last-child{border-bottom:0}
+.st-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.st-n{position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:16px;line-height:1}
+.st-head{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;background:none;border:0;border-radius:8px;padding:6px 0;text-align:left;font-weight:700;line-height:1.6;cursor:default}
+.st-time{font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}
+.st-done{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:14px;color:var(--muted);cursor:pointer}
+.st-done input{appearance:none;width:26px;height:26px;border:2px solid var(--teal);border-radius:7px;margin:0;background:var(--panel);display:grid;place-content:center;cursor:pointer}
+.st-done input:checked{background:var(--teal)}
+.st-done input:checked::after{content:"✓";color:var(--panel);font-size:18px;line-height:1}
+.st-body{min-width:0}
+.db .st-body p{margin:6px 0}
+.db .st-ok,.db .st-warn{margin:8px 0;padding:7px 12px;border-radius:9px;font-size:15.5px;line-height:1.75}
+.st-ok{background:var(--ok-soft)}.st-warn{background:var(--warn-soft)}
+.st-k{font-weight:700;margin-right:4px;white-space:nowrap}
+.st-ok .st-k{color:var(--ok)}.st-warn .st-k{color:var(--warn)}
+.st.current .st-n{background:var(--accent);color:var(--panel)}
+.st.done .st-n{background:var(--teal);font-size:0}
+.st.done .st-n::after{content:"✓";color:var(--panel);font-size:18px}
+.st.done .st-head{cursor:pointer;color:var(--muted)}
+.st.done .st-head::after{content:"＋ 看內容";font-size:13px;font-weight:400;color:var(--teal)}
+.st.done.peek .st-head::after{content:"− 收起"}
+.js .steps[data-mode="list"] .st.done:not(.peek) .st-body{display:none}
+.js .steps[data-mode="wizard"] .st:not(.current){display:none}
+.steps[data-mode="wizard"] .st.done .st-head{cursor:default}
+.steps[data-mode="wizard"] .st.done .st-head::after{content:none}
+.db .st-finish{margin:4px 18px 14px;padding:10px 14px;border-radius:10px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.js .steps .st-nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.st-dots{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap}
+.st-dots button{min-width:30px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.st-dots button::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--teal)}
+.st-dots button.done::before{background:var(--teal)}
+.st-dots button[aria-current]::before{width:22px;border-radius:99px;background:var(--accent);border-color:var(--accent)}
+.st-prev{flex:none}
+.st-next{flex:1;border-color:var(--teal);background:var(--teal);color:var(--panel);font-weight:700}
+.st-prev:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){
+ html{scroll-padding-top:132px}
+ .top{padding:6px 10px;gap:6px;height:61px}
+ .top button{padding:7px 12px;min-height:44px;font-size:14px}
+ .course-full,.js .desktop-control{display:none}
+ .course-short{display:inline;font-size:14px}
+ main{padding:14px 16px 64px}
+ .hero{margin:14px 0 20px;padding:19px 18px 23px}
+ .chapter-kicker{font-size:13px}
+ .outcomes .got{grid-template-columns:1fr;gap:10px}
+ .got>li{position:relative;padding:13px 13px 13px 47px;line-height:1.8}
+ .got>li::before{position:absolute;left:13px;top:16px}
+ .chips{gap:6px;margin:20px -16px;padding:7px 16px}
+ .chips a{padding:6px 12px}
+ .sec,.sub{margin:18px 0}
+ .sec>summary,.sub>summary{padding:15px 13px 9px 20px;gap:6px}
+ h2,h3{font-size:18px}
+ h3{gap:8px}
+ .badge{padding:2px 7px;font-size:15px}
+ .db{padding:0 14px 14px 20px}
+ .route{margin-left:0}
+ .route::before,.route-node{display:none}
+ .done .read-mark{display:inline}
+ .sec::before,.sub::before{width:5px}
+ table:not(.enhanced),table:not(.enhanced) tbody,table:not(.enhanced) tr,table:not(.enhanced) td{display:block;width:100%}
+ table:not(.enhanced) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table:not(.enhanced) tr{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+ table:not(.enhanced) td{border:0;border-bottom:1px solid var(--line);padding:10px 12px;font-size:16px}
+ table:not(.enhanced) td:last-child{border-bottom:0}
+ td::before{content:attr(data-label);display:block;color:var(--muted);font-size:15px;font-weight:700;margin-bottom:3px}
+ td[data-label=""]::before{display:none}
+ .comparison th:first-child,.comparison td:first-child{width:100%;font-weight:700}
+ .gl-table.enhanced tbody{grid-template-columns:1fr;gap:10px}
+ .gl-table.enhanced td::before{display:none}
+ .term-toggle{min-height:64px;padding:14px}
+ .quiz{padding:12px}
+ .quizsec>.db>.score{top:69px}
+ .faq li{display:block}.faq li>strong:first-child{display:table;margin-bottom:6px}
+ .fq>summary{flex-wrap:wrap;gap:4px 10px;padding:11px 12px;position:relative;padding-right:40px}
+ .fq>summary::after{position:absolute;right:14px;top:9px}
+ .faq .fq-a li{display:list-item}.faq .fq-a li>strong:first-child{display:inline;margin:0}
+ .toc{top:70px;right:12px}
+ .st-top{padding:12px 14px 11px}
+ .st-ref{margin:10px 14px 0}
+ ol.st-list{padding:4px 12px 8px}
+ .db .st{padding-left:0}
+ .st-n{position:static;flex:none;width:30px;height:30px;margin-top:7px;font-size:15px}
+ .db>.steps{margin-left:-8px;margin-right:-4px}
+ .st-done span{display:none}
+ .js .steps .st-nav{padding:0 12px 14px}
+ .db .st-finish{margin:4px 12px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+ .db img{max-height:9cm;width:auto;break-inside:avoid}
+ :root,:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#aaa;--accent:#000;--rust:#000;--teal:#000;--warn:#000;--tip:#000;--code:#fff}
+ *,*::before,*::after{box-shadow:none!important;background:none!important;color:#000!important;text-shadow:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ body{font-size:10.5pt;line-height:1.65}
+ .top,.toc,.chips,.no-js-nav,.js-only,.js .js-only,.route-node,.read-mark,.fb,.shot-dialog,.zoom-shot span,.sec::before,.sub::before,.route::before,summary::after,.got>li::before,.ans>summary,.term-toggle::after{display:none!important}
+ main{padding:0}.wrap{max-width:none}
+ .chapter+.chapter{break-before:page;margin:0;padding:0;border:0}
+ .hero{margin:0 0 12px;padding:0;border:0;background:none}h1{font-size:21pt}.chapter-kicker{font-size:11pt;letter-spacing:0}
+ h2{font-size:14pt}h3{font-size:12pt}h1,h2,h3,summary{break-after:avoid}
+ .sec,.sub{border:0;border-radius:0;margin:12px 0}
+ .sec>summary,.sub>summary{display:block;padding:4px 0;min-height:0;border-bottom:1px solid #999}
+ h3{display:block}.badge{border-radius:0;padding:0;margin-right:8px;font-size:12pt}
+ .db,.sub>.db{padding:2px 0 4px}.route{margin:0}
+ .outcomes>summary h2{font-size:12pt}.outcomes .got{display:block;padding-left:1.4em;list-style:decimal}
+ .got>li{padding:0;border:0;border-radius:0;font-size:10.5pt;margin:6px 0;break-inside:avoid}
+ .box{border:1px solid #888;border-radius:0;padding:8px 10px;break-inside:avoid}
+ .tw{overflow:visible;margin:10px 0}
+ table,table:not(.enhanced),.gl-table.enhanced{display:table!important;width:100%;font-size:10pt;table-layout:fixed;border-collapse:collapse}
+ table thead,table:not(.enhanced) thead,.gl-table.enhanced thead{display:table-header-group!important;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+ table tbody,table:not(.enhanced) tbody,.gl-table.enhanced tbody{display:table-row-group!important}
+ table tr,table:not(.enhanced) tr,.gl-table.enhanced tr{display:table-row!important;border:0;border-radius:0;break-inside:avoid}
+ table th,table td,table:not(.enhanced) td,.gl-table.enhanced td,.gl-table.enhanced .definition{display:table-cell!important;border:1px solid #aaa;padding:6px 8px;font-size:10pt;width:auto}
+ table td::before{display:none!important}
+ .comparison td:first-child,.comparison th:first-child{width:34%}
+ .gl-table.enhanced .definition>div,.definition>div{display:block;overflow:visible;visibility:visible!important}
+ .definition>div>div{padding:0}
+ .term-toggle{display:block;border:0;min-height:0;padding:0;text-align:left;font:inherit}
+ .quiz{border:1px solid #aaa;border-radius:0;padding:10px;break-inside:avoid}
+ .qn{font-size:11pt}.opts li{margin:3px 0}
+ .opt{border:0;border-radius:0;padding:0;min-height:0;font:inherit}
+ .ans p{margin:6px 0}
+ .chk label{min-height:0;padding:2px 0}.chk input{display:none}
+ .chk label::before{content:"□";font-size:12pt;flex:none}
+ li.chk{border:0}.chk input:checked+span{text-decoration:none}
+ .faq li{display:block;padding:4px 0}.faq li>strong:first-child{display:inline;padding:0;margin-right:8px;font-size:10.5pt}
+ .db h4{font-size:11.5pt;margin:12px 0 2px;break-after:avoid}.db h4::after{display:none}
+ .fqs{display:block}.fq{border:0;border-radius:0;margin:8px 0}
+ .fq>summary{display:block;padding:2px 0;min-height:0}.fq-n{padding:0;margin-right:8px;font-size:10.5pt}
+ .fq-a{padding:0 0 4px;border:0}.faq .fq-a li{display:list-item;padding:0}
+ .faq .fq-a li>strong:first-child{margin:0}
+ .steps{border:1px solid #888;border-radius:0;margin:12px 0}
+ .st-top{padding:6px 10px;border-bottom:1px solid #aaa}
+ .st-meta,.st-nav,.st-finish,.st-head::after{display:none!important}
+ .st-ref{margin:6px 10px 0;font-size:10pt}
+ ol.st-list{padding:2px 10px 6px}
+ .db .st,.st{display:block!important;padding:6px 0 6px 30px;break-inside:avoid}
+ .st-n,.st.done .st-n{width:auto;height:auto;top:6px;font-size:11pt}
+ .st.done .st-n::after{content:none}
+ .st-body{display:block!important}
+ .st-head{padding:0;min-height:0;color:#000}
+ .st-done{min-height:0}.st-done input,.st-done span{display:none}
+ .st-done::before{content:"□";font-size:13pt}
+ .db .st-ok,.db .st-warn{padding:2px 0;font-size:10pt}
+}
+
+.promptbox{border:1px solid var(--line);border-radius:10px;background:var(--code);overflow:hidden;min-width:0}
+.prompt-title{font-size:14px;font-weight:700;padding:12px 98px 10px 16px;line-height:1.7;border-bottom:1px solid var(--line)}
+.js .promptbox pre,.promptbox pre{border:0;border-radius:0;padding:14px 16px;margin:0}
+.promptbox mark{background:var(--hl);color:inherit;border-radius:3px;padding:1px 0}
+.prompt-replace,.prompt-source{padding:0 16px;margin:8px 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.prompt-source{font-size:12px;margin-bottom:12px}
+.prompt-replace,.prompt-source,.prompt-title{overflow-wrap:anywhere}
+.st-body>.promptbox{margin-block:16px}
+.st-body>.promptbox+.promptbox{margin-top:16px}
+.fold-ready{--preview:8em}
+.fold-ready.folded .fold-content{max-height:var(--preview);overflow:hidden;mask-image:linear-gradient(#000 65%,transparent)}
+.fold-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:10px 16px 12px;border:1px solid var(--teal);border-radius:8px;background:var(--panel);color:var(--teal);font-size:14px;font-weight:700;min-height:40px;padding:6px 12px}
+.fold-toggle[hidden]{display:none}
+.fold-toggle::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.fold-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.fold-toggle:hover{background:var(--teal-soft)}
+.codebox:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+@media print{.fold-ready.folded .fold-content{max-height:none!important;overflow:visible;mask-image:none}.fold-toggle,.promptbox .copy{display:none!important}.promptbox{break-inside:auto}}
+</style><!--sidenav--><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="assets/sidenav.css"></head><body><header class="top"><span class="course"><span class="course-full">不懂程式，用 AI 打造美股投資工具　講義</span><span class="course-short">美股工具・講義</span></span><button type="button" id="toc-toggle" class="js-only" aria-controls="toc" aria-expanded="false" aria-label="開啟章節目錄">目錄</button><button type="button" class="desktop-control js-only" data-expand="true">全部展開</button><button type="button" class="desktop-control js-only" data-expand="false">全部收合</button><button type="button" id="theme" class="js-only" aria-label="切換深色主題">深色</button><span class="prog" aria-hidden="true"></span></header><nav class="toc" id="toc" aria-label="目錄" hidden><div class="toc-head"><strong>章節目錄</strong><button type="button" id="toc-close" aria-label="關閉目錄">關閉</button></div><div class="toc-search"><label for="toc-search">找章節或檔案</label><input type="search" id="toc-search" placeholder="例如 3-5 或 dashboard.html" autocomplete="off" aria-controls="toc-list toc-results"></div><div class="toc-tools"><button type="button" data-expand="true">全部展開</button><button type="button" data-expand="false">全部收合</button></div><p class="toc-status" id="toc-status" aria-live="polite"></p><ol id="toc-list"><li class="tc"><a href="#ch4-1">第 4 章　用 AI 做出第一支投資工具</a><ol><li><a href="#ch4-1-1">這章做完，你手上會有</a></li><li><a href="#ch4-1-2">各節重點</a><ol><li><a href="#ch4-1-s4-1-1">4-1　第一個提示詞：需求規格怎麼給 AI</a></li><li><a href="#ch4-1-s4-2-2">4-2　跑起來之前會遇到的四個錯誤</a></li><li><a href="#ch4-1-s4-3-3">4-3　看不懂錯誤訊息時，要貼哪一段回去</a></li><li><a href="#ch4-1-s4-4-4">4-4　驗收：對照規格逐條檢查</a></li></ol></li><li><a href="#ch4-1-3">動手步驟速查</a></li><li><a href="#ch4-1-4">這章用到的附件</a></li><li><a href="#ch4-1-5">名詞小抄</a></li><li><a href="#ch4-1-6">章末打勾清單</a></li><li><a href="#ch4-1-7">卡住先看（集中 FAQ）</a></li><li><a href="#ch4-1-8">自我檢核（不計分）</a></li></ol></li></ol><ol id="toc-results"></ol></nav><div class="wrap"><main><noscript><nav class="no-js-nav" aria-label="目錄"><ol><li class="tc"><a href="#ch4-1">第 4 章　用 AI 做出第一支投資工具</a><ol><li><a href="#ch4-1-1">這章做完，你手上會有</a></li><li><a href="#ch4-1-2">各節重點</a><ol><li><a href="#ch4-1-s4-1-1">4-1　第一個提示詞：需求規格怎麼給 AI</a></li><li><a href="#ch4-1-s4-2-2">4-2　跑起來之前會遇到的四個錯誤</a></li><li><a href="#ch4-1-s4-3-3">4-3　看不懂錯誤訊息時，要貼哪一段回去</a></li><li><a href="#ch4-1-s4-4-4">4-4　驗收：對照規格逐條檢查</a></li></ol></li><li><a href="#ch4-1-3">動手步驟速查</a></li><li><a href="#ch4-1-4">這章用到的附件</a></li><li><a href="#ch4-1-5">名詞小抄</a></li><li><a href="#ch4-1-6">章末打勾清單</a></li><li><a href="#ch4-1-7">卡住先看（集中 FAQ）</a></li><li><a href="#ch4-1-8">自我檢核（不計分）</a></li></ol></li></ol></nav></noscript><section class="chapter" id="ch4-1"><header class="hero"><h1><span class="chapter-kicker">第 4 章　</span><span class="chapter-title">用 AI 做出第一支投資工具</span></h1></header><details class="sec outcomes" id="ch4-1-1" open><summary><h2>這章做完，你手上會有</h2></summary><div class="db"><ol class="got">
+<li class="key-lead"><strong>規則檔 <code>my_rule.py</code></strong>：照第三章規格寫，存在專案的 <code>rules</code>。</li>
+<li class="key-lead"><strong>排錯方法</strong>：做到哪、證據在哪、下一步查什麼。</li>
+<li class="key-lead"><strong>驗收總表</strong>：一個對話請 AI 照規格出題、你確認題目，另一個對話請 AI 真的執行程式來比對，結果存進 <code>4-4_驗收總表.md</code>。還沒驗證、又會影響進場、出場、停損的，第 6 章把規則接上模擬帳戶之前補完。</li>
+</ol>
+<p>這章先用 AI 照規格做的測試資料驗規則。第 5 章接著用同一支規則檔換真資料、跑完整七項檢查。</p>
+</div></details><nav class="chips" aria-label="章節捷徑"><a href="#ch4-1-1" title="這章做完，你手上會有">成果</a><a href="#ch4-1-2" title="各節重點">重點</a><a href="#ch4-1-s4-1-1" title="4-1　第一個提示詞：需求規格怎麼給 AI">4-1</a><a href="#ch4-1-s4-2-2" title="4-2　跑起來之前會遇到的四個錯誤">4-2</a><a href="#ch4-1-s4-3-3" title="4-3　看不懂錯誤訊息時，要貼哪一段回去">4-3</a><a href="#ch4-1-s4-4-4" title="4-4　驗收：對照規格逐條檢查">4-4</a><a href="#ch4-1-3" title="動手步驟速查">速查</a><a href="#ch4-1-4" title="這章用到的附件">附件</a><a href="#ch4-1-5" title="名詞小抄">小抄</a><a href="#ch4-1-6" title="章末打勾清單">清單</a><a href="#ch4-1-7" title="卡住先看（集中 FAQ）">FAQ</a><a href="#ch4-1-8" title="自我檢核（不計分）">檢核</a></nav><details class="sec" id="ch4-1-2" open><summary><h2>各節重點</h2></summary><div class="db"><div class="route"><details class="sub route-card" id="ch4-1-s4-1-1" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">4-1</span><span>　第一個提示詞：需求規格怎麼給 AI</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><section class="steps" data-mode="list" id="ch4-1-steps1"><header class="st-top"><p class="st-kicker">跟著做・共 5 步</p><p class="st-title">動手步驟</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／5</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><ol class="st-list"><li class="st" id="ch4-1-steps1-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch4-1-steps1-1-b"><span class="st-t">把 AI 規則包放進專案資料夾</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps1-1-b"><p>打開附件「02_AI規則包」→ 雙擊 <code>README.md</code>，依下表複製、合併，重開專案。免費網頁版不用放，從第 2 步開始，第 3 步選提示詞第 2 條。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 叫出 Skill 後，回覆會先問缺值、等你確認；叫法見下表。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 同名檔先保留再合併。看不到隱藏資料夾：Windows 11 開「檢視 → 顯示 → 隱藏的項目」；Mac 按 Command＋Shift＋句點。如果操作時有錯誤或遇到困難，可以把畫面截圖貼給 AI，問它接下來怎麼做。</p></div></li><li class="st" id="ch4-1-steps1-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch4-1-steps1-2-b"><span class="st-t">檢查自己的規格書</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps1-2-b"><p>打開 2-2 建的專案資料夾 → <code>specs</code> → 雙擊 3-4 存的規格書。問用什麼開，選「記事本」。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 七欄、起始資金與成本都已確認；沒存檔就照原文補存。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 空白數值自己補，不讓 AI 代填，也別換成講師的數字。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 資料起點、樣本切點照 3-4 寫「先照預設」的，現在不用補；AI 問到時照下方「AI 追問小卡」回。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 規格寫的是「隔天盤中碰到就買」，或選了動能排序、定期再平衡：先看下方「規格不是收盤後判斷、隔天開盤買的人」，多做一步再往下。</p></div></li><li class="st" id="ch4-1-steps1-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch4-1-steps1-3-b"><span class="st-t">一起給規格、提示詞與介面卡</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps1-3-b"><p>回到課程附件，打開「02_AI規則包」，雙擊 <code>規則檔介面卡.md</code>。用本機 AI 的同學複製下面的「規格書轉程式指令」，換掉角括號文字，附自己的規格與介面卡。影片是打開課程附件的檔案複製，內容一樣。</p>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#1. 規格書轉程式指令" data-fold="prompt"><div class="prompt-title">提示詞｜規格書轉程式指令</div><pre class="fold-content"><code>請把我的規格寫成課程引擎能讀的 rules/my_rule.py。後續只使用 Paper（模擬帳戶）。這一節先用合成資料驗規則，不連券商。
+
+規格書與回測輸入：
+<mark>〈貼上已確認的七欄、起始資金、日期及成本，或提供 specs/ 裡的檔案位置〉</mark>
+
+規則檔介面卡：
+<mark>〈貼上「規則檔介面卡.md」全文，或提供檔案位置〉</mark>
+
+請照這個順序做：
+1. 分開回報「規格內容是否已確認」「規格原文是否已存檔」「帳戶是否已確認 Paper」。已有原文和確認紀錄就依原文補存；找不到檔案不表示從未確認。帳戶未寫就列「預設 Paper，待確認」，等我確認再繼續。
+2. 列出尚缺的數值或條件，等我回答。起始資金也沒有預設值，不用常見設定代填。舉例代號只寫 XXX，數值只寫 N。
+3. 列出七個欄位各放在規則檔哪裡，以及預計使用的函式，等我確認才寫完整檔案。這次確認只授權列出的檔案與對應，不授權補上缺值。
+4. 生成時只讀我提供的規格、介面卡與自己的規則檔，不讀引擎案例或完整模板。所有可調參數放 SETTINGS，透過 ctx.p() 讀取。只用介面卡列出的 ctx 方法，先檢查 None，並依規格決定視窗是否包含當日。
+5. 不讀 ctx._…、__self__、__class__，不以反射繞過介面。不另寫讀 CSV、抓資料、回測引擎、記帳或券商下單程式。規格以外的條件不加，也不替我選標的或參數。
+6. 規則檔設定停損（固定比例填 stop_pct，引擎依成交價算出停損價）；掛到券商端是第 6 章執行程式的事。固定比例不要另寫 stop_price()。自訂公式先查介面卡與執行端支援，不擅改規格。
+7. 每段註解對應規格哪一欄。超出本章日線、單一標的、價量與價格型停損的範圍，先列缺少的資料或介面，不自行改簡單。
+
+先回報缺值與檔案對應，等我確認。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈貼上已確認的七欄、起始資金、日期及成本，或提供 specs/ 裡的檔案位置〉、〈貼上「規則檔介面卡.md」全文，或提供檔案位置〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 1 條</p></div><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 用本機 AI 時，把 <code>規則檔介面卡.md</code> 複製到 2-2 建好的專案資料夾，再把檔名告訴 AI。也可以直接貼介面卡全文。免費網頁版用下面的「免費網頁版對照使用」：把規格書和介面卡上傳到對話裡，提示詞「見附件：」後面那個角括號，連同裡面的字換成你的規格書檔名（例如寫成 <code>見附件：突破近期高點_v1.md</code>）。長文不要直接貼進輸入框，網頁版會把它收成一個看不出是哪一份的方塊。</p><div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#2. 免費網頁版對照使用" data-fold="prompt"><div class="prompt-title">提示詞｜免費網頁版對照使用</div><pre class="fold-content"><code>請把我的規格寫成課程引擎能讀的 rules/my_rule.py。我用免費網頁版；你看不到我的本機檔案，這次也不能替我執行。我會自己存檔、執行，再貼實際結果。後續只用 Paper（模擬帳戶）。
+
+規格與回測輸入：
+見附件：<mark>〈換成你上傳的規格書檔名〉</mark>
+
+介面卡：
+見附件：規則檔介面卡.md
+
+請你：
+1. 分開核對規格是否已確認、原文是否已存檔、帳戶是否已確認 Paper。已有原文及確認紀錄就請我依原文補存。帳戶沒寫就列「預設 Paper，待確認」，等我回答；其他缺值也先問，不自行填值。舉例只寫 XXX、N。
+2. 先列七欄各放在規則檔哪裡，等我確認才寫。一次給我一個可完成的步驟。寫檔時給完整單檔；修改時給精確替換位置，不讓我自行拼接零碎程式。說清楚 UTF-8 編碼、檔名與儲存位置。
+3. 只用我上傳的規格與介面卡。參數放 SETTINGS 並用 ctx.p() 讀，資料只用卡上的 ctx 方法，先檢查 None。不讀 ctx._…、__self__、__class__，也不繞過介面。不要寫讀 CSV、抓資料、回測引擎或下單程式，規格外條件不加。
+4. 規則檔設定停損（固定比例填 stop_pct，引擎依成交價算出停損價）；掛到券商端是第 6 章執行程式的事。固定比例不要另寫 stop_price()；自訂公式先核對支援範圍，不擅改規格。
+5. 這一輪只把規則檔寫好、存好，先不要給執行指令；執行留到 4-4，我會照課程的驗收總表操作。到時我請你幫忙執行，再問我的作業系統、終端機與檔案位置；--data 左側代號要和 UNIVERSE 一樣，日期要在已確認的樣本內，不用 token、不給 --oos。超出本章範圍先說缺什麼，不擅自改條件。
+6. 等我貼真實輸出才判斷進度。沒看到、沒執行的地方明說，不能寫成已測試通過。
+
+先核對缺值與七欄對應。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈換成你上傳的規格書檔名〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 2 條</p></div></div></li><li class="st" id="ch4-1-steps1-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch4-1-steps1-4-b"><span class="st-t">先核對，確認後才生成</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps1-4-b"><p>AI 會先分開回報三件事：規格內容確認過沒有、規格原文有沒有存成檔、帳戶是不是模擬帳戶（Paper）。補齊後核對七欄，沒多加、漏掉才說「確認」。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 大於或大於等於沒寫清楚就問。超出日線、單一標的、價量與價格型停損的需求，先保留、列缺什麼，別為了跑得動改規則。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> AI 追問規格書沒寫、課程也還沒教的設定，照下方「AI 追問小卡」回；回完記進規格書，下次不用再答。</p></div></li><li class="st" id="ch4-1-steps1-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch4-1-steps1-5-b"><span class="st-t">確認檔案真的存好了</span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps1-5-b"><p>打開專案 → <code>rules</code>，在 <code>my_rule.py</code> 上按右鍵 →「開啟檔案」→「記事本」（不要點兩下；Mac 按右鍵 →「打開檔案的應用程式」→「文字編輯」），請 AI 指出設定、進場、出場；保留規格與確認紀錄。
+確認紀錄：規格書上方「狀態：已凍結（凍結日期）」那一行，是你回 AI「確認」之後它才改的（3-4 已經凍結過的，這一行本來就在）；網頁版沒存檔的，就是對話裡你回「確認」的那一段，複製下來和規格書存在同一個檔，再上傳。
+網頁版拿到完整單檔後，專案裡沒有 <code>rules</code> 就先建立這個資料夾。Windows 貼進記事本「另存新檔」，選「所有檔案」、UTF-8，存進 <code>rules</code>；Mac「文字編輯」先選「格式 → 製作純文字格式」。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 檔名是 <code>my_rule.py</code>，沒多出 <code>.txt</code> 或 <code>.rtf</code>；接著還要執行、驗收。</p></div></li></ol><p class="st-finish" hidden>5 步都做完了。</p></section>
+<h4>AI 追問小卡</h4>
+<p>介面卡要 AI 把每個設定都問清楚，所以它常會問下面這幾項。規格書寫了就照規格書；沒寫時可以這樣回。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>AI 問到</th>
+<th>規格書沒寫時可以這樣回</th>
+<th>會影響什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="AI 問到">標的清單來源與日期（<code>UNIVERSE</code> 的 <code>source</code>、<code>source_date</code>、<code>picked_today</code>）</td>
+<td data-label="規格書沒寫時可以這樣回">來源寫你怎麼挑的（例如「自己指定」）；日期寫今天；是今天回頭挑的（只挑一支也算），回「是」</td>
+<td data-label="會影響什麼">來源空著，4-4 的觀察工具和第 5 章的引擎都會拒跑；回頭挑的，報告會寫「結果偏樂觀」（5-6）</td>
+</tr>
+<tr>
+<td data-label="AI 問到">參數鄰近值（<code>neighbors</code>）</td>
+<td data-label="規格書沒寫時可以這樣回">想自己定就給每個參數左右各一個值；這次先不比，就明說「這次不比鄰近值，這是我的決定，填 <code>{}</code>」</td>
+<td data-label="會影響什麼">填 <code>{}</code> 的話，第 5 章報告第 6 項會寫「無法檢查」；之後想比，到 5-7 再請 AI 照你給的值補進規則檔</td>
+</tr>
+<tr>
+<td data-label="AI 問到">成交量上限（<code>volume_cap_pct</code>、<code>volume_cap_window</code>）</td>
+<td data-label="規格書沒寫時可以這樣回">不打算限制，就回「不套成交量上限，<code>volume_cap_pct</code> 填 <code>None</code>」；AI 還會要視窗天數，自己填一個天數</td>
+<td data-label="會影響什麼">不套上限時，視窗天數不影響股數，但這一格不能省</td>
+</tr>
+<tr>
+<td data-label="AI 問到">抽查腳本（<code>SPOT_CHECK</code>）</td>
+<td data-label="規格書沒寫時可以這樣回">回「沒有，填 <code>None</code>」</td>
+<td data-label="會影響什麼">第 5 章報告第 4 項會寫「無法檢查」，這是正常的</td>
+</tr>
+<tr>
+<td data-label="AI 問到">資料起點、樣本切點（<code>data_start</code>、<code>oos_cutoff</code>）</td>
+<td data-label="規格書沒寫時可以這樣回">規格書只寫「預設」、還沒有日期：第 4 章先回「<code>data_start</code> 暫填 <code>1999-03-10</code>、<code>oos_cutoff</code> 暫填 <code>2018-06-12</code>。這是第 4 章跑測試資料用的暫填日期，5-2 下載真資料後，再照模板預設的算法（起點＝資料最早一天，切點＝交易日筆數 70% 那一天）算出來換掉；暫填日期只寫進規則檔，規格書照舊寫『預設』」</td>
+<td data-label="會影響什麼">規則檔沒有日期，4-4 請 AI 執行觀察工具時，還沒讀資料就會停下來。這組暫填日期和講師範例相同，4-4 請 AI 出題時，測試資料的日期也落在這兩天中間。暫填日期不要記進規格書。5-2 下載資料後照算法算出日期，再填進規格書與規則檔（照算法填日期不用升版），跑完看報告「資料來源與期間」那一列；都要在第一次看樣本外之前定好</td>
+</tr>
+</tbody>
+</table></div>
+<p>數字仍是你自己決定：AI 不會替你挑鄰近值或天數，問它「填多少比較好」也一樣。</p>
+<h4>規格不是「收盤後判斷、隔天開盤買」的人</h4>
+<p>規格寫成別種的人，要先多做一步。3-4 建議第一支規則寫成收盤後判斷、隔天開盤買、停損掛券商端：這一章講師示範的答案是這種寫法，第 6 章的自動下單這一版也先接這種寫法。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>你的情況</th>
+<th>先做什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="你的情況">照 3-4 的示範，規格寫「隔天盤中碰到就買」</td>
+<td data-label="先做什麼">請 AI 照《版本凍結協定》把規格另存成 v2，改三格再確認、凍結：進場改「收盤後判斷、隔天開盤買」；出場如果寫「盤中碰到停利價就賣」，這一版的自動下單還不接盤中停利，先換成收盤後判斷、隔天開盤賣的出場條件（像講師範例「收盤跌破前 N 根最低價」這一類；用哪種條件、N 多少，自己決定）；停損改「從成交價算」（隔天開盤才知道成交價，成交後停損單一樣掛在券商端）。v1 留著不刪</td>
+</tr>
+<tr>
+<td data-label="你的情況">選的是 3-2 的動能排序或定期再平衡</td>
+<td data-label="先做什麼">照 3-4 的四步，用「提示詞包」<code>1_規則整理.md</code> 第 1 條另外整理一份突破的規格（日線、只看一檔），進出場寫「收盤後判斷、隔天開盤成交」，數字自己定。原本的想法留著</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>另存 v2 可以這樣請 AI 做</strong>（第一種情況用；《版本凍結協定》在課程附件「01_策略規格書模板」→ <code>版本凍結協定.md</code>，3-3 看過。用本機 AI 的，先把這個檔複製一份到專案資料夾；網頁版就和規格書一起上傳）：</p>
+<div class="codebox" data-fold="code"><pre class="fold-content"><code>請照《版本凍結協定》的「四個步驟」，幫我把這份規格書升成 v2。先把要改的地方列給我看，等我回覆「確認」，才能存檔。
+規格書：（貼上規格書的位置）
+版本凍結協定：（貼上 版本凍結協定.md 的位置）
+1. v1 不要改、也不要刪，另存一份 v2，狀態改回「草稿」。
+2. 進場改成：收盤後判斷，隔天開盤買。
+3. 出場如果寫的是盤中碰到停利價就賣，要改成收盤後判斷、隔天開盤賣的出場條件。用哪一種條件、數字多少由我決定，先問我，不要替我填。
+4. 停損改成從成交價算；成交之後，停損單一樣掛在券商端。
+5. 其他欄位都不要動。變更紀錄寫一行：改了哪幾格、理由是「第 6 章的自動下單先接收盤後判斷、隔天開盤買的寫法」，改之前的回測報告寫「還沒跑過」。
+6. 我回覆「確認」之後才存檔，存好把檔名告訴我。</code></pre><button type="button" class="copy js-only">複製</button></div>
+<p>存好之後，回到上面動手步驟第 3 步，改用 v2 交給 AI 寫程式；第 4 步你回「確認」之後，AI 才會把 v2 標成已凍結。</p>
+<p>第 4 章到第 6 章先用這一份。盤中碰到就買的寫法，3-4 說過放在第 7 章後面。</p>
+<h4>規則包怎麼放</h4>
+<p><strong>規則包管 AI 怎麼做事，<code>my_rule.py</code> 寫你的策略。</strong> 提示詞說這次做什麼，Skill 說這類工作怎麼做，兩者一起用。</p>
+<p>依你現在用的工具選一列：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>從「02_AI規則包」複製哪些</th>
+<th>原本已有檔案怎麼辦</th>
+<th>重開後怎麼叫</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="工具">Claude Code</td>
+<td data-label="從「02_AI規則包」複製哪些"><code>AGENTS.md</code>、<code>CLAUDE.md</code>、<code>.claude</code> 資料夾</td>
+<td data-label="原本已有檔案怎麼辦">已有 <code>CLAUDE.md</code>，最上面加 <code>@AGENTS.md</code>；已有 <code>.claude</code>，合併 <code>skills</code>。其他同名的檔也先保留，核對過再合併</td>
+<td data-label="重開後怎麼叫">輸入 <code>/</code> 再打 <code>strategy</code>，選 <code>strategy-spec</code>（<code>/strategy-spec</code>）</td>
+</tr>
+<tr>
+<td data-label="工具">Codex</td>
+<td data-label="從「02_AI規則包」複製哪些"><code>AGENTS.md</code>、<code>.agents</code> 資料夾</td>
+<td data-label="原本已有檔案怎麼辦">已有 <code>AGENTS.md</code>，把附件內容貼到最上面；Skill 資料夾先核對再合併</td>
+<td data-label="重開後怎麼叫">訊息開頭用 <code>$strategy-spec</code></td>
+</tr>
+<tr>
+<td data-label="工具">免費網頁版</td>
+<td data-label="從「02_AI規則包」複製哪些">直接用提示詞</td>
+<td data-label="原本已有檔案怎麼辦">規格書與介面卡上傳、角括號寫「見附件：檔名」；自己存檔、執行，貼回真實輸出</td>
+<td data-label="重開後怎麼叫"><code>2_AI寫程式.md</code> 第 2 條</td>
+</tr>
+</tbody>
+</table></div>
+<p>三支 Skill：<code>strategy-spec</code> 整理規格、<code>backtest-check</code> 回測驗收、<code>filing-fields</code> 整理財報欄位。三種工具的操作畫面和網頁版怎麼存檔，看課程附件「09_AI開發工具對照表」→ 雙擊 <code>AI開發工具對照表.md</code>。</p>
+<h4>規則檔裡先認三個位置</h4>
+<p><code>SETTINGS</code> 放參數，<code>entry_signal</code> 回答要不要進場，<code>exit_signal</code> 回答持有時要不要出場。讀資料、算成交與記帳交給引擎。</p>
+<p>固定比例停損填 <code>stop_pct</code>，引擎依成交價換算。<mark><strong>本章先驗規則，回測在第 5 章；券商真的掛上停損，要到第 6 章另驗。</strong></mark></p>
+<p><strong>講師畫面的突破範例</strong>：本章用收盤確認，和案例庫案例 2 不同。空手時，收盤嚴格大於前 20 根最高價（不含當日）才排進場；持有時，收盤嚴格低於前 10 根最低價（不含當日）才排出場，另有 8% 停損。訊號排下一根開盤成交。自己的規則照自己的規格。</p></div></details><details class="sub route-card" id="ch4-1-s4-2-2" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">4-2</span><span>　跑起來之前會遇到的四個錯誤</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><section class="steps" data-mode="list" id="ch4-1-steps2"><header class="st-top"><p class="st-kicker">跟著做・共 3 步</p><p class="st-title">動手步驟</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／3</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><ol class="st-list"><li class="st" id="ch4-1-steps2-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch4-1-steps2-1-b"><span class="st-t">打開排錯提示詞</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps2-1-b"><p>用的是下面的「常見錯誤自我檢查」。影片裡示範錯誤用的小程式，課程附件沒有，也不用下載。</p>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#3. 常見錯誤自我檢查" data-fold="prompt"><div class="prompt-title">提示詞｜常見錯誤自我檢查</div><pre class="fold-content"><code>我的規則檔接上課程引擎後跑不起來。修改前，請先用證據檢查常見問題，不要只憑猜測改程式。
+
+規則檔：
+<mark>〈貼上完整規則檔，或說明檔案位置〉</mark>
+
+這次執行：
+<mark>〈貼上工作目錄、完整指令與已遮掉金鑰的錯誤區塊〉</mark>
+
+依序檢查，每項寫「有問題／沒問題／不確定，要我提供什麼」：
+1. 這次實際用哪支 Python、哪個環境，程式需要的套件是否已在同一環境安裝。
+2. 這條指令是否需要金鑰。合成資料不需要 token；抓資料時檢查程式從哪裡讀取。金鑰寫死在程式或規則檔裡一律標「有問題」，只報檔名與行號、不重印金鑰值（含假值）；建議改從環境變數或 .env 讀取，並說明讀不到時程式要怎麼提示。不要求我貼金鑰、密碼或設定檔內容。不要假設所有程式都會讀 .env。
+3. 規則檔、引擎與資料的實際路徑是否和指令相同，包含大小寫。
+4. 我目前所在資料夾與執行方式是否正確，--data 代號是否和規則一致。
+
+沒有執行紀錄就寫未實測。資訊不足時先列要補的證據，不以「應該」當成查證結果。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈貼上完整規則檔，或說明檔案位置〉、〈貼上工作目錄、完整指令與已遮掉金鑰的錯誤區塊〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 3 條</p></div><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 4-2、4-3 先看影片認畫面、認提示詞：Python 和回測引擎 4-4 才裝，4-4 是第一次在自己電腦跑。到時候卡住，再回來照這兩節做。</p></div></li><li class="st" id="ch4-1-steps2-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch4-1-steps2-2-b"><span class="st-t">留下這一次的現場</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps2-2-b"><p>跑不起來時，留下所在資料夾、完整指令與輸出。遮掉金鑰、密碼、帳號，再填進提示詞給 AI。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 測試資料不用 token 或 requests。沒報錯就看下表，不必故意弄壞環境。</p></div></li><li class="st" id="ch4-1-steps2-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch4-1-steps2-3-b"><span class="st-t">一次查一件，再用原條件重跑</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps2-3-b"><p>照下表先查原因再修，留好重跑的指令與輸出，接 4-3 核對。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 說得出卡在哪、修後哪一行證明有進展；有檔案還不算驗收完成。</p></div></li></ol><p class="st-finish" hidden>3 步都做完了。</p></section>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>畫面看到什麼</th>
+<th>先查哪一件</th>
+<th>確認後再往哪裡查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="畫面看到什麼">找不到 <code>requests</code></td>
+<td data-label="先查哪一件">這次用了哪支 Python</td>
+<td data-label="確認後再往哪裡查">同一支 Python 查套件，需要又沒裝才裝；別的環境裝過不算</td>
+</tr>
+<tr>
+<td data-label="畫面看到什麼">沒有設定 <code>TIINGO_TOKEN</code></td>
+<td data-label="先查哪一件">哪支程式需要、從哪讀</td>
+<td data-label="確認後再往哪裡查"><code>fetch_tiingo.py</code> 只讀同一終端機的環境變數，不自動讀 <code>.env</code>；token 到 5-2 才設，不貼 AI</td>
+</tr>
+<tr>
+<td data-label="畫面看到什麼">日線日期不對</td>
+<td data-label="先查哪一件">來源時區、取日期前轉成什麼時區</td>
+<td data-label="確認後再往哪裡查">先轉 <code>America/New_York</code> 再取日期，別硬扣一天或改電腦時區</td>
+</tr>
+<tr>
+<td data-label="畫面看到什麼">「樣本內一根 K 棒都不剩」</td>
+<td data-label="先查哪一件">CSV 有沒有資料列</td>
+<td data-label="確認後再往哪裡查">查路徑、欄位、資料列，再查起訖日期、切點；沒資料不等於條件不成立</td>
+</tr>
+</tbody>
+</table></div>
+<p>影片裡四個錯誤修好之後的畫面，各代表這些事。缺套件那一個：換回已經裝好 requests 的那支 Python 再跑。token 那一個：沒有真的連到 Tiingo，用的是事先準備的假資料，只確認程式讀得到 token、讀得懂回應，不代表真的 token 有效。時區那一個：畫面上的提醒是示範小程式自己印的，你們真的拿錯日期時，多半不會有紅字。資料是空的那一個：畫面上的指令加了 <code>--no-checks</code>，它會跳過七項檢查，所以那次的結果還沒驗收過；自己跑的時候不要加。</p></div></details><details class="sub route-card" id="ch4-1-s4-3-3" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">4-3</span><span>　看不懂錯誤訊息時，要貼哪一段回去</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><section class="steps" data-mode="list" id="ch4-1-steps3"><header class="st-top"><p class="st-kicker">跟著做・共 3 步</p><p class="st-title">動手步驟</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／3</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><ol class="st-list"><li class="st" id="ch4-1-steps3-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch4-1-steps3-1-b"><span class="st-t">打開回報提示詞</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps3-1-b"><p>用的是下面的「錯誤訊息精簡回報」。現在還沒在自己電腦跑過，先用影片的畫面練習；4-4 程式跑出錯誤時（AI 在對話裡執行時報錯，或你自己在終端機跑出紅字），把那一段錯誤訊息留著，再回來填。</p>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#4. 錯誤訊息精簡回報" data-fold="prompt"><div class="prompt-title">提示詞｜錯誤訊息精簡回報</div><pre class="fold-content"><code>請幫我讀這次輸出。先確認做到哪裡，再決定下一個檢查。
+
+工作目錄與完整指令：
+<mark>〈貼上這次實際所在資料夾和指令〉</mark>
+我預期：
+<mark>〈寫原本要完成什麼〉</mark>
+實際看到：
+<mark>〈貼上錯誤結論、自己檔案的檔名與行號、出錯的程式行；拿不準就貼完整錯誤區塊，先遮掉金鑰與帳號密碼〉</mark>
+剛才改過：
+<mark>〈說明這次執行前改了哪裡，沒改就寫沒改〉</mark>
+
+請用三問回覆：
+1. 做到哪？我要它做什麼，實際完成到哪一步、卡在哪一步。用白話解釋錯誤。
+2. 憑什麼？引用支持結論的輸出，指出自己檔案的檔名與行號；沒有就說沒有。最後一行可能只是錯誤結論，不能直接當成根因。連鎖錯誤需要前段時，明說要補哪個區塊。另列還沒被證明的事。
+3. 下一步？只查一件事，說明要貼哪幾樣證據。不先同時改好幾個地方，資訊不夠不直接重寫程式。
+
+沒執行、沒看到的部分要明說。等我回報下一個檢查結果，再給後續修改。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈貼上這次實際所在資料夾和指令〉、〈寫原本要完成什麼〉、〈貼上錯誤結論、自己檔案的檔名與行號、出錯的程式行；拿不準就貼完整錯誤區塊，先遮掉金鑰與帳號密碼〉、〈說明這次執行前改了哪裡，沒改就寫沒改〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 4 條</p></div></div></li><li class="st" id="ch4-1-steps3-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch4-1-steps3-2-b"><span class="st-t">先寫原本預期，再找輸出證據</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps3-2-b"><p>寫下要完成什麼。Python 報錯先看最後的結論，再往上找自己檔案的檔名、行號、出錯那行。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 最後一行也可能只是前面錯誤造成的結果；拿不準就遮憑證、留完整報錯區塊。不硬湊三行，沒行號就寫沒有。</p></div></li><li class="st" id="ch4-1-steps3-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch4-1-steps3-3-b"><span class="st-t">填好四格，請 AI 用三問回覆</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps3-3-b"><p>填工作目錄與完整指令、預期、實際輸出、最近改動；需要時附日期、資料摘要或規格原句。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> AI 照下表回答；沒跑過、不知道都明說。</p></div></li></ol><p class="st-finish" hidden>3 步都做完了。</p></section>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>三問</th>
+<th>你要找的東西</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="三問">做到哪？</td>
+<td data-label="你要找的東西">原本要做什麼，實際完成到哪、在哪一步停住</td>
+</tr>
+<tr>
+<td data-label="三問">憑什麼？</td>
+<td data-label="你要找的東西">哪行輸出是證據，還有什麼沒驗過</td>
+</tr>
+<tr>
+<td data-label="三問">下一步？</td>
+<td data-label="你要找的東西">只查一件事，要附哪幾樣證據</td>
+</tr>
+</tbody>
+</table></div>
+<p>缺套件、空資料、日期不對，先查 4-2 表格對應那一項。<mark><strong>沒有紅字，結果也要對預期。</strong></mark></p>
+<h4>影片第四個情境：收盤剛好等於門檻那一天，程式多進場了</h4>
+<p>照 4-1 的範例，2015-02-02 這天空手，收盤 100，前 20 根的最高價（不含當天）也是 100。規格寫的是「大於」才進場，所以這天應該回答 <code>False</code>；把「大於」寫成「大於或等於」的那一版卻回答 <code>True</code>。AI 跑的測試只確認「檔案讀得進來、回答的是 True 或 False」，沒有測到剛好相等的這一天，所以測試通過也抓不到這個錯。2 月 2 日只是產生訊號，寫錯的那一版要到 2 月 3 日開盤才真的買進。</p>
+<p>回報給 AI 時附上：規格原句、規則檔是哪一版、跑的指令、你事先寫下的預期、那一天的價格和持股、程式實際的回答、AI 原本那份測試回報。先找第一個不一樣的地方，不要急著改參數或整個重寫。</p>
+<p>AI 說「測試通過」時，可以先請它把實際測了什麼整理出來，再拿去對規格。影片裡請 AI 整理修改完成回報，貼的是這一句；在 AI 說「測試通過」的同一個對話裡貼（影片旁邊那份測試輸出是講師示範用的，課程附件沒有）：</p>
+<div class="codebox"><pre class="fold-content"><code>整理這份修改完成回報，逐項說明實際測了哪些項目、證據在哪、還沒測什麼；沒有執行的不要說執行過。</code></pre><button type="button" class="copy js-only">複製</button></div></div></details><details class="sub route-card" id="ch4-1-s4-4-4" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">4-4</span><span>　驗收：對照規格逐條檢查</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><section class="steps" data-mode="list" id="ch4-1-steps4"><header class="st-top"><p class="st-kicker">跟著做・共 9 步</p><p class="st-title">動手步驟</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／9</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><ol class="st-list"><li class="st" id="ch4-1-steps4-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-1-b"><span class="st-t">【先做】準備 Python</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-1-b"><p>打開「03_完整程式碼」→「回測引擎」→ 雙擊 <code>README.md</code>，照第 0 步確認 Python 3.11 以上；Mac 看「如果你用 Mac」。不確定電腦有沒有裝、是哪一版，也可以直接請 AI 幫你檢查。
+Windows 安裝時勾「Add python.exe to PATH」，裝完重開終端機，輸入 <code>python --version</code>。Mac 用 <code>python3 --version</code>。
+開終端機：在資料夾空白處按右鍵 →「在終端機中開啟」；Mac 打開「終端機」。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> Windows 找不到，或跳出 Microsoft Store，改試 <code>py --version</code>。</p></div></li><li class="st" id="ch4-1-steps4-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-2-b"><span class="st-t">【先做】放好回測引擎、介面卡和驗收總表</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-2-b"><p>把「03_完整程式碼」裡的「回測引擎」整個資料夾，複製到 2-2 建的專案資料夾旁邊，兩個資料夾放同一層（Windows 是 <code>C:\mtdev\回測引擎</code>，Mac 是使用者資料夾底下的 <code>mtdev/回測引擎</code>）。再把「02_AI規則包」的 <code>規則檔介面卡.md</code>、「07_AI程式驗收清單與模擬轉實盤檢核表」的 <code>4-4_驗收總表.md</code>，各複製一份到專案資料夾裡。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 回測引擎不要放進專案資料夾：裡面有案例庫寫好的規則檔，AI 寫你的規則時可能會去參考，甚至把別的案例的條件抄進來。</p></div></li><li class="st" id="ch4-1-steps4-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-3-b"><span class="st-t">【先做】開一個新對話，請 AI 出題</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-3-b"><p>複製下面的「第一段：出題」，在專案資料夾開一個新的對話貼上，不要接在之前寫程式的對話下面。</p>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::1|第一段：出題" data-fold="prompt"><div class="prompt-title">提示詞｜第一段：出題</div><pre class="fold-content"><code>我要驗收一份 AI 寫好的規則檔。這個對話只照規格出題，先不要看程式。
+
+可以讀：<mark>〈規格書和確認紀錄的位置〉</mark>，還有 ../回測引擎/觀察工具模板/合成資料_小模板.csv（只看欄位格式）。
+不要讀：rules 資料夾、observe 開頭的資料夾、這個資料夾裡其他的 CSV、回測引擎的其他檔案。
+
+請你：
+1. 照規格做一份人造的日線測試資料，日期放在<mark>〈開始日〉</mark>到<mark>〈樣本外切點的前一天〉</mark>之間。下面每一種情況都要真的發生：應該進場、不應該進場、空手時數字剛好等於進場門檻、照規格第一次可以產生進場訊號的那一天和它的前一天、應該出場、不應該出場、有持股時數字剛好等於出場門檻、碰到停損。不應該進場用空手的日子，不應該出場用有持股的日子，不另外做另一種持股狀態。規格的天數和數字都不能改。做不出來就寫「做不出來」和原因，不能把四捨五入後的數字當成相等。每天的開高低收要合理，成交量要夠大。規格用到好幾個代號時，每個代號各做一份同期間的資料。
+2. 另外寫一小段計算用的程式，照規格算一次，確認每一種寫出來的情況都真的有發生，不要心算，也不要用 rules 裡的規則檔來算。
+3. 整理成表格，每種情況只列一列：情況｜日期｜收盤判斷時有沒有持股（碰到停損那一列，寫賣出之前有沒有）｜規格原句｜要比的數字（寫清楚從哪一天算到哪一天）｜照規格應該怎麼做。停損那一列要寫買進成交價、規格說跌幾％、停損價，以及哪一天賣出、那一天的開盤價和最低價，還有照規格的賣出成交價。股數和費用不用列。
+4. 規格有兩種解釋時，只問會影響進場、出場或停損的地方，不要自己決定。
+5. 資料存成「驗收測試資料.csv」（好幾個代號時，檔名後面加代號），表格存成「驗收預期.md」，不要改其他檔案。最後列出你讀過哪些檔案。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈規格書和確認紀錄的位置〉、〈開始日〉、〈樣本外切點的前一天〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 1 段</p></div>
+<p>角括號換成自己的：規格書和確認紀錄的位置（例如 <code>specs/突破近期高點_v1.md</code>）；開始日和樣本外切點的前一天，看規格書「週期」那一格。規格書的日期還寫「預設」，就先用 4-1 暫時填的日期：開始日 <code>1999-03-10</code>、切點的前一天 <code>2018-06-11</code>。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> AI 交出 <code>驗收測試資料.csv</code> 和 <code>驗收預期.md</code>，最後列出讀過的檔案，裡面沒有 <code>rules</code> 裡的規則檔，也沒有 <code>observe</code> 開頭的資料夾（清單裡寫一句「沒讀 rules」，是 AI 在說明它沒讀，這不算讀過）。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> AI 寫「做不出來」的情況，代表那一種還沒測到，先記下來，不能當成通過。規格有兩種解釋時，AI 會先問你，由你決定。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 出題的 AI 會先寫一小段計算程式自己跑一次，用來算題目裡的數字，所以這一步也可能跳出來問你要不要允許。跟第 5 步一樣，先看清楚它要執行什麼再按允許。</p></div></li><li class="st" id="ch4-1-steps4-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-4-b"><span class="st-t">【先做】你來確認題目</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-4-b"><p>打開 <code>驗收預期.md</code>，和自己的規格書並排，一列一列看兩件事：AI 引用的規格原句，跟規格書寫的一不一樣；「照規格應該怎麼做」寫得對不對。數字不用每個重算，等一下執行程式時 AI 還會再比一次。
+<code>.md</code> 檔用記事本打開就看得到內容。想看表格排整齊的樣子，可以裝免費的 VS Code：到 VS Code 官方網站（搜尋「VS Code」，網址是 code.visualstudio.com）下載 Windows 的 User Installer，照安裝畫面一步一步裝好；之後在 <code>.md</code> 檔上按右鍵 →「開啟檔案」→「Visual Studio Code」（清單裡沒有，就按「選擇其他應用程式」找它），打開後按 Ctrl＋Shift＋V 切成預覽（Mac 按 Cmd＋Shift＋V）。影片裡左右並排的兩份，就是 VS Code 的預覽畫面。如果使用 VS Code 會有更好的觀看體驗喔！
+最重要的是數字剛好等於門檻的那兩列：剛好等於的時候，到底該不該進場、該不該出場？規格書沒寫清楚的，由你決定，先把規格書補好，再請 AI 重新出題。
+題目裡還會有「照規格第一次可以產生進場訊號的那一天」和「它的前一天」：前 20 根最高價這種條件，要先累積夠 20 根 K 棒才算得出來。前一天的天數還不夠，程式不能進場；那一天剛好夠，才開始判斷。這兩列是在測程式有沒有在資料還不夠的時候就提早進場。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 題目寫錯了：回到出題的對話，告訴 AI 是哪一列跟規格的哪一句對不上，請它改。不要把程式或執行結果貼過去。</p></div></li><li class="st" id="ch4-1-steps4-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-5-b"><span class="st-t">【先做】再開一個新對話，請 AI 執行程式檢查</span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-5-b"><p>複製下面的「第二段：檢查」，另外開一個新的對話貼上（不要貼在出題的對話）。角括號換成規格書、確認紀錄和 <code>規則檔介面卡.md</code> 的位置；指令裡的 <code>XXX</code> 不用自己換，AI 會照規則檔換。</p>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::2|第二段：檢查" data-fold="prompt"><div class="prompt-title">提示詞｜第二段：檢查</div><pre class="fold-content"><code>請驗收 rules/my_rule.py 有沒有照我的規格做。這次只檢查，不要改任何現有檔案。
+
+規格和規則檔介面卡：<mark>〈規格書、確認紀錄和規則檔介面卡的位置〉</mark>
+規則檔和測試資料：rules/my_rule.py、驗收測試資料.csv
+我確認過的預期：驗收預期.md
+
+請你：
+1. 用下面的指令真的跑一次，只用這次產生的結果。XXX 換成規則檔 UNIVERSE 裡的代號，有好幾個代號就每個各加一個 --data；資料夾名稱每次都要換新的：
+python ../回測引擎/observe_rule.py rules/my_rule.py --data "XXX=驗收測試資料.csv" --out observe_01
+2. 照「驗收預期.md」一列一列比對，每格只寫一兩句：情況和日期｜預期｜程式實際的結果｜一致／不一致／還沒驗證｜證據。證據只寫檔名、日期，還有一小段可以搜尋到的字；CSV 裡的字，照用 Excel 打開檔案看到的樣子寫。用到的數字、日期範圍和價格欄位也要比。剛好等於的那幾列，程式讀到的兩個數字也要真的一樣，不一樣就寫「還沒驗證」。那一天程式沒有問到這個條件（例如手上已經有持股），也寫「還沒驗證」，不能寫「一致」。停損那一列固定列出：「執行依據.json」的 stop_pct，還有「填完再開_答案.csv」賣出那一天「當天成交」裡的 price_fill（賣出成交價）、stop_price 和 exit_reason；日期、停損價和賣出成交價都要跟預期一樣。規則檔有 stop_price() 時，要寫明 stop_pct 沒有用到，改成對照 stop_price() 的算法。
+3. 再照規格的七個欄位和成本設定（手續費、規費、滑價、成交量上限），對照規則檔要負責的部分，先列會影響進場、出場、停損的，每格只寫一兩句：規格怎麼說｜程式怎麼做（用看得懂的話）｜一致／不一致／還沒驗證｜在哪裡。只有讀過程式、沒有跑過的，要寫「只讀過程式」。漏寫的和多做的也要列出來。規格書的日期還寫「預設」時，規則檔的 data_start、oos_cutoff 是第 4 章暫時填的，放在「其他」，不算多做，也不要改。介面卡寫明由引擎處理的整理成一列，第 6 章處理的整理成一列，都要照抄介面卡的原句，並跟規格比對：規格寫的不一樣，就列成「不一致」；規格沒寫的，註明「規格沒寫」，留在同一列，不算多做；規則檔自己的註解不能當證據，找不到原句就寫「還沒驗證」。
+4. 有不一致時，先對照規格原句和資料，說清楚是預期寫錯，還是程式寫錯，不要先改。說不清楚就寫「還不確定」。一個錯誤連帶造成後面好幾列不一樣時，只把最早的那一列當成錯誤，其他的寫清楚是它造成的。
+5. 最後用看得懂的話整理：先寫不一致的，再把還沒驗證的分成「會影響進場、出場、停損」「其他」「引擎或第 6 章處理」三種。不要寫「全部通過」。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈規格書、確認紀錄和規則檔介面卡的位置〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 2 段</p></div><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 把 AI 回覆最上面那一行工作紀錄點開，看得到有一行執行（Ran）<code>observe_rule.py</code>，結果存進新的 <code>observe_01</code> 資料夾。只有「已讀取」<code>observe_rule.py</code> 不算執行過。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> AI 要執行指令時，可能會先跳出來問你，先看清楚它要做什麼，再按允許。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 這是你第一次讓程式在自己電腦上跑。AI 回報執行失敗、或貼出一堆紅字時，先不要讓它一直重試：用 4-2 的「3. 常見錯誤自我檢查」查是哪一種錯，再用 4-3 的「4. 錯誤訊息精簡回報」把錯誤整理好，貼回這個對話。</p></div></li><li class="st" id="ch4-1-steps4-6"><div class="st-row"><span class="st-n num">6</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-6-b"><span class="st-t">【先做】有不一致的，先分清楚是哪一邊錯</span></button><label class="st-done"><input type="checkbox" aria-label="第 6 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-6-b"><ul>
+<li class="key-lead"><strong>題目錯了</strong>：照第 4 步回出題的對話改題目，你確認過之後，在檢查的對話貼下面的「題目改好、你也確認過之後」，全部重新檢查。</li>
+<li class="key-lead"><strong>程式錯了</strong>：在同一個檢查的對話，貼下面的「第三段：改錯和全部重跑」，角括號換成比對表裡確定是程式寫錯的那幾列；一個錯誤連帶造成好幾列不一樣時，只貼最早的那一列。AI 會先備份規則檔再改，改完整張表重跑，多一欄「上一次的結果」。</li>
+<li class="key-lead"><strong>引擎的做法跟規格不一樣</strong>（AI 說是回測引擎處理的那一列不一致）：引擎不是你的規則檔，貼第三段也改不到它，不要貼第三段。看過能接受，就在規格書或確認紀錄補一句，寫明哪一項照引擎的做法（例如「大額配發照引擎的方式換算」），再貼下面的「把引擎的做法補進規格書或確認紀錄之後」，請 AI 重新檢查那一項；不能接受，就先不要接模擬帳戶。AI 註明「規格沒寫」的，照驗收總表「還沒驗證的項目」下面的說明處理。</li>
+<li class="key-lead"><strong>說不清楚</strong>：先不要改，記進驗收總表的「還沒驗證的項目」，再回頭看規格有沒有寫清楚。</li>
+</ul><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 改完還是不一致：先請 AI 說明是哪一列、可能的原因，不要讓它一直自己改下去。</p><div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::4|題目改好、你也確認過之後" data-fold="prompt"><div class="prompt-title">提示詞｜題目改好、你也確認過之後</div><pre class="fold-content"><code>題目改好了，我也確認過。請重新讀每一組測試資料和預期（包含「_補」的），各用新的資料夾，照第二段全部重新檢查，先不要改程式。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 4 段</p></div>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::3|第三段：改錯和全部重跑" data-fold="prompt"><div class="prompt-title">提示詞｜第三段：改錯和全部重跑</div><pre class="fold-content"><code>我看過你的檢查結果，也對過規格了。請修改下面這幾個程式寫錯的地方：
+<mark>〈貼上確定是程式寫錯的那幾列〉</mark>
+
+請你：
+1. 先把現在的 rules/my_rule.py 複製一份當備份，檔名加上「改前」和編號，不要蓋掉之前的備份，再開始改。只改上面這幾個地方，規格書、介面卡、回測引擎，還有每一組測試資料和預期（包含「_補」的）都不要動，也不要順便改別的地方。
+2. 改完列出：改了哪一行、改前和改後各是什麼、對應規格的哪一句。
+3. 每一組測試資料和預期（包含「_補」的）都各用新的資料夾再跑一次。每一列都要重新比對，規格的七個欄位和成本設定也要重新對照一次，不能只看剛剛改的那一列。表格的寫法和證據跟上一次一樣，只多加一欄「上一次的結果」。上一次一致、這一次變成不一致的，要放在最前面。
+4. 如果還有不一致，先告訴我是哪一列、可能的原因，不要自己再改，也不要去改題目。
+5. 最後整理還不一致的，再把還沒驗證的分成「會影響進場、出場、停損」「其他」「引擎或第 6 章處理」三種。不要寫「全部通過」。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈貼上確定是程式寫錯的那幾列〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 3 段</p></div>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::7|把引擎的做法補進規格書或確認紀錄之後" data-fold="prompt"><div class="prompt-title">提示詞｜把引擎的做法補進規格書或確認紀錄之後</div><pre class="fold-content"><code>我在<mark>〈補在哪個檔的哪裡，例如確認紀錄的最後一行〉</mark>補了一句確認。請讀那一句，只重新檢查<mark>〈要重新檢查的那一項，從檢查結果複製〉</mark>。這次只檢查，不要改檔案，也不用重跑。最後照第二段第 5 點重新整理。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈補在哪個檔的哪裡，例如確認紀錄的最後一行〉、〈要重新檢查的那一項，從檢查結果複製〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 7 段</p></div></div></li><li class="st" id="ch4-1-steps4-7"><div class="st-row"><span class="st-n num">7</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-7-b"><span class="st-t">【先做】自己看三件事</span></button><label class="st-done"><input type="checkbox" aria-label="第 7 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-7-b"><ul>
+<li class="key-lead"><strong>有沒有漏掉或多做</strong>：看 AI 對照的表裡，規格的七個欄位（標的、週期、進場、出場、停損、部位、執行時點）和成本設定（手續費、規費、滑價、成交量上限）都有列到。AI 說某一項由回測引擎或第 6 章處理的，打開 <code>規則檔介面卡.md</code>，按 Ctrl＋F 貼上它照抄的原句其中一小段，看找不找得到、意思對不對得上。</li>
+<li class="key-lead"><strong>證據找得到嗎</strong>：挑停損那一列，照 AI 附的檔名和字去搜尋。<code>observe_01</code> 裡的 <code>執行依據.json</code> 用記事本打開，搜 <code>stop_pct</code>，看是不是你的跌幅（0.08 就是 8%）；<code>填完再開_答案.csv</code> 用 Excel 打開（點兩下開成記事本的話，按右鍵 →「開啟檔案」→「Excel」；用記事本打開會搜尋不到），按 Ctrl＋F 貼上 AI 附的那段字，看賣出那一天的 <code>"side":"sell"</code>、<code>price_fill</code>（賣出成交價）、<code>stop_price</code>（停損價）、<code>"exit_reason":"stop"</code>。</li>
+<li class="key-lead"><strong>還有什麼不能相信</strong>：寫著「不一致」「還沒驗證」「做不出來」的，都不能當成通過；寫「只讀過程式」的，代表沒有真的跑到。</li>
+</ul><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 沒有 Excel：用 Google 試算表打開 CSV 再搜尋。Excel 裡的日期可能顯示成 2015/3/6 這種格式。</p></div></li><li class="st" id="ch4-1-steps4-8"><div class="st-row"><span class="st-n num">8</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-8-b"><span class="st-t">【先做】請 AI 整理，存進驗收總表</span></button><label class="st-done"><input type="checkbox" aria-label="第 8 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-8-b"><p>在檢查的對話貼下面的「全部檢查完，存進驗收總表」。AI 會先照 <code>4-4_驗收總表.md</code> 的格式整理給你看，你對過沒寫錯，回「確認」，它才存進專案資料夾裡那一份。</p>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::8|全部檢查完，存進驗收總表" data-fold="prompt"><div class="prompt-title">提示詞｜全部檢查完，存進驗收總表</div><pre class="fold-content"><code>請把每一組題目最後一次的結果整理成 4-4_驗收總表.md 的格式，先給我看。有補做的情況，也要把結果放進來，並寫清楚是用哪一份資料、哪一個資料夾。我回「確認」之後，再存進專案資料夾裡的那一份，不要改其他檔案。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 8 段</p></div><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 總表的兩張表都有結果和證據；「不一致」「還沒驗證」「做不出來」的都記在「還沒驗證的項目」，寫好什麼時候補完。</p></div></li><li class="st" id="ch4-1-steps4-9"><div class="st-row"><span class="st-n num">9</span><button type="button" class="st-head" aria-controls="ch4-1-steps4-9-b"><span class="st-t">【之後補】補完還沒驗證的情況</span></button><label class="st-done"><input type="checkbox" aria-label="第 9 步做完了"><span>做完</span></label></div><div class="st-body" id="ch4-1-steps4-9-b"><p>會影響進場、出場、停損，而且還沒驗證或做不出來的，要在第 6 章把規則接上模擬帳戶之前（6-1 複製 <code>my_rule.py</code> 之前）補完。回到出題的對話，貼下面的「要補還沒驗證的情況時」（角括號只寫情況和規格原句，不要貼程式和執行結果），AI 會另外做一份檔名有「_補1」的資料和題目；你確認之後，再到檢查的對話貼「補的題目確認好之後」。</p>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::5|要補還沒驗證的情況時" data-fold="prompt"><div class="prompt-title">提示詞｜要補還沒驗證的情況時</div><pre class="fold-content"><code>請只針對<mark>〈還沒驗證的情況，只寫情況和規格原句，不要貼程式和執行結果〉</mark>，照第一段的要求，再做一份測試資料和一張表。檔名後面加「_補1」（已經有了就用下一個數字），不要改之前的檔案。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈還沒驗證的情況，只寫情況和規格原句，不要貼程式和執行結果〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 5 段</p></div>
+<div class="codebox promptbox" data-prompt="02_AI規則包/提示詞包/2_AI寫程式.md#5. 逐條驗收比對::6|補的題目確認好之後" data-fold="prompt"><div class="prompt-title">提示詞｜補的題目確認好之後</div><pre class="fold-content"><code>請用<mark>〈檔名後面有「_補1」的兩個檔案〉</mark>和新的資料夾，照第二段檢查，先不要改程式。之前的檔案都不要改。</code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-replace">貼上後要換掉：〈檔名後面有「_補1」的兩個檔案〉</p><p class="prompt-source">課程附件：02_AI規則包 → 提示詞包 → 2_AI寫程式.md 第 5 條 第 6 段</p></div><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 補的時候又改了規則檔（貼了第三段），原本的題目和補的題目都要全部重跑。真的做不出測試資料，就和 AI 一起找別的方法確認，還沒確認之前不要接模擬帳戶。</p></div></li></ol><p class="st-finish" hidden>9 步都做完了。</p></section>
+<h4>要貼給 AI 的話在哪裡</h4>
+<p>這幾段都放在上面步驟的框裡；課程附件裡，全部在 <code>2_AI寫程式.md</code> 第 5 條（影片裡貼的就是這幾段；「最後幾句」是第三段下面「之後會用到的五句」，可以按 Ctrl＋F 搜這幾個字）：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>什麼時候</th>
+<th>貼哪一段</th>
+<th>貼在哪個對話</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="什麼時候">第 3 步</td>
+<td data-label="貼哪一段">第一段：出題</td>
+<td data-label="貼在哪個對話">新開的第一個對話</td>
+</tr>
+<tr>
+<td data-label="什麼時候">第 5 步</td>
+<td data-label="貼哪一段">第二段：檢查</td>
+<td data-label="貼在哪個對話">新開的第二個對話</td>
+</tr>
+<tr>
+<td data-label="什麼時候">第 6 步，確定是程式寫錯</td>
+<td data-label="貼哪一段">第三段：改錯和全部重跑</td>
+<td data-label="貼在哪個對話">第二個對話</td>
+</tr>
+<tr>
+<td data-label="什麼時候">第 6 步，題目改好、你也確認過</td>
+<td data-label="貼哪一段">最後幾句的「題目改好」那一句</td>
+<td data-label="貼在哪個對話">第二個對話</td>
+</tr>
+<tr>
+<td data-label="什麼時候">引擎的做法跟規格不一樣，你看過能接受，補進規格書或確認紀錄之後</td>
+<td data-label="貼哪一段">最後幾句的「把引擎的做法補進」那一句</td>
+<td data-label="貼在哪個對話">第二個對話</td>
+</tr>
+<tr>
+<td data-label="什麼時候">第 8 步</td>
+<td data-label="貼哪一段">最後幾句的「全部檢查完，存進驗收總表」那一句</td>
+<td data-label="貼在哪個對話">第二個對話</td>
+</tr>
+<tr>
+<td data-label="什麼時候">第 9 步</td>
+<td data-label="貼哪一段">「要補還沒驗證的情況時」→ 確認後「補的題目確認好之後」</td>
+<td data-label="貼在哪個對話">先第一個、再第二個對話</td>
+</tr>
+</tbody>
+</table></div>
+<h4>為什麼要分成兩個對話</h4>
+<p>AI 如果已經看過程式，甚至程式就是它寫的，列預期時就可能照著程式的寫法列，程式錯了，題目也跟著錯，比對起來卻是一致。所以出題的對話只看規格、不看程式；確認好題目，才開另一個對話執行程式來比對。</p>
+<h4>看到這幾種字，都不能當成通過</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>寫的是</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="寫的是">不一致</td>
+<td data-label="意思">程式的結果和題目不一樣，先分清楚是題目錯還是程式錯</td>
+</tr>
+<tr>
+<td data-label="寫的是">還沒驗證</td>
+<td data-label="意思">這次沒有證據，例如那一天程式根本沒有問到這個條件（手上已經有持股，程式就不會判斷要不要再進場）</td>
+</tr>
+<tr>
+<td data-label="寫的是">做不出來</td>
+<td data-label="意思">測試資料裡做不出這種情況，所以還沒測到</td>
+</tr>
+<tr>
+<td data-label="寫的是">只讀過程式</td>
+<td data-label="意思">AI 只看過程式碼，沒有真的跑到</td>
+</tr>
+</tbody>
+</table></div>
+<p>全部一致，也只代表這次測到的情況沒有問題，不代表整份規則都對，也不能代替第 5 章的七項檢查。</p>
+<h4>影片示範的重點</h4>
+<p>示範用的是講師的突破範例，和故意把第 32 行「大於」寫成「大於或等於」的規則檔。這些檔你們手上沒有，數字也不能拿來當自己的答案：</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>看哪裡</th>
+<th>示範的結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="看哪裡">空手時收盤剛好等於進場門檻</td>
+<td data-label="示範的結果">1999-04-30：近期高點算 1999-04-01～04-29（不含當天），收盤 104 等於 104，照規格不進場。寫錯的程式回答 <code>True</code>，5 月 3 日買進，AI 判斷是程式寫錯</td>
+</tr>
+<tr>
+<td data-label="看哪裡">被它連帶影響的兩列</td>
+<td data-label="示範的結果">5 月 4 日手上已經有持股，程式沒判斷進場，寫「還沒驗證」；停損價跟著變，5 月 6 日沒有停損，寫「不一致」。都是 4 月 30 日造成的，只貼最早那一列去改</td>
+</tr>
+<tr>
+<td data-label="看哪裡">改完重跑（<code>observe_02</code>）</td>
+<td data-label="示範的結果">4 月 30 日改成不進場；5 月 4 日進場訊號、5 月 5 日買進；5 月 6 日碰到停損賣出，三列都變成一致</td>
+</tr>
+<tr>
+<td data-label="看哪裡">停損那一列的證據</td>
+<td data-label="示範的結果">買進成交價 105.105 × 0.92，停損價取到 96.69；5 月 6 日開盤 104、最低 96，盤中停損，賣出成交價 96.69 × 0.999＝96.59331（扣了滑價）</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box warn"><p class="box-label"><span aria-hidden="true">⚠</span> 易錯</p><p><strong>用網頁版 AI 的同學</strong>：網頁版看不到你電腦裡的檔案，檔案要自己存、程式要自己跑。照 <code>4-4_驗收總表.md</code> 最後「用網頁版 AI 的同學」那一段做。題目確認好之後，在專案資料夾打開終端機（開法見第 1 步），自己跑這一行（<code>XXX</code> 換成規則檔 <code>UNIVERSE</code> 裡的代號；Mac 把 <code>python</code> 換成 <code>python3</code>，Windows 之前改用 <code>py</code> 的也換成 <code>py</code>）：<code>python ../回測引擎/observe_rule.py rules/my_rule.py --data "XXX=驗收測試資料.csv" --out observe_01</code></p></aside>
+<p><strong>想自己一天一天核對的人</strong>：輸出資料夾裡的 <code>先看_候選日提示.txt</code>、<code>先填_逐日填答卡.csv</code>、<code>核對結論_請自己填.txt</code>，是給想自己動手核對的人用的，課程這個流程不用填。想用的話，配合回測引擎資料夾裡的 <code>觀察工具_小資料模板.md</code>。</p>
+</div></details></div></div></details><details class="sec" id="ch4-1-3" open><summary><h2>動手步驟速查</h2></summary><div class="db"><p>每一步的找檔與操作細節，在各節最上面的「動手步驟」。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>做什麼</th>
+<th>在哪</th>
+<th>做完會看到什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="做什麼">放規則包（網頁版跳過）</td>
+<td data-label="在哪">4-1：「02_AI規則包」→ <code>README.md</code>，照 4-1「規則包怎麼放」那張表</td>
+<td data-label="做完會看到什麼">重開專案後叫出 <code>strategy-spec</code>，回覆會先問缺值、等你確認</td>
+</tr>
+<tr>
+<td data-label="做什麼">核對規格，確認後生成</td>
+<td data-label="在哪">4-1：<code>2_AI寫程式.md</code> 第 1 條（網頁版第 2 條）＋ <code>規則檔介面卡.md</code></td>
+<td data-label="做完會看到什麼">專案的 <code>rules</code> 裡有 <code>my_rule.py</code>，檔名後面沒有多 <code>.txt</code> 或 <code>.rtf</code></td>
+</tr>
+<tr>
+<td data-label="做什麼">排錯、用三問回報</td>
+<td data-label="在哪">4-2、4-3（先看影片，4-4 跑出錯誤時才照做）：<code>2_AI寫程式.md</code> 第 3、4 條</td>
+<td data-label="做完會看到什麼">AI 照「做到哪、憑什麼、下一步」回覆；你說得出卡在哪、哪一行輸出證明有進展</td>
+</tr>
+<tr>
+<td data-label="做什麼">先做：一個對話請 AI 出題、你確認，另一個對話請 AI 執行程式檢查，看三件事、存進驗收總表</td>
+<td data-label="在哪">4-4：<code>2_AI寫程式.md</code> 第 5 條、<code>4-4_驗收總表.md</code>；4-4 動手步驟第 1～8 步</td>
+<td data-label="做完會看到什麼">出題的 AI 交出「驗收測試資料.csv」和「驗收預期.md」兩個檔，讀過的檔案裡沒有 <code>rules</code> 裡的規則檔；點開檢查的 AI 回覆最上面那一行工作紀錄，有一行執行（Ran）<code>observe_rule.py</code>、多了 <code>observe_01</code> 資料夾；驗收總表兩張表都有結果和證據</td>
+</tr>
+<tr>
+<td data-label="做什麼">之後補（第 6 章接上模擬帳戶之前）：還沒驗證、會影響進場、出場、停損的情況</td>
+<td data-label="在哪">4-4 動手步驟第 9 步</td>
+<td data-label="做完會看到什麼">出題的對話多了檔名有「_補1」的測試資料和題目；檢查的對話回一張比對表，結果存進新的資料夾。補完的日期和證據，自己填進驗收總表「還沒驗證的項目」那一列</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="box tip"><p class="box-label"><span aria-hidden="true">✦</span> 小提醒</p><p><strong>4-4 可以分兩次做</strong>：第一次先做第 1～8 步；第 9 步在第 6 章把規則接上模擬帳戶之前補完。AI 出題、執行程式都要等一段時間，可以先做別的，回來再看結果。</p></aside>
+</div></details><details class="sec" id="ch4-1-4" open><summary><h2>這章用到的附件</h2></summary><div class="db"><div class="tw"><table>
+<thead>
+<tr>
+<th>附件</th>
+<th>在哪節提及</th>
+<th>怎麼用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="附件"><code>01_策略規格書模板/版本凍結協定.md</code></td>
+<td data-label="在哪節提及">4-1</td>
+<td data-label="怎麼用">規格寫「隔天盤中碰到就買」、要另存 v2 的人才用：打開「01_策略規格書模板」→ 雙擊 <code>版本凍結協定.md</code>，看「四個步驟」；請 AI 另存 v2 的提示詞在 4-1</td>
+</tr>
+<tr>
+<td data-label="附件"><code>02_AI規則包/</code> 的 <code>README.md</code>、<code>AGENTS.md</code>、<code>CLAUDE.md</code>、Skill 資料夾</td>
+<td data-label="在哪節提及">4-1</td>
+<td data-label="怎麼用">打開「02_AI規則包」→ 雙擊 <code>README.md</code>，放法見 4-1</td>
+</tr>
+<tr>
+<td data-label="附件"><code>規則檔介面卡.md</code>、<code>提示詞包/2_AI寫程式.md</code>（附件 02）</td>
+<td data-label="在哪節提及">4-1～4-4</td>
+<td data-label="怎麼用">同資料夾雙擊介面卡；進「提示詞包」→ 雙擊 <code>2_AI寫程式.md</code>：第 1、2 條生成、3 排錯、4 回報、5 驗收</td>
+</tr>
+<tr>
+<td data-label="附件"><code>09_AI開發工具對照表/AI開發工具對照表.md</code></td>
+<td data-label="在哪節提及">4-1</td>
+<td data-label="怎麼用">打開「09_AI開發工具對照表」→ 雙擊 <code>AI開發工具對照表.md</code>，對照三種工具的操作與網頁版存檔方式</td>
+</tr>
+<tr>
+<td data-label="附件"><code>03_完整程式碼/回測引擎/</code></td>
+<td data-label="在哪節提及">4-2 提及抓資料程式、4-4</td>
+<td data-label="怎麼用">打開「03_完整程式碼」，把「回測引擎」整個複製到專案資料夾旁邊；雙擊 <code>README.md</code> 看第 0 步裝 Python。4-4 的觀察工具 <code>observe_rule.py</code> 由 AI 執行；<code>fetch_tiingo.py</code> 到 5-2 才用，Python 檔不雙擊執行</td>
+</tr>
+<tr>
+<td data-label="附件"><code>07_AI程式驗收清單與模擬轉實盤檢核表/4-4_驗收總表.md</code></td>
+<td data-label="在哪節提及">4-3 收尾、4-4</td>
+<td data-label="怎麼用">打開「07_AI程式驗收清單與模擬轉實盤檢核表」→ 把 <code>4-4_驗收總表.md</code> 複製一份到專案資料夾，雙擊打開看步驟；結果請 AI 整理、你確認後存進這一份</td>
+</tr>
+</tbody>
+</table></div>
+<p>自己的規格、<code>my_rule.py</code>、<code>驗收測試資料.csv</code>、<code>驗收預期.md</code>、<code>observe_01</code> 是做完才有的，在專案資料夾裡。附件沒有影片示範錯誤用的小程式、講師的突破範例規格書和故意寫錯的規則檔。</p>
+</div></details><details class="sec glossary" id="ch4-1-5" open><summary><h2>名詞小抄</h2></summary><div class="db"><button type="button" class="gloss-all js-only">全部翻開</button><div class="tw"><table class="gl-table">
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="名詞">Skill</td><td class="definition" data-label="白話" id="ch4-1-5-term2"><div><div>AI 做某類工作時照著讀的固定方法，放在專案裡</div></div></td></tr>
+<tr><td data-label="名詞">規則檔／介面卡／引擎</td><td class="definition" data-label="白話" id="ch4-1-5-term3"><div><div>策略／引擎讀規則的約定／處理資料、成交與記帳</div></div></td></tr>
+<tr><td data-label="名詞">函式（function）</td><td class="definition" data-label="白話" id="ch4-1-5-term4"><div><div>有名字、做一件事的程式段落，如 <code>entry_signal</code></div></div></td></tr>
+<tr><td data-label="名詞">套件（package）／Python 環境</td><td class="definition" data-label="白話" id="ch4-1-5-term5"><div><div>別人寫的功能／這次用的 Python；套件要裝在同一環境</div></div></td></tr>
+<tr><td data-label="名詞">工作目錄</td><td class="definition" data-label="白話" id="ch4-1-5-term6"><div><div>終端機所在資料夾，決定從哪裡找檔案</div></div></td></tr>
+<tr><td data-label="名詞">CSV</td><td class="definition" data-label="白話" id="ch4-1-5-term7"><div><div>表格文字檔；只有表頭不算有資料</div></div></td></tr>
+<tr><td data-label="名詞">UTC／America/New_York</td><td class="definition" data-label="白話" id="ch4-1-5-term8"><div><div>世界協調時間／會處理冬夏令的紐約時區</div></div></td></tr>
+<tr><td data-label="名詞">布林值（boolean）</td><td class="definition" data-label="白話" id="ch4-1-5-term9"><div><div><code>True</code> 成立、<code>False</code> 不成立；<code>None</code> 是缺值</div></div></td></tr>
+<tr><td data-label="名詞"><code>entry_signal</code>／<code>exit_signal</code>／<code>position_size</code></td><td class="definition" data-label="白話" id="ch4-1-5-term10"><div><div>規則檔裡判斷進場／判斷出場／計算要買幾股的程式</div></div></td></tr>
+<tr><td data-label="名詞">驗收測試資料／驗收預期</td><td class="definition" data-label="白話" id="ch4-1-5-term11"><div><div>AI 照規格做的人造日線資料／照規格列出每種情況應該怎麼做的題目</div></div></td></tr>
+<tr><td data-label="名詞">觀察工具（<code>observe_rule.py</code>）</td><td class="definition" data-label="白話" id="ch4-1-5-term12"><div><div>回測引擎裡的程式，記下規則每一天怎麼判斷、每一筆買賣；4-4 請 AI 執行它</div></div></td></tr>
+<tr><td data-label="名詞">基點（bps）</td><td class="definition" data-label="白話" id="ch4-1-5-term13"><div><div>10 bps＝0.1%，這章用來表示單邊滑價</div></div></td></tr>
+<tr><td data-label="名詞">SHA-256（檔案指紋）</td><td class="definition" data-label="白話" id="ch4-1-5-term14"><div><div>從內容算的代碼，用來認出這次跑哪份規則</div></div></td></tr>
+</tbody>
+</table></div>
+</div></details><details class="sec checklist" id="ch4-1-6" open><summary><h2>章末打勾清單</h2></summary><div class="db"><output class="counter js-only" aria-live="polite">已勾 0／8</output><ul>
+<li class="chk"><label><input type="checkbox"> <span>補缺值、核七欄、確認後才生成 <code>my_rule.py</code>；檔案、規格與確認紀錄都在。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>回報有資料夾、指令、預期、輸出、最近改動；先遮憑證，一次只查一件。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span><strong>第一次先做</strong>：在新對話請 AI 照規格出題，自己對過題目（特別是剛好等於門檻的那兩列）；出題的 AI 讀過的檔案裡沒有規則檔。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span><strong>第一次先做</strong>：另開對話請 AI 真的執行 <code>observe_rule.py</code> 比對，不一致的先分清是題目錯還是程式錯；改過程式就整張表重跑。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span><strong>第一次先做</strong>：自己看過三件事（漏掉或多做、證據找得到、還有什麼不能相信），結果存進驗收總表。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span><strong>第 6 章把規則接上模擬帳戶之前（6-1 複製 <code>my_rule.py</code> 之前）</strong>：會影響進場、出場、停損的「還沒驗證」「做不出來」都補完，「不一致」的都處理好、重新檢查過。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>分得清「不一致」「還沒驗證」「做不出來」「只讀過程式」，這幾種都不當成通過。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>第 5 章七項檢查另外跑。</span></label></li>
+</ul>
+</div></details><details class="sec faq" id="ch4-1-7" open><summary><h2>卡住先看（集中 FAQ）</h2></summary><div class="db"><div class="fqs"><details class="fq" id="ch4-1-faq1-1"><summary><strong class="fq-n">FAQ 11</strong> <span class="fq-q">Python 要裝哪一版？打 <code>python</code> 找不到，要換 <code>py</code>？</span></summary><div class="fq-a"><p><strong>3.11 以上都可以，照回測引擎 <code>README.md</code> 第 0 步裝。</strong></p>
+<ul>
+<li class="key-lead"><strong>Windows</strong>：到 python.org 的 Windows 下載頁下載安裝檔（不要點首頁那個大按鈕）。安裝畫面一定要勾「Add python.exe to PATH」，裝完把開著的終端機視窗全部關掉、重開一個，再打 <code>python --version</code>。</li>
+<li class="key-lead"><strong>跳出 Microsoft Store，或寫 <code>Python was not found</code></strong>：改打 <code>py --version</code>。看得到版本號，之後所有指令裡的 <code>python</code> 都換成 <code>py</code>。</li>
+<li class="key-lead"><strong>Mac</strong>：打 <code>python3 --version</code>；裝完 Python 還要另外裝憑證，照 README「如果你用 Mac」做。</li>
+</ul>
+<p>不確定電腦裡裝了哪一版，也可以直接請 AI 幫你檢查。</p></div></details><details class="fq" id="ch4-1-faq1-2"><summary><strong class="fq-n">FAQ 14</strong> <span class="fq-q">規則包放好了，怎麼確認 Skill 真的裝成？</span></summary><div class="fq-a"><p><strong>開一個新的工作階段，叫叫看。</strong></p>
+<ul>
+<li class="key-lead"><strong>Claude Code</strong>：在專案資料夾開新的工作階段（或重開專案），輸入框打 <code>/</code> 再打 <code>strategy</code>，清單出現 <code>strategy-spec</code> 就是裝好了。</li>
+<li class="key-lead"><strong>Codex</strong>：重新開啟後，訊息開頭打 <code>$strategy-spec</code>。</li>
+</ul>
+<p>叫不出來，先查三件事：Skill 檔有沒有放在你開的那個專案資料夾裡（Claude Code 看 <code>.claude/skills/strategy-spec/SKILL.md</code>，Codex 看 <code>.agents/skills/strategy-spec/SKILL.md</code>；<code>AGENTS.md</code>、<code>CLAUDE.md</code> 照規則包 README 另外放好）；看不到點開頭的資料夾，是不是被隱藏了（Windows 11 開「檢視 → 顯示 → 隱藏的項目」，Mac 按 Command＋Shift＋句點）；有沒有開新的工作階段。</p>
+<p>叫得出來之後，第一次用時再看一眼：AI 有沒有先問你規格裡缺的數值、等你確認才動手。這樣才算真的照 Skill 在做。</p></div></details><details class="fq" id="ch4-1-faq1-3"><summary><strong class="fq-n">FAQ 15</strong> <span class="fq-q">免費網頁版怎麼來回？檔名多了 <code>.txt</code> 怎麼辦？</span></summary><div class="fq-a"><p><strong>網頁版看不到你電腦裡的檔案，檔案要自己上傳、自己存、自己跑。</strong></p>
+<ol>
+<li>規格書和 <code>規則檔介面卡.md</code> 用上傳的，不要整段貼進輸入框；提示詞用 <code>2_AI寫程式.md</code> 第 2 條，「見附件：」後面換成你的檔名。</li>
+<li>AI 給你完整的單一檔案後，Windows 貼進記事本「另存新檔」：存檔類型選「所有檔案」、編碼選 UTF-8，檔名打 <code>my_rule.py</code>。Mac 用「文字編輯」，先選「格式 → 製作純文字格式」再存。</li>
+<li>存完到檔案總管看一眼副檔名。變成 <code>my_rule.py.txt</code>，就按右鍵「重新命名」，把最後的 <code>.txt</code> 刪掉，跳出提醒按「是」。看不到副檔名：Windows 11 開「檢視 → 顯示 → 副檔名」。</li>
+<li>程式要在自己電腦跑，AI 寫的「預期結果」不算數。出錯要貼回去之前，先確認畫面上沒有金鑰、帳號；開新對話時，規格書和介面卡要重新上傳。</li>
+</ol></div></details><details class="fq" id="ch4-1-faq1-4"><summary><strong class="fq-n">FAQ 17</strong> <span class="fq-q">程式跑出一堆紅字，要貼哪一段給 AI？</span></summary><div class="fq-a"><p><strong>先找最後的錯誤結論，再往上找「你自己的檔案」那一行。</strong></p>
+<p>Python 報錯時，最下面那一行通常寫著是什麼錯；往上會看到好幾段「File …, line …」，找檔名是你自己的那一段（例如 <code>my_rule.py</code>），就是出錯的位置。最後一行也可能只是前面錯誤造成的結果，拿不準就把整個報錯區塊都留著。</p>
+<p>貼給 AI 時，用 <code>2_AI寫程式.md</code> 第 4 條「錯誤訊息精簡回報」，填四格：在哪個資料夾、打了什麼指令；原本預期什麼；實際輸出；最近改過什麼。一次只查一件事。貼之前先把金鑰、密碼、帳號遮掉。</p></div></details><details class="fq" id="ch4-1-faq1-5"><summary><strong class="fq-n">FAQ 18</strong> <span class="fq-q">缺套件、金鑰沒讀到、日期差一天、資料空空的，各是什麼意思？</span></summary><div class="fq-a"><p><strong>四種都先查清楚是哪裡出問題，再動手改。</strong> 4-2 那張表是查的順序：</p>
+<ul>
+<li class="key-lead"><strong>缺套件</strong>（<code>No module named …</code>）：只代表這一次跑的那支 Python 找不到它。先確認用的是哪一支 Python，那一支需要又沒裝，才裝；在別的環境裝過不算。</li>
+<li class="key-lead"><strong>金鑰沒讀到</strong>（例如找不到 <code>TIINGO_TOKEN</code>）：先查這支程式從哪裡讀金鑰。抓 Tiingo 資料的程式只讀同一個終端機視窗設好的 token，不讀 <code>.env</code>；token 到 5-2 才設，也不要貼給 AI。</li>
+<li class="key-lead"><strong>日期差一天</strong>：美股日線要用紐約的日期。修的是程式換算日期的方式（先轉成 <code>America/New_York</code> 再取日期），不是改電腦時區，也不是硬扣一天。這種錯常常沒有紅字。</li>
+<li class="key-lead"><strong>資料空空的</strong>（「樣本內一根 K 棒都不剩」）：先查資料檔的位置、欄位、有沒有資料列，再查起訖日期和切點。沒有資料不等於條件不成立，也不要為了讓程式跑完去改規格或切點。</li>
+</ul></div></details></div>
+</div></details><details class="sec quizsec" id="ch4-1-8" open><summary><h2>自我檢核（不計分）</h2></summary><div class="db"><output class="score js-only" aria-live="polite">答對 0／5</output><div class="quiz" id="ch4-1-q1"><p class="qq"><span class="qn">1</span>AI 交出 my_rule.py，回覆「完成」。現在最適合怎麼判斷？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>檔案有產生，規則就驗收完了</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>只要 Skill 裝好了，就不需要自己核對</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">C</span><span>先確認檔案與規格對應，再用實際執行與逐日證據驗收</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：C</strong>　有檔案還要驗；缺做、多做、邊界判斷錯，都得對規格查。</p></details></div><div class="quiz" id="ch4-1-q2"><p class="qq"><span class="qn">2</span>看到「No module named requests」，下一步先做什麼？</p><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="ol">A</span><span>先確認這次實際用了哪支 Python，再查同一環境是否需要及已安裝套件</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>立刻在另一個終端機安裝 requests</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>改買進條件再跑一次</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：A</strong>　套件分環境；用測試資料跑不需要 requests，不用為了重現影片裡的錯誤先去裝。</p></details></div><div class="quiz" id="ch4-1-q3"><p class="qq"><span class="qn">3</span>請 AI 出驗收題目，哪個做法才對？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>直接在寫程式的那個對話請它順便出題</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">B</span><span>開一個新對話，只給規格、不給程式，出好題目先自己對規格確認，再另開對話執行程式比對</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>題目出好就直接拿去檢查程式，不用自己看</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：B</strong>　AI 看過程式就可能照程式列預期，程式錯了題目也跟著錯；題目要先由你對規格確認。</p></details></div><div class="quiz" id="ch4-1-q4"><p class="qq"><span class="qn">4</span>題目寫那一天不進場，程式那天也沒買，但那天手上已經有持股。可以寫「一致」嗎？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>可以，結果一樣就是一致</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>可以，反正沒有成交</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">C</span><span>不行，有持股時程式根本沒判斷要不要進場，要寫「還沒驗證」</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：C</strong>　程式沒有問到這個條件，就證明不了進場判斷是對的。</p></details></div><div class="quiz" id="ch4-1-q5"><p class="qq"><span class="qn">5</span>檢查完，「會影響停損」的一列寫著「還沒驗證」，接下來怎麼做？</p><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="ol">A</span><span>照第 5 條「要補還沒驗證的情況時」那一句請出題的 AI 補做題目，你確認後再檢查；6-1 之前補完</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>寫成通過，反正其他列都一致</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>改停損的數字，讓結果一致</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：A</strong>　還沒驗證不能當成通過；補題目，不改規格。</p></details></div></div></details></section><nav class="next-ch" aria-label="下一章"><a href="ch5.html"><span><small>下一章</small><strong>第 5 章　回測與驗收</strong></span><i aria-hidden="true">→</i></a></nav></main></div><dialog class="shot-dialog" id="shot-dialog" aria-labelledby="shot-caption"><div class="shot-head"><strong id="shot-caption">操作截圖</strong><button type="button">關閉截圖</button></div><div class="shot-body" tabindex="0" aria-label="截圖區，可捲動"><img alt=""></div></dialog><script>
+(function(){
+ 'use strict';
+ var root=document.documentElement;
+ root.classList.add('js');
+ var tbtn=document.getElementById('theme');
+ function setTheme(theme){root.setAttribute('data-theme',theme);tbtn.textContent=theme==='dark'?'淺色':'深色';tbtn.setAttribute('aria-label',theme==='dark'?'切換淺色主題':'切換深色主題');tbtn.setAttribute('aria-pressed',theme==='dark'?'true':'false');}
+ setTheme('light');
+ tbtn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+ function all(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});}
+ document.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){all(b.dataset.expand==='true');});});
+ var toc=document.getElementById('toc'),toggle=document.getElementById('toc-toggle');
+ var search=document.getElementById('toc-search'),tocList=document.getElementById('toc-list');
+ var results=document.getElementById('toc-results'),status=document.getElementById('toc-status');
+ function normalize(text){return text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s/g,'');}
+ var entries=Array.from(tocList.querySelectorAll('a'),function(link){
+  var target=document.getElementById(link.hash.slice(1));
+  var filenames=Array.from(target.querySelectorAll('code')).filter(function(code){
+   return code.closest('details.sec,details.sub')===target;
+  }).map(function(code){return normalize(code.textContent);});
+  return {link:link,terms:[normalize(link.textContent)].concat(filenames)};
+ });
+ search.addEventListener('input',function(){
+  var query=normalize(search.value);
+  tocList.hidden=Boolean(query);results.replaceChildren();
+  var count=0;
+  if(query)entries.forEach(function(entry){
+   if(!entry.terms.some(function(term){return term.includes(query);}))return;
+   var item=document.createElement('li');item.appendChild(entry.link.cloneNode(true));results.appendChild(item);count++;
+  });
+  status.textContent=query?(count?'找到 '+count+' 個位置':'找不到這個詞，試試節號或檔名。'):'';
+ });
+ function closeToc(focus){toc.hidden=true;toggle.setAttribute('aria-expanded','false');if(focus)toggle.focus();}
+ toggle.addEventListener('click',function(){
+  toc.hidden=!toc.hidden;toggle.setAttribute('aria-expanded',String(!toc.hidden));
+  if(!toc.hidden){var focus=matchMedia('(pointer:coarse)').matches?document.getElementById('toc-close'):search;focus.focus();}
+ });
+ document.getElementById('toc-close').addEventListener('click',function(){closeToc(true);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!toc.hidden)closeToc(true);});
+ document.addEventListener('click',function(e){if(!toc.hidden&&!toc.contains(e.target)&&!toggle.contains(e.target))closeToc(false);});
+ function reveal(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+ function goHash(){
+  var id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+  var el=document.getElementById(id);if(!el)return;
+  reveal(el);el.scrollIntoView({block:'start'});
+ }
+ window.addEventListener('hashchange',goHash);
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!el)return;
+  reveal(el);closeToc(false);requestAnimationFrame(function(){el.scrollIntoView({block:'start'});});
+  el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+  document.querySelectorAll('.chips a').forEach(function(c){c.removeAttribute('aria-current');});
+  document.querySelectorAll('.chips a').forEach(function(c){if(c.hash===a.hash)c.setAttribute('aria-current','location');});
+ });
+ var shotDialog=document.getElementById('shot-dialog');
+ if(typeof shotDialog.showModal==='function'){
+  var enlarged=shotDialog.querySelector('img'),caption=shotDialog.querySelector('strong');
+  shotDialog.querySelector('button').addEventListener('click',function(){shotDialog.close();});
+  document.querySelectorAll('main .db img').forEach(function(img){
+   var button=document.createElement('button');button.type='button';button.className='zoom-shot';
+   var zoom=img.alt.indexOf('示意圖')===0?'放大圖片':'放大截圖';
+   var label=document.createElement('span');label.textContent=zoom;label.setAttribute('aria-hidden','true');
+   button.setAttribute('aria-label',zoom+(img.alt?'：'+img.alt:''));
+   img.before(button);button.append(img,label);
+   button.addEventListener('click',function(){
+    enlarged.src=img.src;enlarged.alt=img.alt;caption.textContent=img.alt||'操作截圖';shotDialog.showModal();
+   });
+  });
+ }
+ document.querySelectorAll('.glossary').forEach(function(section){
+  var table=section.querySelector('.gl-table');if(!table)return;
+  table.classList.add('enhanced');
+  var buttons=[];
+  table.querySelectorAll('tbody tr').forEach(function(row){
+   var term=row.cells[0],definition=row.cells[1];if(!definition)return;
+   var b=document.createElement('button');b.type='button';b.className='term-toggle';
+   while(term.firstChild)b.appendChild(term.firstChild);term.appendChild(b);
+   b.setAttribute('aria-controls',definition.id);b.setAttribute('aria-expanded','false');
+   b.addEventListener('click',function(){set(row,b,!row.classList.contains('revealed'));updateLabel();});
+   buttons.push(b);
+  });
+  function set(row,b,open){row.classList.toggle('revealed',open);b.setAttribute('aria-expanded',String(open));}
+  var allButton=section.querySelector('.gloss-all');
+  function updateLabel(){allButton.textContent=buttons.every(function(b){return b.getAttribute('aria-expanded')==='true';})?'全部蓋回':'全部翻開';}
+  allButton.addEventListener('click',function(){var open=buttons.some(function(b){return b.getAttribute('aria-expanded')!=='true';});buttons.forEach(function(b){set(b.closest('tr'),b,open);});updateLabel();});
+ });
+ document.querySelectorAll('.checklist').forEach(function(section){
+  var boxes=section.querySelectorAll('input[type="checkbox"]'),counter=section.querySelector('.counter');
+  function count(){counter.textContent='已勾 '+Array.from(boxes).filter(function(b){return b.checked;}).length+'／'+boxes.length;}
+  boxes.forEach(function(b){b.checked=false;b.addEventListener('change',count);});count();
+ });
+ document.querySelectorAll('.quizsec').forEach(function(section){
+  var questions=section.querySelectorAll('.quiz'),score=section.querySelector('.score'),correct=new Set();
+  questions.forEach(function(q){
+   var fb=q.querySelector('.fb'),ans=q.querySelector('.ans');
+   q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('ok','bad','right');x.setAttribute('aria-pressed','false');});
+    var ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'bad');b.setAttribute('aria-pressed','true');
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.textContent=ok?'答對了。':'不對喔，正確答案和解釋在下面。';
+    if(!ok){q.querySelectorAll('.opt').forEach(function(x){if(x.dataset.ok==='1')x.classList.add('right');});}
+    q.classList.add('answered');if(ok)correct.add(q.id);else correct.delete(q.id);
+    ans.open=true;
+    score.textContent='答對 '+correct.size+'／'+questions.length;
+   });});
+  });
+ });
+ // Follow-along steps: tick boxes only live while the page is open.
+ document.querySelectorAll('.steps').forEach(function(box){
+  var steps=Array.from(box.querySelectorAll('.st')),wizard=box.dataset.mode==='wizard',pos=0;
+  var count=box.querySelector('.st-count'),bar=box.querySelector('.st-bar>span'),finish=box.querySelector('.st-finish');
+  var prev=box.querySelector('.st-prev'),next=box.querySelector('.st-next'),dots=box.querySelector('.st-dots'),dotButtons=[];
+  function isDone(s){return s.classList.contains('done');}
+  function mark(s,on){s.classList.toggle('done',on);s.classList.remove('peek');s.querySelector('.st-done input').checked=on;}
+  function keepInView(){var r=box.getBoundingClientRect(),c=document.querySelector('.chips'),top=c?c.getBoundingClientRect().bottom:70;if(r.top<top)box.scrollIntoView({block:'start'});}
+  function update(){
+   var n=steps.filter(isDone).length;
+   count.textContent='完成 '+n+'／'+steps.length;bar.style.width=(n/steps.length*100)+'%';
+   if(!wizard){pos=steps.findIndex(function(s){return !isDone(s);});if(pos<0)pos=steps.length;}
+   steps.forEach(function(s,i){
+    s.classList.toggle('current',i===pos);
+    var h=s.querySelector('.st-head');
+    if(!wizard&&isDone(s))h.setAttribute('aria-expanded',String(s.classList.contains('peek')));else h.removeAttribute('aria-expanded');
+   });
+   finish.hidden=wizard?pos<steps.length:n<steps.length;
+   if(wizard){
+    prev.disabled=pos===0;next.hidden=pos>=steps.length;
+    if(pos<steps.length)next.textContent=isDone(steps[pos])?'下一步':(pos===steps.length-1?'做完了，收工':'做完了，下一步');
+    dotButtons.forEach(function(d,i){d.classList.toggle('done',isDone(steps[i]));if(i===pos)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');});
+   }
+  }
+  function go(i){pos=Math.max(0,Math.min(steps.length,i));update();keepInView();}
+  steps.forEach(function(s,i){
+   var cb=s.querySelector('.st-done input');cb.checked=false;
+   cb.addEventListener('change',function(){mark(s,cb.checked);if(wizard&&cb.checked&&i===pos)go(i+1);else update();});
+   s.querySelector('.st-head').addEventListener('click',function(){if(!wizard&&isDone(s)){s.classList.toggle('peek');update();}});
+   if(dots){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','第 '+(i+1)+' 步');d.addEventListener('click',function(){go(i);});dots.appendChild(d);dotButtons.push(d);}
+  });
+  if(wizard){
+   prev.addEventListener('click',function(){go(pos-1);});
+   next.addEventListener('click',function(){if(pos<steps.length){mark(steps[pos],true);go(pos+1);}});
+   var again=document.createElement('button');again.type='button';again.textContent='回第 1 步';again.style.marginLeft='10px';
+   again.addEventListener('click',function(){go(0);});finish.appendChild(again);
+  }
+  update();
+ });
+ // Only mark an expanded section that was actually visible before scrolling past it.
+ var seen=new WeakSet(),done=new WeakSet(),nodes=document.querySelectorAll('.route-card');
+ var bar=document.querySelector('.prog'),scheduled=false;
+ function progress(){
+  scheduled=false;var height=root.scrollHeight-window.innerHeight;
+  bar.style.transform='scaleX('+(height>0?Math.min(1,Math.max(0,window.scrollY/height)):0)+')';
+  currentChip();
+  nodes.forEach(function(node){
+   if(!node.open||done.has(node)||!node.getClientRects().length)return;
+   var rect=node.getBoundingClientRect();
+   if(rect.top<window.innerHeight&&rect.bottom>64)seen.add(node);
+   if(seen.has(node)&&rect.bottom<=stuckBottom()){done.add(node);node.classList.add('done');node.querySelector('.read-mark').setAttribute('aria-label','已讀');node.querySelector('.read-mark').removeAttribute('aria-hidden');}
+  });
+ }
+ function stuckBottom(){var c=document.querySelector('.chips');return c?c.getBoundingClientRect().bottom:70;}
+ // Highlight the chip of the section currently under the pinned bars and keep it visible in the row.
+ var chipRows=document.querySelectorAll('.chips');
+ function currentChip(){
+  chipRows.forEach(function(row){
+   var line=row.getBoundingClientRect().bottom+48,cur=null;
+   row.querySelectorAll('a').forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(el&&el.getClientRects().length&&el.getBoundingClientRect().top<=line)cur=a;});
+   row.querySelectorAll('a').forEach(function(a){if(a===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+   if(cur){var l=cur.offsetLeft-row.offsetLeft,r=l+cur.offsetWidth;if(l<row.scrollLeft+16||r>row.scrollLeft+row.clientWidth-16)row.scrollLeft=l-row.clientWidth/2+cur.offsetWidth/2;}
+  });
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(progress);}}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+ document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',schedule);});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(schedule).observe(document.querySelector('main'));
+ // Expand every answer before print, then restore the on-screen reading state.
+ var printState=[];
+ window.addEventListener('beforeprint',function(){printState=Array.from(document.querySelectorAll('main details')).map(function(d){return[d,d.open];});all(true);});
+ window.addEventListener('afterprint',function(){printState.forEach(function(pair){pair[0].open=pair[1];});printState=[];schedule();});
+ document.querySelectorAll('.codebox .copy').forEach(function(b){
+  b.addEventListener('click',function(){
+   var text=b.parentNode.querySelector('code').textContent;
+   function done(ok){b.textContent=ok?'已複製':'請手動選取複製';b.focus({preventScroll:true});setTimeout(function(){b.textContent='複製';},2000);}
+   function fallback(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);done(ok);}
+   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){done(true);},fallback);}else{fallback();}
+  });
+ });
+ goHash();progress();
+})();
+
+(function(){
+ 'use strict';
+ var boxes=Array.from(document.querySelectorAll('[data-fold]'));
+ boxes.forEach(function(box,index){
+  var pre=box.querySelector('pre'),code=pre.querySelector('code'),button=null,chosen=false;
+  pre.id=pre.id||'prompt-content-'+index;
+  function measure(){
+   if(!pre.getClientRects().length||!pre.clientWidth)return;
+   var style=getComputedStyle(pre),line=parseFloat(style.lineHeight),padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+   // Range measures the text, even when its parent is already clipped.
+   var range=document.createRange();range.selectNodeContents(code);
+   var height=range.getBoundingClientRect().height;
+   var long=box.dataset.fold==='code'||height>line*6+.5;
+   box.style.setProperty('--preview',(line*4+padding)+'px');
+   if(long&&!button){
+    button=document.createElement('button');button.type='button';button.className='fold-toggle';
+    button.setAttribute('aria-controls',pre.id);pre.after(button);
+    button.addEventListener('click',function(){
+     chosen=true;var collapse=!box.classList.contains('folded');
+     box.classList.toggle('folded',collapse);update();
+     if(collapse){var top=box.getBoundingClientRect().top;var inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||90;if(top<inset)window.scrollBy({top:top-inset,behavior:'instant'});}
+    });
+   }
+   if(button){button.hidden=!long;box.classList.add('fold-ready');if(!long)box.classList.remove('folded');else if(!chosen)box.classList.add('folded');update();}
+  }
+  function update(){button.textContent=box.classList.contains('folded')?'展開全文':'收合';button.setAttribute('aria-expanded',String(!box.classList.contains('folded')));}
+  box.expandPrompt=function(){chosen=true;box.classList.remove('folded');if(button)update();};
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(pre);
+  window.addEventListener('resize',measure,{passive:true});
+  document.addEventListener('toggle',measure,true);measure();
+ });
+ // A browser find must also reveal matching text in a clipped prompt.
+ function expandForFind(){boxes.forEach(function(b){b.expandPrompt();});}
+ document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')expandForFind();});
+ document.addEventListener('input',function(e){if(e.target.id==='toc-search'&&e.target.value)expandForFind();});
+})();
+
+/* 行內的完整指令後面加「複製」鈕；只提到檔名或半截指令的不加（2026-12-19） */
+(function(){
+ 'use strict';
+ var START=/^(?:(?:python3?|py|pip3?|pytest|git|ssh|scp|sudo|systemctl|journalctl|npm|claude|codex|winget|curl|export|cp|mkdir|chmod|Set-Location) \S|cd [~.\/\\'"A-Za-z]|open -\S+ \S|\$env:\w+\s*=|\/[a-z][a-z-]+ \S)/;
+ var PART=['python run.py','python minute_run.py','python run.py --compare','systemctl status'];
+ var root=document.querySelector('main')||document.body;
+ function full(text){return START.test(text)&&PART.indexOf(text)<0;}
+ function copy(text,button){
+  function done(ok){button.textContent=ok?'已複製':'請手動選取';clearTimeout(button._t);button._t=setTimeout(function(){button.textContent='複製';},2000);}
+  function fallback(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);button.focus({preventScroll:true});done(ok);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true);},fallback);else fallback();
+ }
+ function make(text,cls){
+  var b=document.createElement('button');b.type='button';b.className=cls;b.textContent='複製';
+  b.setAttribute('aria-live','polite');b.title='複製這段文字';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(text,b);});
+  return b;
+ }
+ var style=document.createElement('style');
+ style.textContent='.cmd-copy{display:inline-block;min-height:30px;min-width:0;margin:2px 2px 2px 6px;padding:1px 10px;font:inherit;font-size:13px;line-height:1.6;vertical-align:middle;white-space:nowrap;cursor:pointer;color:var(--teal,#1f6f6b);background:var(--panel,#fff);border:1px solid var(--teal,#1f6f6b);border-radius:8px}'
+  +'.cmd-copy:hover{background:var(--teal-soft,#e0f0ee)}.cmd-copy:focus-visible{outline:2px solid var(--teal,#1f6f6b);outline-offset:2px}'
+  +'.cmd-pre{position:relative}.cmd-pre>pre{padding-right:84px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:52px;box-sizing:border-box}.cmd-pre>.cmd-copy{position:absolute;top:11px;right:10px;margin:0}'
+  +'@media print{.cmd-copy{display:none!important}.cmd-pre>pre{padding-right:14px}}';
+ document.head.appendChild(style);
+ Array.prototype.slice.call(root.querySelectorAll('code')).forEach(function(code){
+  if(code.closest('pre,a,button,summary,h1,h2,h3,h4,nav,noscript'))return;
+  var text=code.textContent.replace(/\s+/g,' ').trim();
+  if(full(text))code.after(make(text,'cmd-copy'));
+ });
+ Array.prototype.slice.call(root.querySelectorAll('pre')).forEach(function(pre){
+  if(pre.closest('.codebox'))return;
+  var box=document.createElement('div');box.className='cmd-pre';pre.before(box);box.appendChild(pre);
+  box.appendChild(make(pre.textContent.replace(/\n+$/,''),'cmd-copy'));
+ });
+})();
+</script><script src="assets/sidenav.js" data-levels="h2,h3"></script></body></html>

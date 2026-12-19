@@ -1,0 +1,11 @@
+/* The guides keep their original geometry; only palette and dark colors change. */
+:root{--bg:#f6f1e7;--panel:#fffdf8;--ink:#2a2723;--muted:#6b6257;--line:#e6dccb;--teal:#1f6f6b;--teal-soft:#e0f0ee;--rust:#c2562b;--code:#eee8dd;color-scheme:light}
+:root[data-theme=dark]{--bg:#1c1c1a;--panel:#272723;--ink:#f3eee5;--muted:#c4bbae;--line:#555046;--teal:#91d6ce;--teal-soft:#233c39;--rust:#e78b60;--code:#3c3932;color-scheme:dark}
+body{color:var(--ink);background:var(--panel)}
+h1,h2,h3{color:var(--teal)}h1{border-bottom-color:var(--teal)}
+th,.top{background:var(--teal-soft)}td,th,.top{border-color:var(--line)}
+a{color:var(--teal)}code,pre{background:var(--code)}
+:root[data-theme=dark] .fig{background:var(--code)}
+:root[data-theme=dark] .fig .tag,:root[data-theme=dark] details.fig summary{color:var(--rust)}
+/* 手機：表格在自己的框裡左右捲、長網址與指令換行，整頁不超出畫面 */
+@media (max-width:700px){table{display:block;overflow-x:auto}a,code{overflow-wrap:anywhere}pre{overflow-x:auto}}

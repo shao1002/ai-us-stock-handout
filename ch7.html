@@ -1,0 +1,975 @@
+<!doctype html><html lang="zh-Hant-TW" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 7 章　雲端排程與通知｜講義</title><style>
+:root{color-scheme:light;--bg:#f6f1e7;--panel:#fffdf8;--ink:#2a2723;--muted:#6b6257;--line:#e6dccb;--accent:#ae4823;--rust:#c2562b;--accent-soft:#fbe8dd;--teal:#1f6f6b;--teal-soft:#e0f0ee;--hl:#ffe49a;--warn:#a3381b;--warn-soft:#fdebe4;--tip:#705600;--tip-soft:#fff5cf;--ok:#17683a;--ok-soft:#e7f5ec;--bad:#a32b23;--bad-soft:#fcebe8;--code:#eee8dd;--dot:rgba(120,100,70,.10)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1c1a;--panel:#272723;--ink:#f3eee5;--muted:#c4bbae;--line:#555046;--accent:#ffb18b;--rust:#e78b60;--accent-soft:#483024;--teal:#91d6ce;--teal-soft:#233c39;--hl:#645121;--warn:#ffb39e;--warn-soft:#472d26;--tip:#f4d77d;--tip-soft:#3e3722;--ok:#9de0b5;--ok-soft:#243d2d;--bad:#ffb8ad;--bad-soft:#4a2b28;--code:#3c3932;--dot:rgba(225,204,173,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:136px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;overflow-wrap:anywhere}
+.num,.badge,.qn,.ol,.score,.counter{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-height:44px;max-width:100%;touch-action:manipulation}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:var(--code);padding:.1em .3em;border-radius:4px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;padding:8px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.course{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-short{display:none}
+.top button{flex:none;border-radius:999px;font-size:14px;white-space:nowrap}
+#toc-toggle{border-color:var(--teal);color:var(--teal);font-weight:700}
+.prog{position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--rust);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.wrap{max-width:920px;margin:auto}
+main{padding:18px 34px 90px;min-width:0}
+.hero{margin:16px 0 24px;padding:26px 34px 32px;border:1px solid #214f4a;border-radius:14px;
+ color:#fdf8ec;background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff0b 39px 40px),#173f3c;
+ box-shadow:inset 0 -4px 0 #d39068}
+h1{margin:0;font-size:clamp(25px,3.5vw,37px);line-height:1.38;min-width:0}
+.chapter-kicker{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;color:#c2e4dc;margin-bottom:6px}
+.chapter-title{display:block}
+.chapter+.chapter{margin-top:70px;border-top:1px solid var(--line);padding-top:22px}
+.sec,.sub{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:20px 0;box-shadow:0 3px 0 var(--line);min-width:0}
+.sec::before,.sub::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:6px;border-radius:0 6px 6px 0;background:var(--rust)}
+summary{list-style:none;cursor:pointer;min-height:44px;position:relative}
+summary::-webkit-details-marker{display:none}
+.sec>summary,.sub>summary{display:flex;align-items:center;gap:10px;padding:17px 23px 10px 26px}
+.sec>summary::after,.sub>summary::after{content:"＋";color:var(--muted);margin-left:auto;flex:none;font-size:18px}
+.sec[open]>summary::after,.sub[open]>summary::after{content:"−"}
+h2,h3{margin:0;font-size:19px;line-height:1.65;min-width:0}
+h3{display:flex;align-items:flex-start;gap:10px;font-size:18px}
+h3>span:last-child{min-width:0}
+.db h4{margin:26px 0 6px;font-size:17px;line-height:1.6;color:var(--accent);display:flex;align-items:center;gap:10px}
+.db h4::after{content:"";flex:1;min-width:20px;border-top:1px dashed var(--line)}
+.badge{background:var(--rust);color:#fff;border-radius:8px;padding:1px 9px;white-space:nowrap;font-size:16px;line-height:1.85;flex:none}
+:root[data-theme="dark"] .badge{color:#211c18}
+.db{padding:0 22px 18px 26px;min-width:0}
+.db p{margin:10px 0}
+.db ul,.db ol{padding-left:1.35em;margin:8px 0}
+.db li{margin:10px 0}
+.db img{display:block;max-width:100%;height:auto;margin:10px 0;border:1px solid var(--line,#ccc);border-radius:8px}
+.key-lead>strong:first-child{color:var(--teal)}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.box{border-radius:10px;padding:10px 15px;margin:16px 0;border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box.warn .box-label{color:var(--warn)}
+.box.tip{background:var(--tip-soft);border-color:var(--tip)}
+.box.tip .box-label{color:var(--tip)}
+.box .box-label{font-weight:700;margin:0}
+.box p:last-child{margin-bottom:0}
+.outcomes{border:0;background:none;box-shadow:none;margin:0 0 22px}
+.outcomes::before{display:none}
+.outcomes>summary{padding:0 0 10px;min-height:44px}
+.outcomes>summary h2{font-size:16px;font-weight:400;color:var(--muted)}
+.outcomes>.db{padding:0}
+.outcomes .got{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:result}
+.got>li{margin:0;padding:16px 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 0 var(--line);font-size:16px;line-height:1.8;counter-increment:result}
+.got>li::before{content:"0" counter(result);display:block;color:var(--accent);font:700 16px Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.got strong{color:var(--teal);font-weight:700}
+.chips{position:sticky;top:61px;z-index:15;display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:22px -34px;padding:8px 34px;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel);text-decoration:none;font-size:14px}
+.chips a:hover,.chips a[aria-current]{background:var(--teal);border-color:var(--teal);color:var(--panel)}
+:root[data-theme="dark"] .chips a[aria-current],:root[data-theme="dark"] .chips a:hover{color:var(--bg)}
+.sec:has(>.db>.route){background:none;border:0;box-shadow:none}
+.sec:has(>.db>.route)::before{display:none}
+.sec:has(>.db>.route)>.db{padding:0}
+.sec:has(>.db>.route)>summary{padding-left:0}
+.route{position:relative;margin-left:26px}
+.route::before{content:"";position:absolute;left:-17px;top:20px;bottom:24px;width:2px;background:var(--line)}
+.route-node{position:absolute;left:-28px;top:24px;width:23px;height:23px;border-radius:50%;border:2px solid var(--teal);background:var(--bg);color:var(--teal);font-size:13px;line-height:19px;text-align:center}
+.done .route-node{background:var(--teal);color:var(--panel)}
+.done .route-node::after{content:"✓"}
+.read-mark{display:none;font-weight:700;color:var(--teal);flex:none}
+.tw{margin:16px 0;max-width:100%}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.75}
+th,td{border:1px solid var(--line);padding:11px 12px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th{background:var(--bg);font-weight:700}
+.comparison th:not(:first-child),.comparison td:not(:first-child){background:var(--teal-soft)}
+.comparison th:first-child,.comparison td:first-child{width:34%}
+.comparison th:nth-child(3),.comparison td:nth-child(3){background:var(--accent-soft)}
+.gloss-all{margin:2px 0 8px;color:var(--teal);border-color:var(--teal)}
+.gl-table.enhanced{display:block}
+.gl-table.enhanced thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gl-table.enhanced tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.gl-table.enhanced tr{display:block;border:1px solid var(--line);background:var(--accent-soft);border-radius:12px;min-width:0;overflow:hidden}
+.gl-table.enhanced td{display:block;padding:0;border:0;width:auto}
+.term-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:100px;background:none;border:0;border-radius:0;padding:14px;text-align:left;font-weight:700;line-height:1.65}
+.term-toggle::after{content:"＋";color:var(--accent);flex:none}
+.term-toggle:focus-visible{outline-offset:-4px}
+.term-toggle[aria-expanded="true"]::after{content:"−"}
+.gl-table.enhanced .definition{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease;background:var(--panel)}
+.gl-table.enhanced .definition>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .24s}
+.definition>div>div{padding:12px 14px}
+.gl-table.enhanced .revealed .definition{grid-template-rows:1fr}
+.gl-table.enhanced .revealed .definition>div{visibility:visible}
+.counter,.score{display:block;width:fit-content;background:var(--teal-soft);color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:16px;font-weight:700;margin:4px 0 14px}
+.quizsec>.db>.score{position:sticky;top:72px;z-index:2}
+li.chk{list-style:none;margin-left:-1.35em;border-bottom:1px dashed var(--line)}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 4px;min-height:44px;cursor:pointer}
+.chk input{appearance:none;width:24px;height:24px;border:2px solid var(--teal);border-radius:6px;flex:none;margin:3px 0 0;background:var(--panel);display:grid;place-content:center}
+.chk input:checked{background:var(--teal)}
+.chk input:checked::after{content:"✓";color:var(--panel);font-size:18px;line-height:1}
+.chk input:checked+span{color:var(--muted)}
+.faq ul{list-style:none;padding:0}
+.faq li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.faq li>strong:first-child{flex:none;background:var(--teal-soft);border-radius:7px;color:var(--teal);padding:1px 8px;font-size:15px;white-space:nowrap}
+.fqs{display:grid;gap:10px;margin:12px 0}
+.fq{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
+.fq[open]{border-color:var(--teal);background:var(--panel)}
+.fq>summary{display:flex;align-items:baseline;gap:12px;padding:11px 14px;font-weight:700;line-height:1.7}
+.fq>summary::after{content:"＋";color:var(--accent);margin-left:auto;flex:none;font-size:18px}
+.fq[open]>summary::after{content:"−"}
+.fq-n{flex:none;background:var(--teal-soft);border-radius:7px;color:var(--teal);padding:1px 8px;font-size:15px;white-space:nowrap}
+.fq-q{min-width:0}
+.fq-a{padding:2px 16px 10px;border-top:1px dashed var(--line)}
+.faq .fq-a ul,.faq .fq-a ol{padding-left:1.35em}
+.faq .fq-a ul{list-style:disc}
+.faq .fq-a li{display:list-item;padding:0;border:0;margin:6px 0}
+.faq .fq-a li>strong:first-child{display:inline;background:none;padding:0;font-size:inherit;white-space:normal}
+.quiz{border:2px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:var(--bg)}
+.qq{font-weight:700}
+.qn{display:inline-block;margin-right:10px;color:var(--accent);font-size:18px}
+ol.opts{list-style:none;padding:0;margin:14px 0 0}
+.opts li{margin:8px 0}
+.opt{display:flex;gap:12px;width:100%;text-align:left;align-items:baseline;background:var(--panel);padding:10px 12px;line-height:1.7}
+.ol{color:var(--accent);font-weight:700;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.ok .ol{color:var(--ok)}.opt.bad .ol{color:var(--bad)}
+.fb{font-weight:700}.fb:empty{display:none}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.ans>summary{color:var(--teal);padding:8px 0;min-height:44px}
+@media screen{.js .quiz:not(.answered) .ans{display:none}}.js .quiz .ans>summary{display:none}
+.opt.right{border-color:var(--ok);border-style:dashed}
+.toc{position:fixed;z-index:25;top:74px;right:max(16px,calc((100vw - 920px)/2));width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 94px);overflow:auto;padding:14px 18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 8px 30px #0002;overscroll-behavior:contain}
+.toc[hidden]{display:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toc-search{display:grid;gap:4px;margin:10px 0 12px}
+.toc-search label{font-size:14px;font-weight:700;color:var(--teal)}
+.toc-search input{min-width:0;width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.toc-search input::placeholder{color:var(--muted)}
+.toc-status{margin:4px 0;color:var(--muted);font-size:14px}
+.toc-status:empty{display:none}
+.toc ol{list-style:none;margin:4px 0;padding:0}
+.toc ol ol{padding-left:12px}
+.toc a{display:flex;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px;line-height:1.6}
+.tc>a{font-weight:700;color:var(--accent)}
+.toc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.zoom-shot{display:block;width:fit-content;max-width:100%;margin:10px 0;padding:0;border:0;background:transparent;text-align:left;color:var(--teal);font-size:14px}
+.zoom-shot img{margin:0 0 4px}
+.shot-dialog{width:min(1240px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.shot-dialog::backdrop{background:#091a19d9}
+.shot-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:15px}
+.shot-head button{flex:none}
+.shot-body{overflow:auto}
+.shot-dialog img{display:block;width:auto;max-width:none;height:auto}
+.js-only{display:none}.js .js-only{display:block}.js .toc-tools{display:flex}
+.codebox{position:relative;margin:14px 0}
+.codebox pre{margin:0;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.7}
+.js .codebox pre{padding-right:96px}
+.codebox pre code{background:none;padding:0;border-radius:0;font-size:.9em;white-space:inherit}
+.codebox:not(.promptbox){background:var(--code);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.codebox:not(.promptbox) pre{background:none;border:0}
+.js .codebox .copy{position:absolute;top:10.5px;right:10px;min-height:34px;padding:2px 14px;font-size:14px}
+.no-js-nav{margin:16px 0}.no-js-nav a{display:block;min-height:44px}
+.steps{margin:18px 0;border:2px solid var(--teal);border-radius:16px;background:var(--panel);overflow:hidden;min-width:0}
+.st-top{padding:13px 18px 12px;background:var(--teal-soft);border-bottom:1px solid var(--line)}
+.db .st-kicker{margin:0;font-size:13px;letter-spacing:.12em;color:var(--teal);font-weight:700}
+.db .st-title{margin:2px 0 6px;font-size:18px;font-weight:700;line-height:1.6}
+.js .steps .st-meta{display:flex;align-items:center;gap:12px}
+.st-count{flex:none;font-weight:700;color:var(--teal);font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.st-bar{flex:1;min-width:0;height:8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.st-bar>span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.st-ref{margin:12px 18px 0;font-size:15px;color:var(--muted)}
+.st-ref p{margin:0}
+ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
+.db .st{position:relative;margin:0;padding:12px 0 12px 46px;border-bottom:1px dashed var(--line)}
+.st:last-child{border-bottom:0}
+.st-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.st-n{position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:16px;line-height:1}
+.st-head{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;background:none;border:0;border-radius:8px;padding:6px 0;text-align:left;font-weight:700;line-height:1.6;cursor:default}
+.st-time{font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}
+.st-done{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:14px;color:var(--muted);cursor:pointer}
+.st-done input{appearance:none;width:26px;height:26px;border:2px solid var(--teal);border-radius:7px;margin:0;background:var(--panel);display:grid;place-content:center;cursor:pointer}
+.st-done input:checked{background:var(--teal)}
+.st-done input:checked::after{content:"✓";color:var(--panel);font-size:18px;line-height:1}
+.st-body{min-width:0}
+.db .st-body p{margin:6px 0}
+.db .st-ok,.db .st-warn{margin:8px 0;padding:7px 12px;border-radius:9px;font-size:15.5px;line-height:1.75}
+.st-ok{background:var(--ok-soft)}.st-warn{background:var(--warn-soft)}
+.st-k{font-weight:700;margin-right:4px;white-space:nowrap}
+.st-ok .st-k{color:var(--ok)}.st-warn .st-k{color:var(--warn)}
+.st.current .st-n{background:var(--accent);color:var(--panel)}
+.st.done .st-n{background:var(--teal);font-size:0}
+.st.done .st-n::after{content:"✓";color:var(--panel);font-size:18px}
+.st.done .st-head{cursor:pointer;color:var(--muted)}
+.st.done .st-head::after{content:"＋ 看內容";font-size:13px;font-weight:400;color:var(--teal)}
+.st.done.peek .st-head::after{content:"− 收起"}
+.js .steps[data-mode="list"] .st.done:not(.peek) .st-body{display:none}
+.js .steps[data-mode="wizard"] .st:not(.current){display:none}
+.steps[data-mode="wizard"] .st.done .st-head{cursor:default}
+.steps[data-mode="wizard"] .st.done .st-head::after{content:none}
+.db .st-finish{margin:4px 18px 14px;padding:10px 14px;border-radius:10px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.js .steps .st-nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.st-dots{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap}
+.st-dots button{min-width:30px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.st-dots button::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--teal)}
+.st-dots button.done::before{background:var(--teal)}
+.st-dots button[aria-current]::before{width:22px;border-radius:99px;background:var(--accent);border-color:var(--accent)}
+.st-prev{flex:none}
+.st-next{flex:1;border-color:var(--teal);background:var(--teal);color:var(--panel);font-weight:700}
+.st-prev:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){
+ html{scroll-padding-top:132px}
+ .top{padding:6px 10px;gap:6px;height:61px}
+ .top button{padding:7px 12px;min-height:44px;font-size:14px}
+ .course-full,.js .desktop-control{display:none}
+ .course-short{display:inline;font-size:14px}
+ main{padding:14px 16px 64px}
+ .hero{margin:14px 0 20px;padding:19px 18px 23px}
+ .chapter-kicker{font-size:13px}
+ .outcomes .got{grid-template-columns:1fr;gap:10px}
+ .got>li{position:relative;padding:13px 13px 13px 47px;line-height:1.8}
+ .got>li::before{position:absolute;left:13px;top:16px}
+ .chips{gap:6px;margin:20px -16px;padding:7px 16px}
+ .chips a{padding:6px 12px}
+ .sec,.sub{margin:18px 0}
+ .sec>summary,.sub>summary{padding:15px 13px 9px 20px;gap:6px}
+ h2,h3{font-size:18px}
+ h3{gap:8px}
+ .badge{padding:2px 7px;font-size:15px}
+ .db{padding:0 14px 14px 20px}
+ .route{margin-left:0}
+ .route::before,.route-node{display:none}
+ .done .read-mark{display:inline}
+ .sec::before,.sub::before{width:5px}
+ table:not(.enhanced),table:not(.enhanced) tbody,table:not(.enhanced) tr,table:not(.enhanced) td{display:block;width:100%}
+ table:not(.enhanced) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table:not(.enhanced) tr{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+ table:not(.enhanced) td{border:0;border-bottom:1px solid var(--line);padding:10px 12px;font-size:16px}
+ table:not(.enhanced) td:last-child{border-bottom:0}
+ td::before{content:attr(data-label);display:block;color:var(--muted);font-size:15px;font-weight:700;margin-bottom:3px}
+ td[data-label=""]::before{display:none}
+ .comparison th:first-child,.comparison td:first-child{width:100%;font-weight:700}
+ .gl-table.enhanced tbody{grid-template-columns:1fr;gap:10px}
+ .gl-table.enhanced td::before{display:none}
+ .term-toggle{min-height:64px;padding:14px}
+ .quiz{padding:12px}
+ .quizsec>.db>.score{top:69px}
+ .faq li{display:block}.faq li>strong:first-child{display:table;margin-bottom:6px}
+ .fq>summary{flex-wrap:wrap;gap:4px 10px;padding:11px 12px;position:relative;padding-right:40px}
+ .fq>summary::after{position:absolute;right:14px;top:9px}
+ .faq .fq-a li{display:list-item}.faq .fq-a li>strong:first-child{display:inline;margin:0}
+ .toc{top:70px;right:12px}
+ .st-top{padding:12px 14px 11px}
+ .st-ref{margin:10px 14px 0}
+ ol.st-list{padding:4px 12px 8px}
+ .db .st{padding-left:0}
+ .st-n{position:static;flex:none;width:30px;height:30px;margin-top:7px;font-size:15px}
+ .db>.steps{margin-left:-8px;margin-right:-4px}
+ .st-done span{display:none}
+ .js .steps .st-nav{padding:0 12px 14px}
+ .db .st-finish{margin:4px 12px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+ .db img{max-height:9cm;width:auto;break-inside:avoid}
+ :root,:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#aaa;--accent:#000;--rust:#000;--teal:#000;--warn:#000;--tip:#000;--code:#fff}
+ *,*::before,*::after{box-shadow:none!important;background:none!important;color:#000!important;text-shadow:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ body{font-size:10.5pt;line-height:1.65}
+ .top,.toc,.chips,.no-js-nav,.js-only,.js .js-only,.route-node,.read-mark,.fb,.shot-dialog,.zoom-shot span,.sec::before,.sub::before,.route::before,summary::after,.got>li::before,.ans>summary,.term-toggle::after{display:none!important}
+ main{padding:0}.wrap{max-width:none}
+ .chapter+.chapter{break-before:page;margin:0;padding:0;border:0}
+ .hero{margin:0 0 12px;padding:0;border:0;background:none}h1{font-size:21pt}.chapter-kicker{font-size:11pt;letter-spacing:0}
+ h2{font-size:14pt}h3{font-size:12pt}h1,h2,h3,summary{break-after:avoid}
+ .sec,.sub{border:0;border-radius:0;margin:12px 0}
+ .sec>summary,.sub>summary{display:block;padding:4px 0;min-height:0;border-bottom:1px solid #999}
+ h3{display:block}.badge{border-radius:0;padding:0;margin-right:8px;font-size:12pt}
+ .db,.sub>.db{padding:2px 0 4px}.route{margin:0}
+ .outcomes>summary h2{font-size:12pt}.outcomes .got{display:block;padding-left:1.4em;list-style:decimal}
+ .got>li{padding:0;border:0;border-radius:0;font-size:10.5pt;margin:6px 0;break-inside:avoid}
+ .box{border:1px solid #888;border-radius:0;padding:8px 10px;break-inside:avoid}
+ .tw{overflow:visible;margin:10px 0}
+ table,table:not(.enhanced),.gl-table.enhanced{display:table!important;width:100%;font-size:10pt;table-layout:fixed;border-collapse:collapse}
+ table thead,table:not(.enhanced) thead,.gl-table.enhanced thead{display:table-header-group!important;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+ table tbody,table:not(.enhanced) tbody,.gl-table.enhanced tbody{display:table-row-group!important}
+ table tr,table:not(.enhanced) tr,.gl-table.enhanced tr{display:table-row!important;border:0;border-radius:0;break-inside:avoid}
+ table th,table td,table:not(.enhanced) td,.gl-table.enhanced td,.gl-table.enhanced .definition{display:table-cell!important;border:1px solid #aaa;padding:6px 8px;font-size:10pt;width:auto}
+ table td::before{display:none!important}
+ .comparison td:first-child,.comparison th:first-child{width:34%}
+ .gl-table.enhanced .definition>div,.definition>div{display:block;overflow:visible;visibility:visible!important}
+ .definition>div>div{padding:0}
+ .term-toggle{display:block;border:0;min-height:0;padding:0;text-align:left;font:inherit}
+ .quiz{border:1px solid #aaa;border-radius:0;padding:10px;break-inside:avoid}
+ .qn{font-size:11pt}.opts li{margin:3px 0}
+ .opt{border:0;border-radius:0;padding:0;min-height:0;font:inherit}
+ .ans p{margin:6px 0}
+ .chk label{min-height:0;padding:2px 0}.chk input{display:none}
+ .chk label::before{content:"□";font-size:12pt;flex:none}
+ li.chk{border:0}.chk input:checked+span{text-decoration:none}
+ .faq li{display:block;padding:4px 0}.faq li>strong:first-child{display:inline;padding:0;margin-right:8px;font-size:10.5pt}
+ .db h4{font-size:11.5pt;margin:12px 0 2px;break-after:avoid}.db h4::after{display:none}
+ .fqs{display:block}.fq{border:0;border-radius:0;margin:8px 0}
+ .fq>summary{display:block;padding:2px 0;min-height:0}.fq-n{padding:0;margin-right:8px;font-size:10.5pt}
+ .fq-a{padding:0 0 4px;border:0}.faq .fq-a li{display:list-item;padding:0}
+ .faq .fq-a li>strong:first-child{margin:0}
+ .steps{border:1px solid #888;border-radius:0;margin:12px 0}
+ .st-top{padding:6px 10px;border-bottom:1px solid #aaa}
+ .st-meta,.st-nav,.st-finish,.st-head::after{display:none!important}
+ .st-ref{margin:6px 10px 0;font-size:10pt}
+ ol.st-list{padding:2px 10px 6px}
+ .db .st,.st{display:block!important;padding:6px 0 6px 30px;break-inside:avoid}
+ .st-n,.st.done .st-n{width:auto;height:auto;top:6px;font-size:11pt}
+ .st.done .st-n::after{content:none}
+ .st-body{display:block!important}
+ .st-head{padding:0;min-height:0;color:#000}
+ .st-done{min-height:0}.st-done input,.st-done span{display:none}
+ .st-done::before{content:"□";font-size:13pt}
+ .db .st-ok,.db .st-warn{padding:2px 0;font-size:10pt}
+}
+
+.promptbox{border:1px solid var(--line);border-radius:10px;background:var(--code);overflow:hidden;min-width:0}
+.prompt-title{font-size:14px;font-weight:700;padding:12px 98px 10px 16px;line-height:1.7;border-bottom:1px solid var(--line)}
+.js .promptbox pre,.promptbox pre{border:0;border-radius:0;padding:14px 16px;margin:0}
+.promptbox mark{background:var(--hl);color:inherit;border-radius:3px;padding:1px 0}
+.prompt-replace,.prompt-source{padding:0 16px;margin:8px 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.prompt-source{font-size:12px;margin-bottom:12px}
+.prompt-replace,.prompt-source,.prompt-title{overflow-wrap:anywhere}
+.st-body>.promptbox{margin-block:16px}
+.st-body>.promptbox+.promptbox{margin-top:16px}
+.fold-ready{--preview:8em}
+.fold-ready.folded .fold-content{max-height:var(--preview);overflow:hidden;mask-image:linear-gradient(#000 65%,transparent)}
+.fold-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:10px 16px 12px;border:1px solid var(--teal);border-radius:8px;background:var(--panel);color:var(--teal);font-size:14px;font-weight:700;min-height:40px;padding:6px 12px}
+.fold-toggle[hidden]{display:none}
+.fold-toggle::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.fold-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.fold-toggle:hover{background:var(--teal-soft)}
+.codebox:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+@media print{.fold-ready.folded .fold-content{max-height:none!important;overflow:visible;mask-image:none}.fold-toggle,.promptbox .copy{display:none!important}.promptbox{break-inside:auto}}
+</style><!--sidenav--><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="assets/sidenav.css"></head><body><header class="top"><span class="course"><span class="course-full">不懂程式，用 AI 打造美股投資工具　講義</span><span class="course-short">美股工具・講義</span></span><button type="button" id="toc-toggle" class="js-only" aria-controls="toc" aria-expanded="false" aria-label="開啟章節目錄">目錄</button><button type="button" class="desktop-control js-only" data-expand="true">全部展開</button><button type="button" class="desktop-control js-only" data-expand="false">全部收合</button><button type="button" id="theme" class="js-only" aria-label="切換深色主題">深色</button><span class="prog" aria-hidden="true"></span></header><nav class="toc" id="toc" aria-label="目錄" hidden><div class="toc-head"><strong>章節目錄</strong><button type="button" id="toc-close" aria-label="關閉目錄">關閉</button></div><div class="toc-search"><label for="toc-search">找章節或檔案</label><input type="search" id="toc-search" placeholder="例如 3-5 或 dashboard.html" autocomplete="off" aria-controls="toc-list toc-results"></div><div class="toc-tools"><button type="button" data-expand="true">全部展開</button><button type="button" data-expand="false">全部收合</button></div><p class="toc-status" id="toc-status" aria-live="polite"></p><ol id="toc-list"><li class="tc"><a href="#ch7-1">第 7 章　雲端排程與通知</a><ol><li><a href="#ch7-1-1">這章做完，你手上會有</a></li><li><a href="#ch7-1-2">各節重點</a><ol><li><a href="#ch7-1-s7-1-1">7-1　GitHub Actions 十分鐘上線</a></li><li><a href="#ch7-1-s7-2-2">7-2　通知要發什麼：只有成交才發</a></li><li><a href="#ch7-1-s7-3-3">7-3　排程不會準時：27 分鐘延遲的實測，以及四個讓程式安靜死掉的陷阱</a></li></ol></li><li><a href="#ch7-1-3">動手步驟速查</a></li><li><a href="#ch7-1-4">這章用到的附件</a></li><li><a href="#ch7-1-5">名詞小抄</a></li><li><a href="#ch7-1-6">章末打勾清單</a></li><li><a href="#ch7-1-7">卡住先看（集中 FAQ）</a></li><li><a href="#ch7-1-8">自我檢核（不計分）</a></li></ol></li></ol><ol id="toc-results"></ol></nav><div class="wrap"><main><noscript><nav class="no-js-nav" aria-label="目錄"><ol><li class="tc"><a href="#ch7-1">第 7 章　雲端排程與通知</a><ol><li><a href="#ch7-1-1">這章做完，你手上會有</a></li><li><a href="#ch7-1-2">各節重點</a><ol><li><a href="#ch7-1-s7-1-1">7-1　GitHub Actions 十分鐘上線</a></li><li><a href="#ch7-1-s7-2-2">7-2　通知要發什麼：只有成交才發</a></li><li><a href="#ch7-1-s7-3-3">7-3　排程不會準時：27 分鐘延遲的實測，以及四個讓程式安靜死掉的陷阱</a></li></ol></li><li><a href="#ch7-1-3">動手步驟速查</a></li><li><a href="#ch7-1-4">這章用到的附件</a></li><li><a href="#ch7-1-5">名詞小抄</a></li><li><a href="#ch7-1-6">章末打勾清單</a></li><li><a href="#ch7-1-7">卡住先看（集中 FAQ）</a></li><li><a href="#ch7-1-8">自我檢核（不計分）</a></li></ol></li></ol></nav></noscript><section class="chapter" id="ch7-1"><header class="hero"><h1><span class="chapter-kicker">第 7 章　</span><span class="chapter-title">雲端排程與通知</span></h1></header><details class="sec outcomes" id="ch7-1-1" open><summary><h2>這章做完，你手上會有</h2></summary><div class="db"><ol class="got">
+<li class="key-lead"><strong>一支每天自己在 GitHub 上跑的執行程式</strong>：電腦關機也照跑，先演練幾天，看懂了再改成真的下模擬單。</li>
+<li class="key-lead"><strong>出事會來找你的通知</strong>：成交才發的 #交易通知、異常另開的 #系統通知、太久沒報到就寄信的心跳，加上到時間從外面叫 GitHub 的外部定時觸發。</li>
+
+
+</ol>
+<aside class="box tip"><p class="box-label"><span aria-hidden="true">✦</span> 小提醒</p><p><strong>示範和作業全程用模擬帳戶。</strong> 日線規則放 GitHub 就夠。</p></aside>
+</div></details><nav class="chips" aria-label="章節捷徑"><a href="#ch7-1-1" title="這章做完，你手上會有">成果</a><a href="#ch7-1-2" title="各節重點">重點</a><a href="#ch7-1-s7-1-1" title="7-1　GitHub Actions 十分鐘上線">7-1</a><a href="#ch7-1-s7-2-2" title="7-2　通知要發什麼：只有成交才發">7-2</a><a href="#ch7-1-s7-3-3" title="7-3　排程不會準時：27 分鐘延遲的實測，以及四個讓程式安靜死掉的陷阱">7-3</a><a href="#ch7-1-3" title="動手步驟速查">速查</a><a href="#ch7-1-4" title="這章用到的附件">附件</a><a href="#ch7-1-5" title="名詞小抄">小抄</a><a href="#ch7-1-6" title="章末打勾清單">清單</a><a href="#ch7-1-7" title="卡住先看（集中 FAQ）">FAQ</a><a href="#ch7-1-8" title="自我檢核（不計分）">檢核</a></nav><details class="sec" id="ch7-1-2" open><summary><h2>各節重點</h2></summary><div class="db"><div class="route"><details class="sub route-card" id="ch7-1-s7-1-1" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">7-1</span><span>　GitHub Actions 十分鐘上線</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><section class="steps" data-mode="list" id="ch7-1-steps1"><header class="st-top"><p class="st-kicker">跟著做・共 5 步</p><p class="st-title">動手步驟</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／5</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><div class="st-ref"><p>每一步的做法、做對會看到什麼，照本章最下面「動手步驟速查」的「放上 GitHub、先演練（7-1）」；這裡只列要打開哪些檔。</p></div><ol class="st-list"><li class="st" id="ch7-1-steps1-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch7-1-steps1-1-b"><span class="st-t">照設定指南開 GitHub 帳號、建私人 repo</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps1-1-b"><p>打開課程附件第八個資料夾「08_雲端排程與通知指南_Alpaca設定指南」（6-1 申請 Alpaca 用過的同一份），雙擊 <code>雲端排程與通知指南_Alpaca設定指南.md</code>（電腦問要用哪個程式開，選「記事本」）；第一節 G1、G2 註冊 GitHub、建私人 repo。還沒開 Discord 頻道的，照第二節先開好；Alpaca 金鑰是 6-1 做過的（第四節）。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 看到一個空的 repo 頁，可見範圍寫 Private。</p></div></li><li class="st" id="ch7-1-steps1-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch7-1-steps1-2-b"><span class="st-t">整理「上傳用」資料夾、拖進 repo</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps1-2-b"><p>打開課程附件第三個資料夾「03_完整程式碼」（第 4 章、6-1 用過的同一個資料夾），整個複製到 <code>C:\mtdev</code>，改名「上傳用」。跑自己規則的，把 2-2 建好的專案資料夾裡 <code>rules\my_rule.py</code> 複製到 <code>上傳用\回測引擎\rules\</code>。刪 tests、移走兩個資料夾、網頁拖曳上傳，照速查第 2、3 步；用 Mac 的，資料夾位置和顯示隱藏檔的方法也寫在速查第 2、3 步。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 不要用整包 <code>C:\mtdev</code>，裡面有 <code>.env</code> 和下載的價格資料。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 在「上傳用」搜尋 <code>.env</code>，只找到 <code>.env.example</code>；用記事本打開它，<code>ALPACA_</code>、<code>DISCORD_</code>、<code>HEALTHCHECKS_</code> 開頭的每一行，等號後面都是空的。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 之後換成改過的規則檔，或課程附件 03 有新版時，不用重建 repo：照附件 08 第一節 G7 上傳，Secrets 和 workflow 都不用重設。</p></div></li><li class="st" id="ch7-1-steps1-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch7-1-steps1-3-b"><span class="st-t">放 Secrets</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps1-3-b"><p>repo → Settings → Secrets and variables → Actions，加 <code>ALPACA_API_KEY</code>、<code>ALPACA_SECRET_KEY</code>、<code>DISCORD_WEBHOOK_URL</code>（照速查第 4 步）。兩把 Alpaca 金鑰從 6-1 填好的 <code>C:\mtdev\執行程式\.env</code> 複製；webhook 貼 #交易通知那個頻道的網址。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 值自己貼，不貼給 AI、不截圖。</p></div></li><li class="st" id="ch7-1-steps1-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch7-1-steps1-4-b"><span class="st-t">放三個範本檔</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps1-4-b"><p>打開「上傳用」→「執行程式」→「workflow範本」，在 <code>執行程式.yml</code> 上按右鍵用記事本打開（Mac 用「文字編輯」；<code>.yml</code> 不要點兩下），全選複製，貼到 GitHub 的 Add file → Create new file（檔名 <code>.github/workflows/執行程式.yml</code>）。<code>帳戶設定.yml</code>、<code>示範.yml</code> 照做（速查第 5 步）。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> <code>實盤.yml</code>、<code>實盤設定.yml</code> 不要放進來。</p></div></li><li class="st" id="ch7-1-steps1-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch7-1-steps1-5-b"><span class="st-t">跑帳戶設定，開始演練</span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps1-5-b"><p>repo → Actions → 帳戶設定（第一次用）→ Run workflow（速查第 6、7 步）。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 執行紀錄第一行是 <code>連線端點：paper-api（模擬帳戶）</code>；Discord 收到「設定完成」。</p></div></li></ol><p class="st-finish" hidden>5 步都做完了。</p></section>
+<h4>放在 GitHub 上跑：不用錢、不用租主機</h4>
+<ul>
+<li class="key-lead"><strong>GitHub Actions 是 GitHub 的自動執行功能</strong>：repo 裡放一個設定檔，寫好幾點跑什麼，時間到了 GitHub 開一台電腦把程式跑一次，跑完就關。不用錢、不用租主機、不碰 SSH。</li>
+<li class="key-lead"><strong>免費額度</strong>：私人 repo、免費帳號，每月大約 2,000 分鐘，帳號底下所有私人 repo 一起用；這支程式一天做兩次事，每班大多幾十秒。講師 9 月有一支盤中示範程式每天跑好幾個小時，三個禮拜就用完；帳號沒有綁付款方式的話，用完會被擋下來、不會扣款。同一個帳號還有別的 repo 在跑，要一起算。</li>
+</ul>
+<h4>五步上線，金鑰不跟程式一起傳</h4>
+<ul>
+<li class="key-lead"><strong>五步，都不用等開盤</strong>：① 開私人 repo ② 從附件重新複製一份程式上傳 ③ 金鑰放進 Secrets ④ 放三個範本檔、填 <code>RULE</code> ⑤ 跑帳戶設定、先演練。</li>
+<li class="key-lead"><strong>私人不等於安全</strong>：公開 repo 全世界看得到，連訊號檔、持倉紀錄都會公開；私人 repo 一樣不能放金鑰。不能把 <code>C:\mtdev</code> 整包傳上去，裡面有 <code>.env</code> 和下載的價格資料；網頁拖曳上傳也不會套用 <code>.gitignore</code>。</li>
+</ul>
+<h4>先演練，看懂再改成真的下單</h4>
+<ul>
+<li class="key-lead"><strong>演練模式</strong>：程式照排程每天跑、照算，但不下單、程式自己不發 Discord 通知，只在執行紀錄寫「如果是真的會送哪些單」；紀錄放在 repo 的 state 分支。</li>
+<li><mark><strong>綠勾只代表程式沒當掉、有跑到最後。</strong></mark> 演練是綠勾、沒訊號是綠勾、太晚放棄送單也是綠勾；要點進收盤後和早上那兩班，看它寫了什麼。</li>
+<li class="key-lead"><strong>改成真的下模擬單</strong>：演練看幾天、7-2 和 7-3 做完，在美股收盤前（台灣冬令凌晨 5 點前、夏令 4 點前，例如台灣晚上睡前改）把 <code>DRY_RUN</code> 改成 <code>"false"</code>。收盤後那班已經用演練跑完才改，隔天早上會收到「找不到前一晚的訊號檔」（送單那一班晚到的話，通知是「今天早上沒有一班在送單時間窗內跑到」），那天不會照前一晚的訊號買進新的股票（已經持有的停損和出場照規則處理），再隔一天恢復。</li>
+</ul></div></details><details class="sub route-card" id="ch7-1-s7-2-2" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">7-2</span><span>　通知要發什麼：只有成交才發</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><section class="steps" data-mode="list" id="ch7-1-steps2"><header class="st-top"><p class="st-kicker">跟著做・共 5 步</p><p class="st-title">動手步驟</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／5</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><div class="st-ref"><p>回到 7-1 建好的那個 repo 做。每一步的細節，照本章最下面「動手步驟速查」的「通知：示範一次、開 #系統通知（7-2）」；這裡只列要打開什麼。</p></div><ol class="st-list"><li class="st" id="ch7-1-steps2-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch7-1-steps2-1-b"><span class="st-t">跑示範 entry</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps2-1-b"><p>回到 7-1 的 repo → Actions，左邊點「示範（測試訊號）」（7-1 放進去的 <code>示範.yml</code>，讓 6-1 用過的示範模式改在 GitHub 上跑）→ 按 Run workflow 展開選單，選 entry，再按選單底下綠色的 Run workflow，才會開始跑。時間挑美股交易時段裡、台灣晚上 11 點以後；按之前先看 Actions，確認執行程式沒有在跑、也沒有在排隊。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 示範模式不看 <code>DRY_RUN</code>：就算排程還在演練，按下去也會真的在模擬帳戶買 1 股。帳戶裡不能有持股，也不能有還沒成交的單；如果帳上還留著 6-1 示範那 1 股，先回自己電腦的執行程式資料夾跑 6-1 的 <code>--phase demo-exit</code> 那一行賣掉，再回來。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> <h1>交易通知收到「【測試訊號】買進」開頭的通知。</h1></p></div></li><li class="st" id="ch7-1-steps2-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch7-1-steps2-2-b"><span class="st-t">對過後台，再跑示範 exit</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps2-2-b"><p>先到 Alpaca 後台的 Orders，拿買進通知對成交價、股數和停損價。不管有沒有對上，看完都要回同一個地方再 Run workflow，選 exit，再到後台確認沒有持股、也沒有還沒成交的單。同一個交易日只跑一輪示範（在自己電腦上跑過的也算）。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 一定要跑 exit：那 1 股沒賣掉，之後規則每一班都不動作。</p></div></li><li class="st" id="ch7-1-steps2-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch7-1-steps2-3-b"><span class="st-t">用自己的規則，確認規則名稱和停損</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps2-3-b"><p>用案例 6 的可以跳過。跑自己規則的，先看買進通知最下面的規則名稱是不是 <code>my_rule</code>，再確認掛到券商的停損單是照自己規格書寫的停損（照速查「通知：示範一次、開 #系統通知（7-2）」第 3 步）。</p></div></li><li class="st" id="ch7-1-steps2-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch7-1-steps2-4-b"><span class="st-t">開 #系統通知、複製 webhook</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps2-4-b"><p>打開課程附件第八個資料夾「08_雲端排程與通知指南_Alpaca設定指南」（7-1 用過同一份），雙擊 <code>雲端排程與通知指南_Alpaca設定指南.md</code>（選「記事本」），這次看第二節 D2、D3。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> webhook 網址跟密碼一樣，不貼給別人、不截圖。</p></div></li><li class="st" id="ch7-1-steps2-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch7-1-steps2-5-b"><span class="st-t">加 Secret、再跑一次帳戶設定</span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps2-5-b"><p>到 7-1 放金鑰的地方（repo → Settings → Secrets and variables → Actions）新增 <code>DISCORD_SYSTEM_WEBHOOK_URL</code>；再跑一次「帳戶設定（第一次用）」，就是 7-1 跑過的那一個（速查第 5、6 步）。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 「設定完成」改出現在 #系統通知。</p></div></li></ol><p class="st-finish" hidden>5 步都做完了。</p></section>
+<h4>先用示範模式收一則通知</h4>
+<ul>
+<li class="key-lead"><strong>示範模式在 GitHub 上跑一次完整流程</strong>：entry 市價買 1 股、成交後掛停損單、發一則標【測試訊號】的通知；exit 先取消停損單、再賣掉那 1 股。只在美股開盤時跑得動。<strong>exit 一定要跑</strong>：那 1 股沒賣掉，之後規則每一班都不動作。</li>
+</ul>
+<h4>一則通知要寫什麼</h4>
+<ul>
+<li class="key-lead"><strong>一則通知有哪幾格</strong>：標題（帳戶、買或賣、哪一檔、幾股）、觸發原因（哪幾個數字讓條件成立）、成交價、股數、停損價（掛在券商端）、成交時間（台灣時間）、訂單編號（券商給的那一串，和程式自己編的不同）。</li>
+<li class="key-lead"><strong>損益只有賣出才有</strong>：買進通知寫停損價、不寫損益；賣出寫已實現損益＝（成交價－持倉平均成本）× 股數，括號是百分比。開盤直接跳空跌破停損價，成交價會比停損價低，虧得比停損距離多。</li>
+<li class="key-lead"><strong>可稽核</strong>：通知上每個數字都對得到別處。觸發原因對規格書和 state 分支的訊號檔；成交價、股數、訂單編號對 Alpaca 後台委託紀錄。以後請 AI 寫別的通知，也照這幾格要求。</li>
+</ul>
+<h4>什麼時候發、發到哪個頻道</h4>
+<ul>
+<li class="key-lead"><strong>#交易通知只有成交才發</strong>：買進、賣出、停損成交；沒訊號、還沒送的單、演練都不發。停損單盤中由券商成交時程式不在場，要等下一班才發，通常是收盤後那班，可能晚 7 個小時左右；加了 7-3 的外部定時觸發，它盤中每分鐘查一次，最快下一分鐘就查到、先發一則。手機沒收到，不代表停損沒成交，想確認就到 Alpaca 的 Orders 找那張單。</li>
+<li class="key-lead"><strong>為什麼不每天發「今天沒事」</strong>：一個月二十幾則，看久了會滑掉，重要那則被淹沒；判斷依據本來就記在訊號檔；而「少了一則」最難發現。課程反過來做：該做的事做完才報到，沒報到由心跳主動通知你（7-3）。</li>
+<li class="key-lead"><strong>異常另開 #系統通知</strong>：資料缺、錯過早上送單時間窗、停損單補掛或被拒、帳戶有別的持倉、帳戶設定被改回去。交易通知拿來對帳，系統通知代表有東西要去看。程式這邊選填，但 7-3 的外部定時觸發會用到，建議都開。</li>
+</ul></div></details><details class="sub route-card" id="ch7-1-s7-3-3" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">7-3</span><span>　排程不會準時：27 分鐘延遲的實測，以及四個讓程式安靜死掉的陷阱</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><section class="steps" data-mode="list" id="ch7-1-steps3"><header class="st-top"><p class="st-kicker">跟著做・共 4 步</p><p class="st-title">動手步驟</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／4</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><div class="st-ref"><p>第二道（多班補位）是程式內建的，不用設；第一道看執行紀錄、第三道心跳和第四道外部定時觸發要用附件 08。每一步的細節，照本章最下面「動手步驟速查」的「時間窗與心跳（7-3 第一～三道）」「外部定時觸發 Worker（7-3 第四道）」。</p></div><ol class="st-list"><li class="st" id="ch7-1-steps3-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch7-1-steps3-1-b"><span class="st-t">回到 7-1 的 repo，手動跑一次看時間窗</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps3-1-b"><p>回到 7-1 放上程式的私人 repo → Actions → 執行程式（模擬帳戶）→ Run workflow，phase 選 <code>open</code>，在美東開盤前按。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 執行紀錄寫「還沒開盤，這一班直接結束」，綠勾，沒有送單。</p></div></li><li class="st" id="ch7-1-steps3-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch7-1-steps3-2-b"><span class="st-t">設心跳</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps3-2-b"><p>打開課程附件第八個資料夾「08_雲端排程與通知指南_Alpaca設定指南」（7-1 用過的那一個），雙擊 <code>雲端排程與通知指南_Alpaca設定指南.md</code>（選「記事本」），看第六節 H1：註冊 Healthchecks、在「API key」那一列（不是 read-only 那列）產生 key、放進 repo 的 Secret <code>HEALTHCHECKS_API_KEY</code>，再跑一次帳戶設定。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> key 不貼給 AI、不截圖。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> Healthchecks 多出規則名稱加 <code>open</code>、<code>close</code> 兩個檢查。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 萬一上方 Integrations（整合）旁邊有紅色驚嘆號、兩個檢查的 Integrations 欄是空的，代表這個專案沒有通知管道，DOWN 信寄不出來：照指南 H1 最後那段加 Email。</p></div></li><li class="st" id="ch7-1-steps3-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch7-1-steps3-3-b"><span class="st-t">打開 Worker 程式、在 Cloudflare 建 Worker</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps3-3-b"><p>同一個資料夾裡打開「外部定時觸發」，在 <code>worker.js</code> 上按右鍵用記事本打開（<code>.js</code> 不要點兩下），全選複製。到 Cloudflare 的 Workers Playground（網址在指南第三節 C2.1，也可以直接複製下面這一行貼到網址列；要用電腦版的 Chrome 或 Firefox 打開，Safari 不支援），左邊的範例先不要動，直接按 Deploy（部署）；會開新分頁、跳出「Deploy Playground Worker」視窗，把先帶的自動名字整個刪掉，改填 <code>mt-dispatch</code>，再按視窗右下角的 Deploy；然後到 Workers &amp; Pages 點進 <code>mt-dispatch</code> → Edit code（編輯程式碼），把範例全選刪掉、貼上，只改開頭 <code>REPO</code> 那一行，引號裡改成「你的 GitHub 帳號/repo 名稱」，例如 <code>你的帳號/my-executor</code>，再按一次 Deploy（部署）。</p>
+<div class="codebox"><pre class="fold-content"><code>workers.cloudflare.com/playground</code></pre><button type="button" class="copy js-only">複製</button></div><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 按 Deploy（部署）之後沒有跳出視窗、跑到「Create an app」頁面的處理，在速查「外部定時觸發 Worker」第 1 步。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 打開 <code>mt-dispatch</code> 的網址看到 Not found。</p></div></li><li class="st" id="ch7-1-steps3-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch7-1-steps3-4-b"><span class="st-t">建 token、填 Secret、設 Cron、自我測試</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps3-4-b"><p>照指南第三節 C2.2～C2.5（速查「外部定時觸發 Worker」第 2～5 步）。建 token 的網址在指南 C2.2，名字、權限和一年到期都先填好了。放進 Worker 的值，在 GitHub Secrets 裡已經看不到了，要回去重新複製：兩個 webhook 回 Discord 頻道設定複製，Alpaca 兩把金鑰回 <code>C:\mtdev\執行程式\.env</code> 複製。Cron 從指南複製，在跳出視窗的 Cron expression 分頁貼上、按 Add（新增），再按畫面下方 Unsaved changes（尚未儲存）旁的 Save（儲存）；三組都照這樣加好、存好。隔天回 7-1 的 repo → Actions 核對（C2.6）：認 Worker 叫的那幾班就好，GitHub 自己排的班可能沒來。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 臨時加的 <code>*/10</code> 那組，收到測試通知就立刻刪掉。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 以後換金鑰，你電腦裡的 <code>.env</code>、GitHub 和 Cloudflare 這三個地方都要換（附件 08 第四節 A4）。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> Worker 叫的班大約一分鐘內出現。</p></div></li></ol><p class="st-finish" hidden>4 步都做完了。</p></section>
+<h4>排程會晚到，也會安靜地沒跑</h4>
+<ul>
+<li class="key-lead"><strong>跑完、沒出錯，不代表準時</strong>：講師測試帳號 2026/10/12～10/17 一週，兩條規則共跑 140 次全部跑完；但 8 月有一班排定台灣 03:30、實際 03:57 才跑，晚 27 分鐘，照樣綠勾。這是單一筆紀錄。</li>
+<li class="key-lead"><strong>有時晚好幾個小時</strong>：講師帳號 2026 年 9～10 月，只靠 GitHub 自己的排程，早上的班常晚 5～8 小時、收盤後約晚 3～5 小時；只是這一個帳號，但你沒辦法事先知道自己的帳號會不會這樣。早上送單時間窗只有 30 分鐘，晚 5 小時那天的單就送不出去。</li>
+<li class="key-lead"><strong>四個不會報錯的陷阱</strong>（官方文件寫的，講師沒撞過）：公開 repo 60 天沒動靜，排程被自動停用；高負載時排程延遲，整點特別容易，排隊的工作可能被丟掉；排程只在預設分支跑；用 GitHub 自動發的權杖推檔，不會再觸發別的 workflow。共通點：沒有紅叉、沒有通知。請 AI 幫你寫排程時，它不一定會主動提醒這幾種情況，可以直接問它：「排程晚到或沒跑的話，會發生什麼事？」</li>
+</ul>
+<h4>四道防護</h4>
+<ul>
+<li><mark><strong>四道防護的目標不是保證準時，而是讓工具告訴你它有沒有在跑。</strong></mark></li>
+<li class="key-lead"><strong>第一道，程式自己看時間窗</strong>：每一班先問 Alpaca 的市場時鐘（不用電腦的時鐘，換夏令冬令不用改）。早上美東 9:30 前太早、直接結束；9:30～10:00 送單；10:00 後放棄當天進場並通知你（晚好幾小時用當下價格送，就不是回測驗過的規則）；做過了，後面的班只檢查停損單還在不在。</li>
+<li class="key-lead"><strong>第二道，多班補位</strong>：一天排 7 班，早上 4 班（夏令冬令各兩班）、收盤後 3 班（最後一班是備援），分鐘刻意避開整點和半點。同一支程式同時只跑一班，被擠掉的會顯示「已取消」（Cancelled），是正常的；做過的事不會重複下單。換分鐘後晚到沒改善，所以光靠這道不夠。</li>
+<li class="key-lead"><strong>第三道，心跳</strong>：早上和收盤後兩班跑到固定的報到點，就去 Healthchecks 報到；過了寬限 6 小時沒收到就寄 DOWN 信，晚到的班補報到再寄 UP 信。沒訊號、錯過送單時間也可能照樣報到，所以報到不代表有成交。選用，但建議一定要設。</li>
+<li class="key-lead"><strong>第四道，外部定時觸發</strong>：延遲是 GitHub 發出排程時就晚了，換分鐘沒用；改由 Cloudflare 的 Worker 到時間從外面按 Run workflow。講師測試 repo 加了之後，Worker 叫的班大約在排定時間後一分鐘內開跑；GitHub 原本的排程留著當備援，但它可能晚好幾個小時，也可能整天沒來；兩邊都跑進來時，照第一道的規矩，不會重複送單。Worker 也會在盤中每分鐘查一次你的模擬帳戶，停損單一成交，最快下一分鐘就先發一則到 #交易通知，損益等程式下一次執行再補上；這把 Alpaca 金鑰只拿來查成交，不會拿來下單。</li>
+<li class="key-lead"><strong>金鑰多放了一個地方</strong>：Worker 裡也放了 Alpaca 金鑰和 webhook，以後換金鑰，你電腦裡的 <code>.env</code>、GitHub 和 Cloudflare 這三個地方都要換。Worker 用的 GitHub token 一年到期，建好就在行事曆記提醒。</li>
+</ul>
+<h4>出事時怎麼知道，什麼時候該換主機</h4>
+<ul>
+<li class="key-lead"><strong>出事時誰來找你</strong>：Worker 有跑但叫不動 GitHub（例如 token 到期）→ #系統通知「外部觸發失敗」；Worker 根本沒跑 → 它自己發不出通知，要靠 GitHub 自己的班補；GitHub 的班也晚到或沒來、沒有一班趕上送單時間窗時，當天後來跑到的那一班會發系統通知（有排好要送的單，標題是「錯過早上的送單時間窗」；沒有排單，標題是「今天早上沒有一班在送單時間窗內跑到」）；連 GitHub 也沒一班做完 → Healthchecks 寄 DOWN 信。後兩種救不回當天的單。所以頭幾天每天花一分鐘看 Actions 和 Discord。還在演練時，程式自己的系統通知要等 <code>DRY_RUN</code> 改成 <code>"false"</code> 才會發；心跳和 Worker 的通知，演練也照樣會發。</li>
+<li class="key-lead"><strong>什麼時候該換常駐主機</strong>：收盤後判斷、隔天開盤送單的日線規則，GitHub Actions 加四道防護就夠；每根 K 棒收完就要判斷的盤中規則，GitHub 排程最短 5 分鐘一次又常晚，要用整天開著的主機。看規則需要多高的頻率，不是看規則好不好。</li>
+</ul></div></details></div></div></details><details class="sec" id="ch7-1-3" open><summary><h2>動手步驟速查</h2></summary><div class="db"><p>先用這張表找到要做的那一步、對照有沒有做對；指令和卡住怎麼辦，在下面同名那一組的步驟裡。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>做什麼</th>
+<th>在哪</th>
+<th>做完會看到什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="做什麼">開一個私人 repo</td>
+<td data-label="在哪">下面「放上 GitHub、先演練」第 1 步（7-1）</td>
+<td data-label="做完會看到什麼">看到一個空的 repo 頁</td>
+</tr>
+<tr>
+<td data-label="做什麼">整理一份「上傳用」資料夾</td>
+<td data-label="在哪">同上第 2 步（7-1）</td>
+<td data-label="做完會看到什麼">在「上傳用」搜尋 <code>.env</code>，只找到 <code>.env.example</code>，打開看金鑰和 webhook 那幾行等號後面都是空的</td>
+</tr>
+<tr>
+<td data-label="做什麼">網頁上傳</td>
+<td data-label="在哪">同上第 3 步（7-1）</td>
+<td data-label="做完會看到什麼">repo 首頁有 <code>回測引擎</code>、<code>執行程式</code> 兩個資料夾；Go to file 搜 <code>.env</code>，沒有 <code>.env</code>、<code>.env.txt</code> 這類檔</td>
+</tr>
+<tr>
+<td data-label="做什麼">放 Secrets</td>
+<td data-label="在哪">同上第 4 步（7-1）</td>
+<td data-label="做完會看到什麼">列表只看得到名字和更新時間，看不到值</td>
+</tr>
+<tr>
+<td data-label="做什麼">放三個範本檔、填 <code>RULE</code></td>
+<td data-label="在哪">同上第 5 步（7-1）</td>
+<td data-label="做完會看到什麼"><code>.github/workflows/</code> 裡有三個檔，打開都看得到同一個 <code>RULE</code>；跑自己規則的，<code>OWN_RULE</code> 也都是 <code>"true"</code></td>
+</tr>
+<tr>
+<td data-label="做什麼">跑帳戶設定、開始演練</td>
+<td data-label="在哪">同上第 6 步（7-1）</td>
+<td data-label="做完會看到什麼">執行紀錄第一行 <code>連線端點：paper-api（模擬帳戶）</code>；Discord 收到「設定完成」，自己的規則另有「自訂規則：形狀接得上」</td>
+</tr>
+<tr>
+<td data-label="做什麼">演練幾天，看懂再改</td>
+<td data-label="在哪">同上第 7 步（7-1）</td>
+<td data-label="做完會看到什麼">收盤後那班寫「明天要送：買進……」或「進場條件：不成立」；沒有交易通知是正常的</td>
+</tr>
+<tr>
+<td data-label="做什麼">跑示範 entry</td>
+<td data-label="在哪">下面「通知：示範一次、開 #系統通知」第 1 步（7-2）</td>
+<td data-label="做完會看到什麼">#交易通知收到「【測試訊號】買進〈你規則的第一個代號〉1 股」</td>
+</tr>
+<tr>
+<td data-label="做什麼">對過後台，再跑示範 exit</td>
+<td data-label="在哪">同上第 2 步（7-2）</td>
+<td data-label="做完會看到什麼">收到賣出通知，後台沒有持股、也沒有還沒成交的單</td>
+</tr>
+<tr>
+<td data-label="做什麼">用自己的規則，確認規則名稱和停損（用案例 6 的跳過）</td>
+<td data-label="在哪">同上第 3 步（7-2）</td>
+<td data-label="做完會看到什麼">買進通知最下面寫 <code>my_rule</code>；停損跟規格書、<code>my_rule.py</code> 寫的一樣</td>
+</tr>
+<tr>
+<td data-label="做什麼">開 #系統通知、複製 webhook</td>
+<td data-label="在哪">同上第 4 步（7-2）</td>
+<td data-label="做完會看到什麼">多了「系統通知」頻道，它的 Webhooks 裡有剛建的那一個</td>
+</tr>
+<tr>
+<td data-label="做什麼">加 Secret <code>DISCORD_SYSTEM_WEBHOOK_URL</code></td>
+<td data-label="在哪">同上第 5 步（7-2）</td>
+<td data-label="做完會看到什麼">Secrets 列表多一列 <code>DISCORD_SYSTEM_WEBHOOK_URL</code></td>
+</tr>
+<tr>
+<td data-label="做什麼">再跑一次帳戶設定</td>
+<td data-label="在哪">同上第 6 步（7-2）</td>
+<td data-label="做完會看到什麼">「設定完成」改出現在 #系統通知</td>
+</tr>
+<tr>
+<td data-label="做什麼">手動跑一次，看時間窗</td>
+<td data-label="在哪">下面「時間窗與心跳」第 1 步（7-3）</td>
+<td data-label="做完會看到什麼">執行紀錄寫「還沒開盤，這一班直接結束」，綠勾，沒有送單（週末按會寫今天休市）</td>
+</tr>
+<tr>
+<td data-label="做什麼">註冊 Healthchecks、產生 API key</td>
+<td data-label="在哪">同上第 2 步（7-3）</td>
+<td data-label="做完會看到什麼">跳出的視窗裡看得到一串 <code>hcw_</code> 開頭的 key，已經複製起來</td>
+</tr>
+<tr>
+<td data-label="做什麼">放進 Secrets、再跑帳戶設定</td>
+<td data-label="在哪">同上第 3 步（7-3）</td>
+<td data-label="做完會看到什麼">Healthchecks 列表多出規則名稱加 <code>open</code>、<code>close</code> 兩個檢查</td>
+</tr>
+<tr>
+<td data-label="做什麼">建 Worker、改一格</td>
+<td data-label="在哪">下面「外部定時觸發 Worker」第 1 步（7-3）</td>
+<td data-label="做完會看到什麼">打開 <code>mt-dispatch</code> 的網址看到 Not found</td>
+</tr>
+<tr>
+<td data-label="做什麼">建一把只能按 Run workflow 的 GitHub token</td>
+<td data-label="在哪">同上第 2 步（7-3）</td>
+<td data-label="做完會看到什麼">畫面出現一串新的 token（以 <code>github_pat_</code> 開頭）</td>
+</tr>
+<tr>
+<td data-label="做什麼">填五個 Secret、綁一個 KV</td>
+<td data-label="在哪">同上第 3 步（7-3）</td>
+<td data-label="做完會看到什麼">列表的 Type 欄都寫 Secret、Value 欄寫 Value encrypted</td>
+</tr>
+<tr>
+<td data-label="做什麼">加三組 Cron</td>
+<td data-label="在哪">同上第 4 步（7-3）</td>
+<td data-label="做完會看到什麼">三組都按過 Save，Cron triggers 列表留著三組</td>
+</tr>
+<tr>
+<td data-label="做什麼">自我測試</td>
+<td data-label="在哪">同上第 5 步（7-3）</td>
+<td data-label="做完會看到什麼">#系統通知收到「外部觸發自我測試」，內文每一項都正常；#交易通知也收到一則測試</td>
+</tr>
+<tr>
+<td data-label="做什麼">隔天確認真的觸發了</td>
+<td data-label="在哪">同上第 6 步（7-3）</td>
+<td data-label="做完會看到什麼">Worker 叫的「執行程式（模擬帳戶）」大約一分鐘內就出現，進去發現太早或已經做過，就會自己結束</td>
+</tr>
+
+
+
+
+
+
+
+
+
+</tbody>
+</table></div>
+<section class="steps" data-mode="list" id="ch7-1-steps7"><header class="st-top"><p class="st-kicker">跟著做・共 7 步</p><p class="st-title">放上 GitHub、先演練（7-1）</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／7</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><div class="st-ref"><p>步驟全文在附件 08 第一節 G2～G5；先做好附件 08 第四節 Alpaca 金鑰、第二節 Discord webhook。</p></div><ol class="st-list"><li class="st" id="ch7-1-steps7-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch7-1-steps7-1-b"><span class="st-t">開一個私人 repo</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps7-1-b"><p>右上角新增選單 → New repository，名稱例如 <code>my-executor</code>，可見範圍選 Private。README、<code>.gitignore</code>、License 三個初始化選項都不要勾。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 看到一個空的 repo 頁。</p></div></li><li class="st" id="ch7-1-steps7-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch7-1-steps7-2-b"><span class="st-t">整理一份「上傳用」資料夾</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps7-2-b"><p>把附件 03 的「完整程式碼」複製到 <code>C:\mtdev\上傳用</code>（Mac 放家目錄底下的 <code>mtdev/上傳用</code>）。跑自己規則的，把 <code>my_rule.py</code> 放進 <code>回測引擎/rules/</code>。在這份副本刪掉 <code>回測引擎/tests/</code>、<code>執行程式/tests/</code>，把 <code>分鐘回測</code>、<code>財報程式</code> 移走。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 不要用整包 <code>C:\mtdev</code>。漏刪 tests 會超過網頁一次 100 檔的上限。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 用記事本打開「上傳用」裡的 <code>執行程式\.env.example</code>，<code>ALPACA_</code>、<code>DISCORD_</code>、<code>HEALTHCHECKS_</code> 開頭的每一行，等號後面要是空的（<code>RULE</code>、<code>DRY_RUN</code> 本來就有值，不用管）。如果曾經把金鑰或 webhook 填在這個檔裡，先把等號後面的值刪掉、存檔再上傳。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 在「上傳用」搜尋 <code>.env</code>，只找到 <code>.env.example</code>，而且裡面的金鑰和 webhook 都沒有填值。</p></div></li><li class="st" id="ch7-1-steps7-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch7-1-steps7-3-b"><span class="st-t">網頁上傳</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps7-3-b"><p>空 repo 按 uploading an existing file，把 <code>回測引擎</code>、<code>執行程式</code>、最外層 <code>.gitignore</code> 三個一起拖進去，按 Commit changes。Mac 用 Command＋Shift＋句點顯示 <code>.gitignore</code> 這類隱藏檔。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> repo 首頁有 <code>回測引擎</code>、<code>執行程式</code> 兩個資料夾；Go to file 搜 <code>.env</code>，沒有看到 <code>.env</code>、<code>.env.txt</code> 這類檔，加上第 2 步已經確認過 <code>.env.example</code> 是空的，金鑰才算沒傳上去；看到 <code>.env</code>、<code>.env.txt</code> 這類檔，或發現傳上去的 <code>.env.example</code> 裡填著真的值，就是金鑰傳上去了，照 FAQ 20 處理。點開頭的 <code>.gitignore</code>、<code>.env.example</code> 用網頁拖曳可能沒傳上去，沒看到也沒關係，雲端執行用不到。</p></div></li><li class="st" id="ch7-1-steps7-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch7-1-steps7-4-b"><span class="st-t">放 Secrets</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps7-4-b"><p>Settings → Secrets and variables → Actions → New repository secret，加 <code>ALPACA_API_KEY</code>、<code>ALPACA_SECRET_KEY</code>（模擬帳戶的）、<code>DISCORD_WEBHOOK_URL</code>（#交易通知）。另外兩個 <code>DISCORD_SYSTEM_WEBHOOK_URL</code>、<code>HEALTHCHECKS_API_KEY</code> 到 7-2、7-3 再加。
+兩把 Alpaca 金鑰從 6-1 填好的 <code>C:\mtdev\執行程式\.env</code> 複製（Secret Key 在 Alpaca 後台只顯示一次）；找不到的話，照附件 08 第四節 A4 重新產生一組，用到舊金鑰的地方都要換。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 名字一字不差、全大寫加底線；要建在 Repository secrets，不是 Variables 或 Environment secrets。值自己貼，不貼給 AI、不截圖。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 列表只看得到名字和更新時間，看不到值是正常的。</p></div></li><li class="st" id="ch7-1-steps7-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch7-1-steps7-5-b"><span class="st-t">放三個範本檔、填 <code>RULE</code></span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps7-5-b"><p>Add file → Create new file，檔名打 <code>.github/workflows/執行程式.yml</code>，把 <code>執行程式/workflow範本/執行程式.yml</code> 用記事本（Mac 用「文字編輯」）打開，整段貼上提交；<code>帳戶設定.yml</code>、<code>示範.yml</code> 照做。三個檔都按鉛筆圖示改成同一個 <code>RULE</code>：自己的規則填 <code>my_rule</code> 並把 <code>OWN_RULE</code> 改 <code>"true"</code>，課程案例照執行程式 README 的案例表。改完按右上角綠色的 Commit changes...，跳出的視窗裡再按一次 Commit changes 才算存好；沒改的話按 Cancel changes 離開。<code>執行程式.yml</code> 的 <code>DRY_RUN</code> 保持 <code>"true"</code>。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> <code>實盤.yml</code>、<code>實盤設定.yml</code> 不要放進來。另外兩個檔沒跟著改 <code>RULE</code>，帳戶設定檢查的就還是預設案例。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> repo 的 <code>.github/workflows/</code> 裡有 <code>執行程式.yml</code>、<code>帳戶設定.yml</code>、<code>示範.yml</code> 三個檔，打開都看得到同一個 <code>RULE</code>；跑自己規則的，<code>OWN_RULE</code> 也都是 <code>"true"</code>。</p></div></li><li class="st" id="ch7-1-steps7-6"><div class="st-row"><span class="st-n num">6</span><button type="button" class="st-head" aria-controls="ch7-1-steps7-6-b"><span class="st-t">跑帳戶設定、開始演練</span></button><label class="st-done"><input type="checkbox" aria-label="第 6 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps7-6-b"><p>Actions → 帳戶設定（第一次用）→ Run workflow。點進 Actions 分頁時，如果看到「Workflows aren't being run on this repository」，按綠色的「Enable Actions on this repository」再往下做（有的 repo 會出現、有的不會，沒出現就直接往下做）。按了 Run workflow 卻顯示 Actions 被停用時，到這個 repo 的 Settings → Actions → General，把「Actions permissions」從停用改成允許，再按 Save；如果那裡本來就是允許、還是跑不了，代表是 GitHub 那邊停用的，改設定沒用，要聯絡 GitHub Support。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 執行紀錄第一行是 <code>連線端點：paper-api（模擬帳戶）</code>，另有「放空：已關閉」「槓桿上限：1 倍」；Discord 收到「設定完成」。自己的規則還會收到「自訂規則：形狀接得上」。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 綠勾卻沒收到通知，先看執行紀錄，多半是 webhook 沒設對。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 通知寫「接不上」：照通知裡寫的那一段，跟 6-1 一樣請 AI 改。以後改規則也照這個順序（執行程式 README「先對過再上」）：① 先改專案資料夾（<code>C:\mtdev\project</code>）裡的 <code>rules\my_rule.py</code>，那一份是正本 ② 照 4-4 再驗收一次（請 AI 出題、你確認題目、再請 AI 執行程式比對），對照規格書逐條檢查；再重跑回測，看七項檢查 ③ 把改好的檔複製到 <code>C:\mtdev\回測引擎\rules\</code> 蓋掉舊的，在 <code>C:\mtdev</code> 這一層跑 6-1 用過的 <code>check_rule</code>，最後一行寫「兩項都過」才算過 ④ 都通過了，才把新的 <code>my_rule.py</code> 傳到 repo 的 <code>回測引擎/rules/</code>，蓋掉舊的（照附件 08 第一節 G7「只換一支規則檔」），GitHub 上跑的才會是新的。</p><p>第 ③ 步在 <code>C:\mtdev</code> 開終端機貼這一行（前半是中文顯示設定，跟第 6 章一樣；Mac 只貼 <code>python</code> 開始的那段，<code>python</code> 換成 <code>python3</code>）：</p>
+<div class="codebox"><pre class="fold-content"><code>$env:PYTHONIOENCODING='utf-8'; $env:PYTHONUTF8='1'; python 執行程式/check_rule.py --rule my_rule</code></pre><button type="button" class="copy js-only">複製</button></div></div></li><li class="st" id="ch7-1-steps7-7"><div class="st-row"><span class="st-n num">7</span><button type="button" class="st-head" aria-controls="ch7-1-steps7-7-b"><span class="st-t">演練幾天，看懂再改</span></button><label class="st-done"><input type="checkbox" aria-label="第 7 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps7-7-b"><p>每天看 Actions 的執行紀錄和 state 分支的演練紀錄。執行紀錄的看法：Actions → 左邊點「執行程式（模擬帳戶）」→ 點進其中一次 → run → 展開「執行」那一步。一天會有好幾次，開始時間又可能晚到，所以要看紀錄裡寫的是「收盤後那一次」還是開盤後送單那一次，不要只看列表上的時間。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 收盤後那班寫「明天要送：買進……」或「進場條件：不成立」；前一晚有買進訊號時，隔天早上那班寫「（演練）會送出市價買單……」——只是寫它會做什麼，沒送、沒發、帳戶沒買。沒有交易通知是正常的。</p><p>看不懂紀錄在寫什麼，可以請 AI 幫忙看：點進那一次 → run →「執行」，只複製從「連線端點」到「結果」那一段（上面 env 那幾行不要複製），貼出去之前先看一次裡面沒有金鑰或帳號資料，再開一個新的 AI 對話，先貼下面這段提示詞，按 Shift＋Enter 換行，再貼上剛剛複製的紀錄：</p>
+<div class="codebox"><pre class="fold-content"><code>請告訴我這一次是收盤後判斷訊號，還是開盤後送單，做到哪裡、有沒有真的送單，沒有的話是為什麼。每個答案都附上紀錄裡的原句；紀錄沒寫的就說不知道。</code></pre><button type="button" class="copy js-only">複製</button></div><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> AI 附的每一句原句，回到執行紀錄都找得到，意思也跟它說的一樣。早上那班如果前一晚沒有訊號，紀錄只有幾行，AI 回答「不知道」是正常的，看最後「結果」那一行就好。</p><p>早上那一次（開盤後送單）的「結果」那一行怎麼讀：</p>
+<ul>
+<li><code>executed</code>：這一次有跑完，不代表有成交。</li>
+<li><code>too_early</code>：還沒開盤，這一班直接結束，下一班會做；換另一筆看。</li>
+<li><code>done</code>：今天前面已經有一班做過了；換另一筆看。</li>
+<li><code>too_late</code>：過了早上的送單時間（美東 09:30–10:00），程式放棄當天的進場，不會亂送。</li>
+<li><code>no_signal_file</code>：前一晚收盤後那一次沒有留下訊號檔，這天早上不買進。剛把程式放上 GitHub 的第一天，通常就會這樣。
+收盤後那一次正常會寫 <code>planned</code>，代表明天要做的事已經排好，當天沒有訊號也是寫這個；寫 <code>too_early</code> 是還沒到收盤後 30 分鐘，換另一筆看。</li>
+</ul><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 早上那一次寫 <code>too_late</code> 或 <code>no_signal_file</code>，不用再換別筆找 <code>executed</code>。<code>too_late</code> 是過了送單時間，程式放棄當天的進場，等下一個交易日再看就好。<code>no_signal_file</code> 是找不到前一晚收盤後留下的訊號檔，所以這天不會照訊號買進新的股票；剛放上 GitHub、還沒跑過收盤後那一次，等它跑過就好，不是第一天卻出現，就回去看前一晚收盤後那一次有沒有跑成功。兩種情況下，已經持有的股票，停損單照樣會檢查，出場照規則處理。排程晚到的時候怎麼補上，在 7-3。</p><p>訊號檔在 state 分支：Code 頁切到 state → <code>〈規則名稱〉-演練</code>（案例 6 是 <code>volume_breakout_qqq-演練</code>）→ <code>signals</code>，一天一個。檔名是收盤後判斷訊號那一天的<strong>美東日期</strong>；美股收盤時，台灣已經是隔天清晨，所以檔名通常比台灣日期早一天。要找哪一天的，拿收盤後那一次執行紀錄裡印的「美東時間」來對。改成真的下模擬單之後，改看名稱後面沒有「-演練」的資料夾。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 看懂了、7-2 和 7-3 都做完，再在美股收盤前把 <code>執行程式.yml</code> 的 <code>DRY_RUN</code> 改成 <code>"false"</code>；從這天起才會真的送模擬單、發交易通知。</p></div></li></ol><p class="st-finish" hidden>7 步都做完了。</p></section>
+<section class="steps" data-mode="list" id="ch7-1-steps8"><header class="st-top"><p class="st-kicker">跟著做・共 6 步</p><p class="st-title">通知：示範一次、開 #系統通知（7-2）</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／6</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><div class="st-ref"><p>示範模式在附件 03 <code>執行程式/README.md</code>「示範模式」；頻道與 webhook 在附件 08 D2～D4。</p></div><ol class="st-list"><li class="st" id="ch7-1-steps8-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch7-1-steps8-1-b"><span class="st-t">跑示範 entry</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps8-1-b"><p>挑美股交易時段裡、台灣晚上 11 點以後（entry 和 exit 都要在收盤前跑完）。按之前先看 Actions，確認執行程式沒有在跑、也沒有在排隊。Actions → 示範（測試訊號）→ 按 Run workflow 展開選單，選 entry，再按選單底下綠色的 Run workflow。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 同一個交易日只跑一輪示範，在自己電腦上跑過的也算；過了台灣半夜 12 點還是同一個交易日。一天跑兩輪、或中間換了規則，通知可能跟帳戶對不起來，甚至沒有掛上停損。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> <h1>交易通知收到「【測試訊號】買進〈你規則的第一個代號〉1 股」（預設案例 6 是 QQQ）。</h1></p></div></li><li class="st" id="ch7-1-steps8-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch7-1-steps8-2-b"><span class="st-t">對過後台，再跑示範 exit</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps8-2-b"><p>先到 Alpaca 後台的 Orders，找買進那一筆和還沒成交的停損單，拿買進通知對成交價、股數和停損價（Orders 上面有 Status: Open 的篩選時，按 Clear All 才看得到已經成交的單）。不管有沒有對上，看完都要回 Actions 同一個地方，Run workflow 選 exit，再到後台確認沒有持股、也沒有還沒成交的單。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> exit 跑完還有持股：先看 Orders，還有沒成交的賣單或停損單就先等，不要再送賣單；都沒有，就重新整理 Positions，那 1 股還在，才在後台把它賣掉。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 只要有哪裡不對，當天就不要再跑，把後台看到的情況用打字說明，連同執行紀錄裡「示範」那一步的內容交給 AI 查原因；不要給金鑰、webhook 網址、帳號編號、含帳號編號的截圖或整個資料夾。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 收到賣出通知，後台沒有持股、也沒有還沒成交的單。</p></div></li><li class="st" id="ch7-1-steps8-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch7-1-steps8-3-b"><span class="st-t">用自己的規則，確認規則名稱和停損（用案例 6 的跳過）</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps8-3-b"><p>先看買進通知最下面的規則名稱，應該要寫 <code>my_rule</code>。不是的話，這次跑的就不是你的規則：回 7-1 放的那三個檔，把 <code>RULE</code> 和 <code>OWN_RULE</code> 都改好。改好之後，先再跑一次帳戶設定，確認收到「自訂規則：形狀接得上」；示範等下一個交易日再重跑，因為同一個交易日中間換了規則，通知可能會跟帳戶對不起來。
+名稱對了，再看停損：掛到券商的停損單，要照你自己規格書寫的停損。通知上的停損價剛剛已經跟後台對過，接下來拿通知來看就好。</p>
+<ul>
+<li>停損是固定跌幾 %：把買進通知、規格書和 <code>my_rule.py</code> 交給 AI（不要給整個執行程式資料夾，裡面有 <code>.env</code>），請它做兩件事：換算通知上的停損價大約比成交價低了幾 %；把規格書和 <code>my_rule.py</code> 裡寫停損的那一行找出來。三個地方的 % 一樣才對。</li>
+<li>停損不是固定 %：請 AI 照規格書說明停損價怎麼算、還要哪些資料，照它說的補給它，再把算出來的停損價跟通知上的比。</li>
+</ul><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 換算出來差不多是 8%：再看 AI 找出來的那一行，確認 <code>my_rule.py</code> 裡真的寫了 <code>0.08</code>。示範模式在規則檔裡找不到可以用的停損設定時，會先用 8% 代替，後台看到 8% 不一定是你自己設定的。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 只要有一個對不上，或 <code>my_rule.py</code> 裡找不到寫停損的那一行：<code>DRY_RUN</code> 先維持 <code>"true"</code>，請 AI 查原因。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 買進通知最下面寫 <code>my_rule</code>；通知上的停損價，換算出來跟規格書、<code>my_rule.py</code> 寫的停損一樣。</p></div></li><li class="st" id="ch7-1-steps8-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch7-1-steps8-4-b"><span class="st-t">開 #系統通知、複製 webhook</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps8-4-b"><p>在自己的 Discord 伺服器新增文字頻道「系統通知」（名稱不用多打 <code>#</code>）；頻道齒輪 → 整合 → Webhooks → 建一個 → 複製網址。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> webhook 網址跟密碼一樣，不貼給別人、不截圖；網址保持原樣，後面不要加字。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 伺服器多了「系統通知」頻道，它的 Webhooks 裡有剛建的那一個。</p></div></li><li class="st" id="ch7-1-steps8-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch7-1-steps8-5-b"><span class="st-t">加 Secret <code>DISCORD_SYSTEM_WEBHOOK_URL</code></span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps8-5-b"><p>回 repo 的 Secrets 新增，名字一字不差。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> Secrets 列表多一列 <code>DISCORD_SYSTEM_WEBHOOK_URL</code>，看不到值是正常的。</p></div></li><li class="st" id="ch7-1-steps8-6"><div class="st-row"><span class="st-n num">6</span><button type="button" class="st-head" aria-controls="ch7-1-steps8-6-b"><span class="st-t">再跑一次帳戶設定</span></button><label class="st-done"><input type="checkbox" aria-label="第 6 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps8-6-b"><p>Actions → 帳戶設定（第一次用）→ Run workflow。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 「設定完成」改出現在 #系統通知，內文寫「之後成交會發到 #交易通知，異常會發到這裡」。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 還在 #交易通知：① 核對 Secret 名字 ② 回 Discord 重新複製 #系統通知的 webhook，更新同一個 Secret ③ 再跑一次帳戶設定。</p></div></li></ol><p class="st-finish" hidden>6 步都做完了。</p></section>
+<section class="steps" data-mode="list" id="ch7-1-steps9"><header class="st-top"><p class="st-kicker">跟著做・共 3 步</p><p class="st-title">時間窗與心跳（7-3 第一～三道）</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／3</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><div class="st-ref"><p>心跳在附件 08 第六節 H1；時間窗對照附件 03 <code>執行程式/README.md</code>「每天會發生什麼」。</p></div><ol class="st-list"><li class="st" id="ch7-1-steps9-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch7-1-steps9-1-b"><span class="st-t">手動跑一次，看時間窗</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps9-1-b"><p>美東交易日開盤前（台灣平日晚上，夏令 21:30、冬令 22:30 以前）：Actions → 執行程式（模擬帳戶）→ Run workflow，phase 選 <code>open</code>。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 執行紀錄寫現在美東幾點和「還沒開盤，這一班直接結束」，綠勾，沒有送單。週末按會寫今天休市。</p></div></li><li class="st" id="ch7-1-steps9-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch7-1-steps9-2-b"><span class="st-t">註冊 Healthchecks、產生 API key</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps9-2-b"><p>Healthchecks.io 用 email 註冊 → 上方 Settings → API Access，在「API key」那一列按 Create。跳出的視窗只顯示這一次，先複製（開頭是 <code>hcw_</code>），再按 OK, I copied the key。視窗關掉就看不到了，需要保管就存進自己的密碼管理器。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 不能用「API key (read-only)」那一列，也不要拿 Ping key 代替；視窗關掉前沒複製到，就按 Revoke 再重建。key 不貼給 AI、不截圖。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 跳出的視窗裡看得到一串 <code>hcw_</code> 開頭的 key，已經複製起來。</p></div></li><li class="st" id="ch7-1-steps9-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch7-1-steps9-3-b"><span class="st-t">放進 Secrets、再跑帳戶設定</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps9-3-b"><p>repo 新增 Secret <code>HEALTHCHECKS_API_KEY</code>，再跑一次「帳戶設定（第一次用）」。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> Healthchecks 列表多出規則名稱加 <code>open</code>、<code>close</code> 兩個檢查，排定美東 09:33、16:43，寬限 6 小時，不用自己設。帳戶設定這一班會先報到一次，所以兩個檢查一建好就是綠色。綠色只代表 key 設對了、連得上；排程的班有沒有照時間來，之後幾天看每個檢查最後一次報到的時間。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> DOWN、UP 信會寄到註冊用的 email（註冊時的預設專案自動帶這個 email）。萬一列表上方 Integrations（整合）旁邊有紅色驚嘆號、檢查的 Integrations 欄是空的，代表這個專案沒有通知管道，通常是用了自己另開的專案：點 Integrations → Email 那一列的 Add Integration（新增整合），填自己的 email，按 Save Integration（儲存）。填的不是登入用的 email，要到那個信箱點確認信才收得到通知。</p></div></li></ol><p class="st-finish" hidden>3 步都做完了。</p></section>
+<section class="steps" data-mode="list" id="ch7-1-steps10"><header class="st-top"><p class="st-kicker">跟著做・共 6 步</p><p class="st-title">外部定時觸發 Worker（7-3 第四道）</p><div class="st-meta js-only"><output class="st-count" aria-live="polite">完成 0／6</output><span class="st-bar" aria-hidden="true"><span></span></span></div></header><div class="st-ref"><p>步驟全文在附件 08 第三節 C1～C2.7，程式是附件 08 資料夾的 <code>外部定時觸發/worker.js</code>。影片帶重點分四步，這裡照附件分六步。全程在網頁上做，不用安裝。</p></div><ol class="st-list"><li class="st" id="ch7-1-steps10-1"><div class="st-row"><span class="st-n num">1</span><button type="button" class="st-head" aria-controls="ch7-1-steps10-1-b"><span class="st-t">建 Worker、改一格</span> <span class="st-time">約 5 分</span></button><label class="st-done"><input type="checkbox" aria-label="第 1 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps10-1-b"><p>開 Cloudflare 免費帳號（附件 08 C1）。用電腦版的 Chrome 或 Firefox 打開 Workers Playground（網址在附件 08 C2.1；Safari 不支援，會出現 PreviewRequestFailed），左邊的範例先不要動，直接按右上角 Deploy（部署）。會開新分頁，跳出「Deploy Playground Worker」視窗，把先帶的自動名字整個刪掉，改填 <code>mt-dispatch</code>，再按視窗右下角的 Deploy。部署好之後，到 Workers &amp; Pages 點進 <code>mt-dispatch</code> → 右上角 Edit code（編輯程式碼），把範例全選刪掉，貼上 <code>worker.js</code> 全文，把開頭 <code>REPO</code> 那一行改成「帳號/repo 名稱」，再按一次 Deploy（部署）。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 從 Playground 網址開始建。從後台 Workers &amp; Pages 按建立（按鈕寫 Create application 或 Create），會到「Create an app」頁面，那裡接 GitHub、GitLab 的選項會建置失敗，不要選。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 按 Deploy（部署）之後跑到「Create an app」頁面、沒有跳出視窗：先關掉那個分頁，回 Playground 等左邊的範例程式載入出來再按一次。還是一樣，就在那一頁選 Start with Hello World!，名字一樣填 <code>mt-dispatch</code>，按 Deploy（部署），也會建出一支範例 Worker，接著一樣進 Edit code（編輯程式碼）貼程式。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 先部署範例，是因為程式直接貼在 Playground，Deploy（部署）可能會按不下去。在 Playground 按 Deploy（部署）前先看畫面左上角：已經寫著別支 Worker 的名字（例如儀表板那支）就不要按，會把它蓋掉；進 Edit code（編輯程式碼）之後，也先確認畫面上的名稱是 <code>mt-dispatch</code> 再貼。萬一蓋到別支，到那支的 Deployments（部署）用 Rollback（復原）退回。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 打開 <code>mt-dispatch</code> 的網址看到 Not found。看到的還是範例畫面，代表部署出去的是範例程式：回 Edit code（編輯程式碼）全選刪掉重貼（記得再改一次 <code>REPO</code>），再按 Deploy（部署）。編輯畫面左下角出現紅色的錯誤數字，不影響部署。</p></div></li><li class="st" id="ch7-1-steps10-2"><div class="st-row"><span class="st-n num">2</span><button type="button" class="st-head" aria-controls="ch7-1-steps10-2-b"><span class="st-t">建一把只能按 Run workflow 的 GitHub token</span> <span class="st-time">約 5 分</span></button><label class="st-done"><input type="checkbox" aria-label="第 2 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps10-2-b"><p>另開分頁，用附件 08 C2.2 給的網址建 token（名稱、一年到期已填好），網址也可以直接複製這一行：</p>
+<div class="codebox"><pre class="fold-content"><code>github.com/settings/personal-access-tokens/new?name=mt-dispatch&amp;expires_in=365&amp;actions=write</code></pre><button type="button" class="copy js-only">複製</button></div>
+<p>Repository access 選 Only select repositories，只選放執行程式的那一個 repo；權限只有 Actions：Read and write（畫面上另外自動帶一列 Metadata 唯讀，不用管）。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 以後 token 到期要重建時，照附件 08 C2.7：網址裡的 <code>name=mt-dispatch</code> 改成 <code>mt-dispatch-2</code>，避免和舊的同名。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> token 只顯示這一次，這頁先不要關、不要截圖。在行事曆記「到期前兩週」的提醒。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 按下最底下的產生按鈕後，畫面出現一串新的 token（以 <code>github_pat_</code> 開頭）。</p></div></li><li class="st" id="ch7-1-steps10-3"><div class="st-row"><span class="st-n num">3</span><button type="button" class="st-head" aria-controls="ch7-1-steps10-3-b"><span class="st-t">填五個 Secret、綁一個 KV</span> <span class="st-time">約 8 分</span></button><label class="st-done"><input type="checkbox" aria-label="第 3 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps10-3-b"><p><code>mt-dispatch</code> → Settings（設定）→ Runtime variables and secrets（執行時用的變數與機密，舊版畫面叫 Variables and Secrets）→ Add variable（新增變數），加五個，每一個右邊的 Secret 勾選框都要勾起來（要再多一列按框裡的「+ Add」）：<code>GITHUB_TOKEN</code>（剛建的 token）、<code>DISCORD_SYSTEM_WEBHOOK_URL</code>、<code>DISCORD_WEBHOOK_URL</code>、<code>ALPACA_API_KEY</code>、<code>ALPACA_SECRET_KEY</code>（模擬帳戶那組）。新增框寫著可以貼 <code>.env</code>，這裡不要用，不要把整份 <code>.env</code> 貼進 Key 欄。五個都填好後，按新增框右下角的藍色按鈕 Add 5 variables and deploy（新增變數並部署；按鈕上的數字會跟著你填的列數變）。這些值存進 GitHub Secrets 之後就看不到了，要回去重新複製：兩個 webhook 回 Discord 各自頻道的設定複製，Alpaca 兩把金鑰回 <code>C:\mtdev\執行程式\.env</code> 複製。
+再建 KV、綁上去：Cloudflare 左邊選單 Storage &amp; databases（儲存與資料庫）→ Workers KV → 右上角 Create a KV namespace（舊版畫面寫 Create instance 或 Create），Namespace name 填 <code>mt-fill-seen</code>，Data location（資料位置）保持預設的 Standard，按 Create（建立）。回 <code>mt-dispatch</code> → Settings（設定）→ Bindings（綁定；在 Settings 頁右側的選單裡）→ + Add binding（新增綁定）→ 左邊清單選 KV namespace（KV 命名空間）→ 右下角 Add Binding；接著 Variable name（變數名稱）填 <code>FILL_SEEN</code>、KV namespace 下拉選 <code>mt-fill-seen</code>，再按一次 Add Binding（新增綁定）。畫面上有 Deploy（部署）就再按一次。舊版畫面的 Bindings 在 Worker 頁面上方的分頁，按鈕寫 Add（新增）。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> Secret 勾選框預設沒勾，沒勾的話值會明文顯示；存錯又截過圖，token 要重建、webhook 要重新產生。這把 <code>GITHUB_TOKEN</code> 和 GitHub 自動發給程式的同名，但不是同一個東西。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 列表的 Type 欄都寫 Secret、Value 欄寫 Value encrypted（值已加密、看不到）。Bindings 列表多一列：Type 寫 KV namespace、Name 是 <code>FILL_SEEN</code>、Value 是 <code>mt-fill-seen</code>。Worker 只連模擬帳戶，Alpaca 金鑰在這裡只用來查成交。</p></div></li><li class="st" id="ch7-1-steps10-4"><div class="st-row"><span class="st-n num">4</span><button type="button" class="st-head" aria-controls="ch7-1-steps10-4-b"><span class="st-t">加三組 Cron</span> <span class="st-time">約 3 分</span></button><label class="st-done"><input type="checkbox" aria-label="第 4 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps10-4-b"><p><code>mt-dispatch</code> → Settings（設定）→ 右側選單的 Trigger events（觸發事件；舊版畫面叫 Triggers）→ Cron triggers（Cron 觸發器）那一區 → + Add（新增），跳出「Cron triggers」視窗。視窗上方切到 Cron expression（Cron 字串）分頁（不要用 Schedule 分頁選「每幾分鐘」），把欄位裡原本預設的字刪掉，從附件 08 C2.4 複製貼上，再按視窗右下角的 Add（新增）。三組各做一次：早上 <code>33,44 13,14 * * MON-FRI</code>、收盤後 <code>43 20,21,22 * * MON-FRI</code>、盤中查成交 <code>* 13-21 * * MON-FRI</code>。每按完一次視窗右下角的 Add，畫面下方會跳出 Unsaved changes（尚未儲存），要按旁邊的 Save（儲存）才會存進去。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 三組都按過 Save、Unsaved changes 提示消失，Cron triggers（Cron 觸發器）列表留著三組，每一組會翻成英文的時間說明。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 不要自己打。星期一定寫 <code>MON-FRI</code>：Cloudflare 的 1 是星期天，寫成 <code>1-5</code> 每個星期五都會漏掉。新的 Cron 最多 15 分鐘才生效；時間是 UTC，夏令冬令都不用改。免費帳號所有 Worker 加起來最多 5 組 Cron，這裡常駐 3 組、自我測試再加 1 組；帳號裡別的 Worker 已經用了 Cron，可能會加不上去。</p></div></li><li class="st" id="ch7-1-steps10-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch7-1-steps10-5-b"><span class="st-t">自我測試</span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps10-5-b"><p>臨時再加一組 <code>*/10 * * * *</code>（一樣按 Add 再按 Save），等 #系統通知收到「外部觸發自我測試：收到這則代表通知有通，請把 */10 那組 Cron 刪掉」。新的 Cron 最多要 15 分鐘才生效，生效後每 10 分鐘跑一次，所以最多要等 25 分鐘左右，可以設個鬧鐘。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 內文每一項都寫找得到、對得上、正常（token、repo、workflow 檔名、Alpaca 金鑰、KV 讀寫），#交易通知 也真的收到一則測試。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 收到馬上刪掉 <code>*/10</code> 那組（Trigger events 的 Cron triggers 列表上，按那一列右邊的垃圾桶圖示；刪除後如果跳出 Unsaved changes，一樣按 Save），不刪每 10 分鐘（含週末）都會收到一則。內文寫 401、404 或「還沒設定」，照附件 08 C2.5 的對照表改；一直沒收到，看 Worker 的 Observability（可觀測性）。</p></div></li><li class="st" id="ch7-1-steps10-6"><div class="st-row"><span class="st-n num">6</span><button type="button" class="st-head" aria-controls="ch7-1-steps10-6-b"><span class="st-t">隔天確認真的觸發了</span></button><label class="st-done"><input type="checkbox" aria-label="第 6 步做完了"><span>做完</span></label></div><div class="st-body" id="ch7-1-steps10-6-b"><p>GitHub → Actions，看台灣 21:33、21:44、22:33、22:44 和隔天 04:43、05:43、06:43 這幾個時間附近，各有沒有出現一班「執行程式（模擬帳戶）」。Worker 叫的班和你手動按的看起來一樣，用時間來認。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> Worker 叫的班大約一分鐘內就出現，進去發現太早或已經做過，就會自己結束。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> GitHub 自己排程的班可能晚好幾個小時，也可能整天沒來，列表上沒看到它不用緊張，這正是另外用 Worker 去叫 GitHub 的原因；有來的話，進去發現做過了就結束。</p></div></li></ol><p class="st-finish" hidden>6 步都做完了。</p></section>
+<aside class="box tip"><p class="box-label"><span aria-hidden="true">✦</span> 小提醒</p><p><strong>四道都做好之後</strong>：照 7-1 第 7 步，在美股收盤前把 <code>DRY_RUN</code> 改成 <code>"false"</code>。收到「外部觸發失敗（可能 token 到期）」，照附件 08 C2.7 重建 token；還在美東 10 點前，可以照通知手動補跑早上那一班：要在美東 09:30～10:00 之間按（夏令台灣 21:30～22:00、冬令 22:30～23:00），太早按程式會判斷太早、什麼都不做。</p></aside>
+
+
+
+
+</div></details><details class="sec" id="ch7-1-4" open><summary><h2>這章用到的附件</h2></summary><div class="db"><div class="tw"><table>
+<thead>
+<tr>
+<th>附件</th>
+<th>在哪節提及</th>
+<th>怎麼用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="附件"><code>08_雲端排程與通知指南_Alpaca設定指南/雲端排程與通知指南_Alpaca設定指南.md</code></td>
+<td data-label="在哪節提及">7-1、7-2、7-3</td>
+<td data-label="怎麼用">打開「08_雲端排程與通知指南_Alpaca設定指南」（6-1 用過的同一份）→ 雙擊（問用哪個程式開，選「記事本」）；第一節 G 開 repo、上傳、Secrets、範本檔（7-1），G7 之後更新 repo（換規則檔、附件 03 有新版）；第二節 D 頻道與 webhook（7-1、7-2）；第三節 C 外部定時觸發 Worker、第六節 H1 心跳（7-3）</td>
+</tr>
+<tr>
+<td data-label="附件"><code>03_完整程式碼/</code>（整個資料夾）</td>
+<td data-label="在哪節提及">7-1</td>
+<td data-label="怎麼用">7-1：打開「03_完整程式碼」（第 4 章、6-1 用過的同一個資料夾），整個複製到 <code>C:\mtdev</code>，改名「上傳用」；刪 tests、移走兩個資料夾後，拖進 GitHub repo。</td>
+</tr>
+<tr>
+<td data-label="附件"><code>03_完整程式碼/執行程式/README.md</code></td>
+<td data-label="在哪節提及">7-1～7-3</td>
+<td data-label="怎麼用">打開 <code>C:\mtdev\執行程式</code>（6-1 複製的那份）→ 雙擊 <code>README.md</code>：設定步驟、每天會發生什麼、通知、示範模式、跑自己的規則</td>
+</tr>
+<tr>
+<td data-label="附件"><code>03_完整程式碼/執行程式/workflow範本/</code></td>
+<td data-label="在哪節提及">7-1、7-2</td>
+<td data-label="怎麼用">打開 7-1 整理好的「上傳用」→「執行程式」→「workflow範本」，在 <code>執行程式.yml</code>、<code>帳戶設定.yml</code>、<code>示範.yml</code> 上按右鍵用記事本打開（Mac 用「文字編輯」；<code>.yml</code> 不要點兩下），全選複製貼進 GitHub 的 <code>.github/workflows/</code>；<code>實盤.yml</code>、<code>實盤設定.yml</code> 先不放</td>
+</tr>
+<tr>
+<td data-label="附件"><code>03_完整程式碼/分鐘回測/</code>（整個資料夾）</td>
+<td data-label="在哪節提及">7-1</td>
+<td data-label="怎麼用">7-1：整理「上傳用」時把「分鐘回測」移出去，不傳上 GitHub。</td>
+</tr>
+<tr>
+<td data-label="附件"><code>08_…/外部定時觸發/worker.js</code></td>
+<td data-label="在哪節提及">7-3</td>
+<td data-label="怎麼用">打開「08_雲端排程與通知指南_Alpaca設定指南」→「外部定時觸發」→ 在 <code>worker.js</code> 上按右鍵用記事本打開（<code>.js</code> 不要點兩下）；全選複製。先在 Cloudflare Workers Playground 直接部署範例（名字 <code>mt-dispatch</code>），再到 <code>mt-dispatch</code> 的 Edit code（編輯程式碼）把範例全選刪掉、貼上，只改 <code>REPO</code> 一格，再部署一次（步驟見本章速查 7-3）</td>
+</tr>
+
+
+
+
+
+</tbody>
+</table></div>
+</div></details><details class="sec glossary" id="ch7-1-5" open><summary><h2>名詞小抄</h2></summary><div class="db"><button type="button" class="gloss-all js-only">全部翻開</button><div class="tw"><table class="gl-table">
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="名詞">GitHub Actions</td><td class="definition" data-label="白話" id="ch7-1-5-term2"><div><div>GitHub 的自動執行功能：時間到了開一台電腦跑你的程式，跑完就關</div></div></td></tr>
+<tr><td data-label="名詞">workflow（<code>.yml</code>）</td><td class="definition" data-label="白話" id="ch7-1-5-term3"><div><div>寫著幾點跑、跑哪條規則的設定檔，放在 <code>.github/workflows/</code> 才會執行</div></div></td></tr>
+<tr><td data-label="名詞">Run workflow</td><td class="definition" data-label="白話" id="ch7-1-5-term4"><div><div>Actions 頁面上手動叫它跑一次的按鈕；外面也能按（<code>workflow_dispatch</code>）</div></div></td></tr>
+<tr><td data-label="名詞">SSH</td><td class="definition" data-label="白話" id="ch7-1-5-term5"><div><div>遠端登入一台主機、打指令操作它的方法</div></div></td></tr>
+<tr><td data-label="名詞">UTC</td><td class="definition" data-label="白話" id="ch7-1-5-term6"><div><div>GitHub 和 Cloudflare 排程用的時間標準，比台灣慢 8 小時</div></div></td></tr>
+<tr><td data-label="名詞">state 分支</td><td class="definition" data-label="白話" id="ch7-1-5-term7"><div><div>repo 裡專門放每天訊號檔和持倉紀錄的地方</div></div></td></tr>
+<tr><td data-label="名詞">綠勾</td><td class="definition" data-label="白話" id="ch7-1-5-term8"><div><div>只代表程式沒當掉、有跑到最後，不代表有做事</div></div></td></tr>
+<tr><td data-label="名詞">Discord</td><td class="definition" data-label="白話" id="ch7-1-5-term9"><div><div>收通知用的聊天軟體；課程開 #交易通知、#系統通知兩個頻道</div></div></td></tr>
+<tr><td data-label="名詞">觸發原因</td><td class="definition" data-label="白話" id="ch7-1-5-term10"><div><div>通知裡寫出是哪幾個數字讓條件成立的那一格</div></div></td></tr>
+<tr><td data-label="名詞">可稽核</td><td class="definition" data-label="白話" id="ch7-1-5-term11"><div><div>通知上每個數字都能在別處找到同一筆</div></div></td></tr>
+<tr><td data-label="名詞">時間窗</td><td class="definition" data-label="白話" id="ch7-1-5-term12"><div><div>程式只在這段時間內做某件事；早上送單是美東 9:30～10:00</div></div></td></tr>
+<tr><td data-label="名詞">心跳（Healthchecks）</td><td class="definition" data-label="白話" id="ch7-1-5-term13"><div><div>程式跑到固定的報到點就主動報到；過了寬限（這裡 6 小時）沒收到就寄 DOWN 信，補報到寄 UP 信</div></div></td></tr>
+<tr><td data-label="名詞">外部定時觸發</td><td class="definition" data-label="白話" id="ch7-1-5-term14"><div><div>不靠 GitHub 自己的排程，由外面到時間來叫它跑</div></div></td></tr>
+<tr><td data-label="名詞">Cloudflare Worker</td><td class="definition" data-label="白話" id="ch7-1-5-term15"><div><div>放在 Cloudflare 上的小程式；這裡負責到時間叫 GitHub、盤中查成交</div></div></td></tr>
+<tr><td data-label="名詞">Cron</td><td class="definition" data-label="白話" id="ch7-1-5-term16"><div><div>寫排程時間的格式；Cloudflare 的星期要寫 <code>MON-FRI</code></div></div></td></tr>
+<tr><td data-label="名詞">KV</td><td class="definition" data-label="白話" id="ch7-1-5-term17"><div><div>Cloudflare 的小型儲存；Worker 用它記哪幾筆成交通知過</div></div></td></tr>
+
+
+
+
+
+
+<tr><td data-label="名詞">常駐主機</td><td class="definition" data-label="白話" id="ch7-1-5-term24"><div><div>整個交易時段一直開著的雲端電腦</div></div></td></tr>
+
+
+
+
+
+</tbody>
+</table></div>
+</div></details><details class="sec checklist" id="ch7-1-6" open><summary><h2>章末打勾清單</h2></summary><div class="db"><output class="counter js-only" aria-live="polite">已勾 0／7</output><ul>
+<li class="chk"><label><input type="checkbox"> <span>我的私人 repo 裡有 <code>回測引擎</code>、<code>執行程式</code>，搜 <code>.env</code> 沒有 <code>.env</code>、<code>.env.txt</code> 這類檔；上傳前也確認過 <code>.env.example</code> 裡的金鑰和 webhook 沒有填值。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>帳戶設定的執行紀錄第一行是 <code>paper-api（模擬帳戶）</code>，Discord 收到「設定完成」。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我演練過幾天，看得懂收盤後和早上那兩班寫了什麼，知道綠勾不代表有做事。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>示範 entry、exit 都跑過，帳上沒有留下那 1 股；用自己的規則的，確認過掛到券商的停損是照自己規格書寫的。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>「設定完成」出現在 #系統通知；Healthchecks 有 <code>open</code>、<code>close</code> 兩個檢查。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span><code>mt-dispatch</code> 自我測試通過，<code>*/10</code> 那組已刪掉；隔天在 Actions 看到 Worker 叫的班。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我在美股收盤前把 <code>DRY_RUN</code> 改成 <code>"false"</code>，頭幾天每天看一次 Actions 和 Discord。</span></label></li>
+
+</ul>
+</div></details><details class="sec faq" id="ch7-1-7" open><summary><h2>卡住先看（集中 FAQ）</h2></summary><div class="db"><div class="fqs"><details class="fq" id="ch7-1-faq1-1"><summary><strong class="fq-n">FAQ 21</strong> <span class="fq-q">用 GitHub 網頁拖曳上傳，<code>.env</code> 會被一起傳上去嗎？</span></summary><div class="fq-a"><p><strong>可能會，所以上傳前要自己先排除。</strong> 網頁拖曳不看 <code>.gitignore</code>，不會替你挑檔案，所以不能把 <code>C:\mtdev</code> 整包拖上去。</p>
+<ul>
+<li class="key-lead"><strong>上傳前</strong>：照 7-1，從課程附件重新複製一份「上傳用」，在檔案總管搜尋 <code>.env</code>，只找到 <code>.env.example</code>，再用記事本打開它，確認 <code>ALPACA_</code>、<code>DISCORD_</code>、<code>HEALTHCHECKS_</code> 開頭的每一行等號後面都是空的，才往下傳。只看檔名不夠：如果曾經把金鑰填進 <code>.env.example</code>，它一樣會把金鑰帶上去。</li>
+<li class="key-lead"><strong>上傳後</strong>：回 repo 用 <strong>Go to file</strong> 搜 <code>.env</code>，沒有看到 <code>.env</code>、<code>.env.txt</code> 這類檔，加上上傳前已經確認過 <code>.env.example</code> 是空的，金鑰才算沒傳上去（<code>.env.example</code> 沒傳上去也沒關係，雲端執行用不到）；看到 <code>.env</code>、<code>.env.txt</code> 這類檔，或發現傳上去的 <code>.env.example</code> 裡填著真的值，就是金鑰傳上去了，照下一點處理。</li>
+<li class="key-lead"><strong>填過金鑰的檔已經傳上去了</strong>：照 FAQ 20，先讓舊金鑰失效。只從 GitHub 刪掉檔案，不算處理完。</li>
+</ul></div></details><details class="fq" id="ch7-1-faq1-2"><summary><strong class="fq-n">FAQ 22</strong> <span class="fq-q">私人 repo 就安全嗎？Secrets 跟 <code>.env</code> 差在哪？</span></summary><div class="fq-a"><p><strong>私人 repo 不夠，金鑰要和程式分開放。</strong> 登入帳號要是被別人拿到，repo 裡的東西都看得到；公開 repo 更是全世界都看得到，連訊號檔、持倉紀錄都會公開。</p>
+<ul>
+<li class="key-lead"><strong><code>.env</code></strong>：在你電腦上的文字檔，沒有加密，給在自己電腦上跑的程式用。</li>
+<li class="key-lead"><strong>GitHub Secrets</strong>：在 GitHub 上，給雲端排程用；存好之後介面上連你自己都看不到值。</li>
+</ul>
+<p>上傳程式不會自動把 <code>.env</code> 的值放進 Secrets，要照 7-1 自己一個一個貼。值自己貼，不貼給 AI、不截圖。</p></div></details><details class="fq" id="ch7-1-faq1-3"><summary><strong class="fq-n">FAQ 47</strong> <span class="fq-q">GitHub Actions 要付錢嗎？電腦關機它還會跑嗎？</span></summary><div class="fq-a"><p><strong>免費帳號就能跑，電腦關機也照跑。</strong> 程式不是跑在你的電腦上：時間到了，GitHub 開一台電腦照設定檔跑一次，跑完就關。</p>
+<ul>
+<li class="key-lead"><strong>額度</strong>：GitHub 官方現在寫成免費帳號每月 12 美元的額度，換算成這門課 workflow 用的一般 Linux 電腦（<code>ubuntu-latest</code>），大約是 2,000 分鐘；帳號底下所有私人 repo 一起算。這支日線程式每班大多幾十秒就結束，離額度很遠。</li>
+<li class="key-lead"><strong>用完會怎樣</strong>：帳號沒有綁付款方式的話，用完會被擋下來、不會扣款；同一個帳號還有別的 repo 在跑，要一起算。</li>
+<li class="key-lead"><strong>要留意</strong>：GitHub 自己的排程常常晚到，所以 7-3 才要加外部定時觸發（FAQ 48、49）。</li>
+</ul></div></details><details class="fq" id="ch7-1-faq1-4"><summary><strong class="fq-n">FAQ 52</strong> <span class="fq-q">為什麼要先演練幾天？「找不到前一晚的訊號檔」？</span></summary><div class="fq-a"><p><strong>演練是先看「如果是真的，會送哪些單」，確認程式照你的規則判斷，看懂了再真的下單。</strong> <code>DRY_RUN</code> 是 <code>"true"</code> 時，程式照排程跑、照算，但不下單、程式自己不發 Discord 通知，只在執行紀錄寫它會做什麼；紀錄放在 state 分支名稱後面有「-演練」的資料夾，和真的下單的紀錄分開。</p>
+<ul>
+<li class="key-lead"><strong>什麼時候改</strong>：演練看幾天、7-2 和 7-3 都做完，在美股收盤前（台灣冬令凌晨 5 點前、夏令 4 點前，例如台灣晚上睡前改）把 <code>執行程式.yml</code> 的 <code>DRY_RUN</code> 改成 <code>"false"</code>。</li>
+<li class="key-lead"><strong>收到「找不到前一晚的訊號檔」</strong>：多半是收盤後那班已經用演練跑完才改，前一晚的判斷還是演練的。那天不會照訊號買進新的股票（已經持有的停損和出場照規則處理），等程式用 <code>"false"</code> 判斷過一次，下一個交易日就恢復，這是正常的。</li>
+</ul></div></details><details class="fq" id="ch7-1-faq1-5"><summary><strong class="fq-n">FAQ 50</strong> <span class="fq-q">Discord 沒收到通知？</span></summary><div class="fq-a"><p><strong>先分清楚該不該收到，再看執行紀錄，最後查 webhook。</strong> 這一題講第 7 章的執行程式；第 8 章財報程式的通知，看第 8 章講義的 FAQ 50。</p>
+<ol>
+<li class="key-lead"><strong>該不該收到</strong>：#交易通知只有成交才發，沒訊號、還沒送的單、演練模式都不發（FAQ 51）。停損單盤中成交，要等下一班或外部定時觸發查到才發。</li>
+<li class="key-lead"><strong>看執行紀錄</strong>：Actions → 點進那一次 → run → 展開「執行」，看它做到哪裡、有沒有寫沒設定網址或通知送不出去。綠勾只代表程式沒當掉，不代表有發通知。</li>
+<li class="key-lead"><strong>看發到哪個頻道</strong>：成交發到 #交易通知，異常和「設定完成」發到 #系統通知（有設 <code>DISCORD_SYSTEM_WEBHOOK_URL</code> 的話）。「設定完成」還在 #交易通知，多半是 Secret 名字打錯。</li>
+<li class="key-lead"><strong>webhook 貼錯</strong>：回 Discord 那個頻道重新複製 webhook，到 GitHub 更新同一個 Secret，再跑一次「帳戶設定（第一次用）」，看「設定完成」有沒有出現在對的頻道。</li>
+</ol>
+<p>手機有沒有跳通知，還要看你自己 Discord 的通知設定。想確認單有沒有成交，以 Alpaca 的 Orders 為準。</p></div></details><details class="fq" id="ch7-1-faq1-6"><summary><strong class="fq-n">FAQ 51</strong> <span class="fq-q">為什麼只有成交才通知？安靜是正常還是壞了？</span></summary><div class="fq-a"><p><strong>安靜通常是正常的。</strong> #交易通知只有買進、賣出、停損成交才發；沒訊號的日子、算完還沒送的單、演練都不發。每天發「今天沒事」，一個月二十幾則，看久了會滑掉，重要那一則反而被淹沒。</p>
+<ul>
+<li class="key-lead"><strong>怎麼知道程式沒有壞</strong>：靠 7-3 的心跳。早上和收盤後那兩班沒在時間內報到，超過寬限 6 小時，Healthchecks 就寄 DOWN 信給你；沒設 <code>HEALTHCHECKS_API_KEY</code> 就沒有這個警報，所以建議一定要設。</li>
+<li class="key-lead"><strong>成交才發，不等於成交當下就發</strong>：停損單盤中在券商那邊成交時，程式不在場，要等下一班查到才通知，可能晚 7 個小時左右；有設外部定時觸發，它盤中每分鐘查一次，最快下一分鐘就先發一則。手機沒收到，不代表停損沒成交，想確認就到 Alpaca 的 Orders 找那張單。</li>
+</ul></div></details><details class="fq" id="ch7-1-faq1-7"><summary><strong class="fq-n">FAQ 48</strong> <span class="fq-q">排程為什麼沒準時、晚好幾個小時？</span></summary><div class="fq-a"><p><strong>GitHub 自己的排程本來就會晚到，不是你設錯。</strong> 講師帳號 8 月有一班排定台灣 03:30、實際 03:57 才跑，晚 27 分鐘，照樣綠勾；2026 年 9～10 月只靠 GitHub 自己的排程時，早上的班常晚 5～8 小時、收盤後約晚 3～5 小時。這只是一個帳號，你的帳號會不會晚、晚多久，沒辦法事先知道。</p>
+<ul>
+<li class="key-lead"><strong>程式這邊</strong>：每一班先問 Alpaca 的市場時鐘，太早或已經做過就結束；一天排 7 班互相補位，不會重複下單。早上送單時間窗是美東 9:30～10:00，過了 10:00 才跑到，那天的進場就放棄並通知你。</li>
+<li class="key-lead"><strong>外部定時觸發</strong>：延遲是 GitHub 發出排程時就晚了，換分鐘沒用；改由 Cloudflare 的 Worker 到時間從外面按 Run workflow，講師測試 repo 大約一分鐘內就開跑（設定看 FAQ 49）。</li>
+<li class="key-lead"><strong>剛設好的前幾天</strong>：每天花一分鐘看 Actions 和 Discord，確認該送單的那兩班幾點跑、紀錄寫了什麼。</li>
+</ul></div></details><details class="fq" id="ch7-1-faq1-8"><summary><strong class="fq-n">FAQ 46</strong> <span class="fq-q">為什麼今天沒買進？「沒有一班在送單時間窗」？</span></summary><div class="fq-a"><p><strong>先看前一晚有沒有訊號，再看早上那班幾點跑到。</strong></p>
+<ul>
+<li class="key-lead"><strong>前一晚沒有訊號</strong>：收盤後那班寫「進場條件：不成立」，今天本來就不會買。還在演練（<code>DRY_RUN</code> 是 <code>"true"</code>）也不會真的買。</li>
+<li class="key-lead"><strong>收到「今天早上沒有一班在送單時間窗（09:30–10:00）內跑到」</strong>：早上的班都在美東 10:00 之後才跑到，當天的單已經錯過，救不回來（有排單的日子，這句會併在「錯過早上的送單時間窗」那一則裡）。常見原因是外部定時觸發沒送出（看 Discord 有沒有「外部觸發失敗」），或 GitHub 開跑延遲。同一天只通知一次。</li>
+<li class="key-lead"><strong>連續好幾天都這樣</strong>：檢查外部定時觸發的設定（FAQ 49），隔天到 Actions 看 Worker 叫的班有沒有在排定時間一分鐘內出現。</li>
+<li class="key-lead"><strong>收到「外部觸發失敗」、還在美東 10 點前</strong>：可以照通知手動補跑早上那一班，要在美東 09:30～10:00 之間按（夏令台灣 21:30～22:00、冬令 22:30～23:00）。</li>
+</ul></div></details><details class="fq" id="ch7-1-faq1-9"><summary><strong class="fq-n">FAQ 49</strong> <span class="fq-q">外部定時觸發怎麼設？卡在 401／404／沒反應？</span></summary><div class="fq-a"><p><strong>照本章速查「外部定時觸發 Worker（7-3 第四道）」六步做，詳細畫面在附件 08 第三節 C1～C2.7。</strong> 全程在網頁上做，不用安裝。</p>
+<ul>
+<li class="key-lead"><strong>最常卡住的地方</strong>：Cron 貼在 Schedule 分頁，或欄位裡原本預設的字沒刪掉（要在 Cron expression 分頁刪掉再貼）；星期寫成 <code>1-5</code>（Cloudflare 的 1 是星期天，要寫 <code>MON-FRI</code>）；Secret 勾選框沒勾（值變成明文）；token 沒選到放執行程式的那個 repo；<code>REPO</code> 那一行沒改，或大小寫跟 GitHub 上的不一樣。</li>
+<li class="key-lead"><strong>看自我測試的內文</strong>：臨時加的 <code>*/10</code> 那組會發一則自我測試到 #系統通知，每一項都要寫找得到、對得上、正常。內文寫 401、404 或「還沒設定」，照附件 08 C2.5 的對照表改。最多等 25 分鐘左右還沒收到，看 Worker 的 Observability（可觀測性）。</li>
+<li class="key-lead"><strong>之後</strong>：token 一年到期，建好就在行事曆記提醒。收到「外部觸發失敗（可能 token 到期）」，照附件 08 C2.7 重建 token。Worker 根本沒跑的話，它自己發不出通知，只能靠 GitHub 自己的班和心跳發現，所以頭幾天每天看一次 Actions。</li>
+</ul></div></details><details class="fq" id="ch7-1-faq1-10"><summary><strong class="fq-n">FAQ 20</strong> <span class="fq-q">token 或 webhook 不小心外流（例如截到圖）怎麼辦？</span></summary><div class="fq-a"><p><strong>馬上讓舊的失效，再換上新的。</strong> 刪圖、刪訊息都不能代替這一步。</p>
+<ol>
+<li class="key-lead"><strong>作廢舊的、產生新的</strong>：GitHub token 到 GitHub 的 token 列表刪掉，照附件 08 C2.7 重建；Discord webhook 到原本那個頻道的設定刪掉，再建一個新的；Alpaca 金鑰照附件 08 第四節 A4 重新產生；Healthchecks 的 API key 到 Settings 的 API Access 按 Revoke 撤銷舊的、再按 Create 產生新的，再更新 GitHub 的 <code>HEALTHCHECKS_API_KEY</code>。</li>
+<li class="key-lead"><strong>查有沒有被動過</strong>：看 Alpaca 的訂單和持倉，有不是你下、還掛著的單，先取消；程式掛的停損單，代號、股數、停損價都要跟你規則的算法對得上。</li>
+<li class="key-lead"><strong>用到它的地方全部換新</strong>：這一章同一把金鑰可能放在三個地方：你電腦裡的 <code>.env</code>、GitHub Secrets、Cloudflare Worker 的 Secret。換好後確認程式連得上、通知收得到。</li>
+</ol>
+<p>另外，在 Cloudflare 填值時沒勾 Secret（Type 變成 Text），值會明文顯示；如果剛好截過圖，就當成外流處理。</p></div></details></div>
+</div></details><details class="sec quizsec" id="ch7-1-8" open><summary><h2>自我檢核（不計分）</h2></summary><div class="db"><output class="score js-only" aria-live="polite">答對 0／4</output><div class="quiz" id="ch7-1-q1"><p class="qq"><span class="qn">1</span>Actions 上今天早上那一班是綠勾。這代表什麼？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>今天一定有送出買單</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>這一班一定準時跑</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">C</span><span>程式沒當掉、有跑到最後；有沒有做事要點進去看</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：C</strong>　演練、沒訊號、太晚放棄送單都是綠勾，晚 27 分鐘也是綠勾。要點進執行紀錄看它寫了什麼。</p></details></div><div class="quiz" id="ch7-1-q2"><p class="qq"><span class="qn">2</span>在 Cloudflare 設 Cron，想寫「星期一到五」，該怎麼寫？</p><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="ol">A</span><span><code>MON-FRI</code></span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span><code>1-5</code></span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>兩種都可以</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：A</strong>　Cloudflare 的 1 是星期天，寫成 <code>1-5</code> 每個星期五都會漏掉。</p></details></div><div class="quiz" id="ch7-1-q3"><p class="qq"><span class="qn">3</span>日線規則放在 GitHub Actions 跑。盤中停損單成交了，手機卻還沒收到通知。最可能是什麼情況？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>停損單一定沒成交</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">B</span><span>停損是券商端成交，程式不在場，通知要等下一班或外部觸發查到；先看券商後台</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>Discord 壞了，要重建 webhook</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：B</strong>　停損單掛在券商端，盤中成交時程式不在場。手機沒收到，不代表沒成交，以 Alpaca 後台為準。</p></details></div><div class="quiz" id="ch7-1-q4"><p class="qq"><span class="qn">4</span>日線規則（GitHub Actions）的 Healthchecks 寄來一封 DOWN 信。代表什麼？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>帳戶虧錢了</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>程式下了一筆單</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">C</span><span>那一班過了寬限還沒收到報到，原因要去看 Actions 的執行紀錄</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：C</strong>　心跳只看有沒有在時間內報到；報到也不代表有成交。DOWN 信只說逾時沒收到，可能沒跑、晚到或中途出錯，要去查。</p></details></div></div></details></section><nav class="next-ch" aria-label="下一章"><a href="ch8.html"><span><small>下一章</small><strong>第 8 章　資訊整理與儀表板</strong></span><i aria-hidden="true">→</i></a></nav></main></div><dialog class="shot-dialog" id="shot-dialog" aria-labelledby="shot-caption"><div class="shot-head"><strong id="shot-caption">操作截圖</strong><button type="button">關閉截圖</button></div><div class="shot-body" tabindex="0" aria-label="截圖區，可捲動"><img alt=""></div></dialog><script>
+(function(){
+ 'use strict';
+ var root=document.documentElement;
+ root.classList.add('js');
+ var tbtn=document.getElementById('theme');
+ function setTheme(theme){root.setAttribute('data-theme',theme);tbtn.textContent=theme==='dark'?'淺色':'深色';tbtn.setAttribute('aria-label',theme==='dark'?'切換淺色主題':'切換深色主題');tbtn.setAttribute('aria-pressed',theme==='dark'?'true':'false');}
+ setTheme('light');
+ tbtn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+ function all(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});}
+ document.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){all(b.dataset.expand==='true');});});
+ var toc=document.getElementById('toc'),toggle=document.getElementById('toc-toggle');
+ var search=document.getElementById('toc-search'),tocList=document.getElementById('toc-list');
+ var results=document.getElementById('toc-results'),status=document.getElementById('toc-status');
+ function normalize(text){return text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s/g,'');}
+ var entries=Array.from(tocList.querySelectorAll('a'),function(link){
+  var target=document.getElementById(link.hash.slice(1));
+  var filenames=Array.from(target.querySelectorAll('code')).filter(function(code){
+   return code.closest('details.sec,details.sub')===target;
+  }).map(function(code){return normalize(code.textContent);});
+  return {link:link,terms:[normalize(link.textContent)].concat(filenames)};
+ });
+ search.addEventListener('input',function(){
+  var query=normalize(search.value);
+  tocList.hidden=Boolean(query);results.replaceChildren();
+  var count=0;
+  if(query)entries.forEach(function(entry){
+   if(!entry.terms.some(function(term){return term.includes(query);}))return;
+   var item=document.createElement('li');item.appendChild(entry.link.cloneNode(true));results.appendChild(item);count++;
+  });
+  status.textContent=query?(count?'找到 '+count+' 個位置':'找不到這個詞，試試節號或檔名。'):'';
+ });
+ function closeToc(focus){toc.hidden=true;toggle.setAttribute('aria-expanded','false');if(focus)toggle.focus();}
+ toggle.addEventListener('click',function(){
+  toc.hidden=!toc.hidden;toggle.setAttribute('aria-expanded',String(!toc.hidden));
+  if(!toc.hidden){var focus=matchMedia('(pointer:coarse)').matches?document.getElementById('toc-close'):search;focus.focus();}
+ });
+ document.getElementById('toc-close').addEventListener('click',function(){closeToc(true);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!toc.hidden)closeToc(true);});
+ document.addEventListener('click',function(e){if(!toc.hidden&&!toc.contains(e.target)&&!toggle.contains(e.target))closeToc(false);});
+ function reveal(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+ function goHash(){
+  var id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+  var el=document.getElementById(id);if(!el)return;
+  reveal(el);el.scrollIntoView({block:'start'});
+ }
+ window.addEventListener('hashchange',goHash);
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!el)return;
+  reveal(el);closeToc(false);requestAnimationFrame(function(){el.scrollIntoView({block:'start'});});
+  el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+  document.querySelectorAll('.chips a').forEach(function(c){c.removeAttribute('aria-current');});
+  document.querySelectorAll('.chips a').forEach(function(c){if(c.hash===a.hash)c.setAttribute('aria-current','location');});
+ });
+ var shotDialog=document.getElementById('shot-dialog');
+ if(typeof shotDialog.showModal==='function'){
+  var enlarged=shotDialog.querySelector('img'),caption=shotDialog.querySelector('strong');
+  shotDialog.querySelector('button').addEventListener('click',function(){shotDialog.close();});
+  document.querySelectorAll('main .db img').forEach(function(img){
+   var button=document.createElement('button');button.type='button';button.className='zoom-shot';
+   var zoom=img.alt.indexOf('示意圖')===0?'放大圖片':'放大截圖';
+   var label=document.createElement('span');label.textContent=zoom;label.setAttribute('aria-hidden','true');
+   button.setAttribute('aria-label',zoom+(img.alt?'：'+img.alt:''));
+   img.before(button);button.append(img,label);
+   button.addEventListener('click',function(){
+    enlarged.src=img.src;enlarged.alt=img.alt;caption.textContent=img.alt||'操作截圖';shotDialog.showModal();
+   });
+  });
+ }
+ document.querySelectorAll('.glossary').forEach(function(section){
+  var table=section.querySelector('.gl-table');if(!table)return;
+  table.classList.add('enhanced');
+  var buttons=[];
+  table.querySelectorAll('tbody tr').forEach(function(row){
+   var term=row.cells[0],definition=row.cells[1];if(!definition)return;
+   var b=document.createElement('button');b.type='button';b.className='term-toggle';
+   while(term.firstChild)b.appendChild(term.firstChild);term.appendChild(b);
+   b.setAttribute('aria-controls',definition.id);b.setAttribute('aria-expanded','false');
+   b.addEventListener('click',function(){set(row,b,!row.classList.contains('revealed'));updateLabel();});
+   buttons.push(b);
+  });
+  function set(row,b,open){row.classList.toggle('revealed',open);b.setAttribute('aria-expanded',String(open));}
+  var allButton=section.querySelector('.gloss-all');
+  function updateLabel(){allButton.textContent=buttons.every(function(b){return b.getAttribute('aria-expanded')==='true';})?'全部蓋回':'全部翻開';}
+  allButton.addEventListener('click',function(){var open=buttons.some(function(b){return b.getAttribute('aria-expanded')!=='true';});buttons.forEach(function(b){set(b.closest('tr'),b,open);});updateLabel();});
+ });
+ document.querySelectorAll('.checklist').forEach(function(section){
+  var boxes=section.querySelectorAll('input[type="checkbox"]'),counter=section.querySelector('.counter');
+  function count(){counter.textContent='已勾 '+Array.from(boxes).filter(function(b){return b.checked;}).length+'／'+boxes.length;}
+  boxes.forEach(function(b){b.checked=false;b.addEventListener('change',count);});count();
+ });
+ document.querySelectorAll('.quizsec').forEach(function(section){
+  var questions=section.querySelectorAll('.quiz'),score=section.querySelector('.score'),correct=new Set();
+  questions.forEach(function(q){
+   var fb=q.querySelector('.fb'),ans=q.querySelector('.ans');
+   q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('ok','bad','right');x.setAttribute('aria-pressed','false');});
+    var ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'bad');b.setAttribute('aria-pressed','true');
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.textContent=ok?'答對了。':'不對喔，正確答案和解釋在下面。';
+    if(!ok){q.querySelectorAll('.opt').forEach(function(x){if(x.dataset.ok==='1')x.classList.add('right');});}
+    q.classList.add('answered');if(ok)correct.add(q.id);else correct.delete(q.id);
+    ans.open=true;
+    score.textContent='答對 '+correct.size+'／'+questions.length;
+   });});
+  });
+ });
+ // Follow-along steps: tick boxes only live while the page is open.
+ document.querySelectorAll('.steps').forEach(function(box){
+  var steps=Array.from(box.querySelectorAll('.st')),wizard=box.dataset.mode==='wizard',pos=0;
+  var count=box.querySelector('.st-count'),bar=box.querySelector('.st-bar>span'),finish=box.querySelector('.st-finish');
+  var prev=box.querySelector('.st-prev'),next=box.querySelector('.st-next'),dots=box.querySelector('.st-dots'),dotButtons=[];
+  function isDone(s){return s.classList.contains('done');}
+  function mark(s,on){s.classList.toggle('done',on);s.classList.remove('peek');s.querySelector('.st-done input').checked=on;}
+  function keepInView(){var r=box.getBoundingClientRect(),c=document.querySelector('.chips'),top=c?c.getBoundingClientRect().bottom:70;if(r.top<top)box.scrollIntoView({block:'start'});}
+  function update(){
+   var n=steps.filter(isDone).length;
+   count.textContent='完成 '+n+'／'+steps.length;bar.style.width=(n/steps.length*100)+'%';
+   if(!wizard){pos=steps.findIndex(function(s){return !isDone(s);});if(pos<0)pos=steps.length;}
+   steps.forEach(function(s,i){
+    s.classList.toggle('current',i===pos);
+    var h=s.querySelector('.st-head');
+    if(!wizard&&isDone(s))h.setAttribute('aria-expanded',String(s.classList.contains('peek')));else h.removeAttribute('aria-expanded');
+   });
+   finish.hidden=wizard?pos<steps.length:n<steps.length;
+   if(wizard){
+    prev.disabled=pos===0;next.hidden=pos>=steps.length;
+    if(pos<steps.length)next.textContent=isDone(steps[pos])?'下一步':(pos===steps.length-1?'做完了，收工':'做完了，下一步');
+    dotButtons.forEach(function(d,i){d.classList.toggle('done',isDone(steps[i]));if(i===pos)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');});
+   }
+  }
+  function go(i){pos=Math.max(0,Math.min(steps.length,i));update();keepInView();}
+  steps.forEach(function(s,i){
+   var cb=s.querySelector('.st-done input');cb.checked=false;
+   cb.addEventListener('change',function(){mark(s,cb.checked);if(wizard&&cb.checked&&i===pos)go(i+1);else update();});
+   s.querySelector('.st-head').addEventListener('click',function(){if(!wizard&&isDone(s)){s.classList.toggle('peek');update();}});
+   if(dots){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','第 '+(i+1)+' 步');d.addEventListener('click',function(){go(i);});dots.appendChild(d);dotButtons.push(d);}
+  });
+  if(wizard){
+   prev.addEventListener('click',function(){go(pos-1);});
+   next.addEventListener('click',function(){if(pos<steps.length){mark(steps[pos],true);go(pos+1);}});
+   var again=document.createElement('button');again.type='button';again.textContent='回第 1 步';again.style.marginLeft='10px';
+   again.addEventListener('click',function(){go(0);});finish.appendChild(again);
+  }
+  update();
+ });
+ // Only mark an expanded section that was actually visible before scrolling past it.
+ var seen=new WeakSet(),done=new WeakSet(),nodes=document.querySelectorAll('.route-card');
+ var bar=document.querySelector('.prog'),scheduled=false;
+ function progress(){
+  scheduled=false;var height=root.scrollHeight-window.innerHeight;
+  bar.style.transform='scaleX('+(height>0?Math.min(1,Math.max(0,window.scrollY/height)):0)+')';
+  currentChip();
+  nodes.forEach(function(node){
+   if(!node.open||done.has(node)||!node.getClientRects().length)return;
+   var rect=node.getBoundingClientRect();
+   if(rect.top<window.innerHeight&&rect.bottom>64)seen.add(node);
+   if(seen.has(node)&&rect.bottom<=stuckBottom()){done.add(node);node.classList.add('done');node.querySelector('.read-mark').setAttribute('aria-label','已讀');node.querySelector('.read-mark').removeAttribute('aria-hidden');}
+  });
+ }
+ function stuckBottom(){var c=document.querySelector('.chips');return c?c.getBoundingClientRect().bottom:70;}
+ // Highlight the chip of the section currently under the pinned bars and keep it visible in the row.
+ var chipRows=document.querySelectorAll('.chips');
+ function currentChip(){
+  chipRows.forEach(function(row){
+   var line=row.getBoundingClientRect().bottom+48,cur=null;
+   row.querySelectorAll('a').forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(el&&el.getClientRects().length&&el.getBoundingClientRect().top<=line)cur=a;});
+   row.querySelectorAll('a').forEach(function(a){if(a===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+   if(cur){var l=cur.offsetLeft-row.offsetLeft,r=l+cur.offsetWidth;if(l<row.scrollLeft+16||r>row.scrollLeft+row.clientWidth-16)row.scrollLeft=l-row.clientWidth/2+cur.offsetWidth/2;}
+  });
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(progress);}}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+ document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',schedule);});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(schedule).observe(document.querySelector('main'));
+ // Expand every answer before print, then restore the on-screen reading state.
+ var printState=[];
+ window.addEventListener('beforeprint',function(){printState=Array.from(document.querySelectorAll('main details')).map(function(d){return[d,d.open];});all(true);});
+ window.addEventListener('afterprint',function(){printState.forEach(function(pair){pair[0].open=pair[1];});printState=[];schedule();});
+ document.querySelectorAll('.codebox .copy').forEach(function(b){
+  b.addEventListener('click',function(){
+   var text=b.parentNode.querySelector('code').textContent;
+   function done(ok){b.textContent=ok?'已複製':'請手動選取複製';b.focus({preventScroll:true});setTimeout(function(){b.textContent='複製';},2000);}
+   function fallback(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);done(ok);}
+   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){done(true);},fallback);}else{fallback();}
+  });
+ });
+ goHash();progress();
+})();
+
+(function(){
+ 'use strict';
+ var boxes=Array.from(document.querySelectorAll('[data-fold]'));
+ boxes.forEach(function(box,index){
+  var pre=box.querySelector('pre'),code=pre.querySelector('code'),button=null,chosen=false;
+  pre.id=pre.id||'prompt-content-'+index;
+  function measure(){
+   if(!pre.getClientRects().length||!pre.clientWidth)return;
+   var style=getComputedStyle(pre),line=parseFloat(style.lineHeight),padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+   // Range measures the text, even when its parent is already clipped.
+   var range=document.createRange();range.selectNodeContents(code);
+   var height=range.getBoundingClientRect().height;
+   var long=box.dataset.fold==='code'||height>line*6+.5;
+   box.style.setProperty('--preview',(line*4+padding)+'px');
+   if(long&&!button){
+    button=document.createElement('button');button.type='button';button.className='fold-toggle';
+    button.setAttribute('aria-controls',pre.id);pre.after(button);
+    button.addEventListener('click',function(){
+     chosen=true;var collapse=!box.classList.contains('folded');
+     box.classList.toggle('folded',collapse);update();
+     if(collapse){var top=box.getBoundingClientRect().top;var inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||90;if(top<inset)window.scrollBy({top:top-inset,behavior:'instant'});}
+    });
+   }
+   if(button){button.hidden=!long;box.classList.add('fold-ready');if(!long)box.classList.remove('folded');else if(!chosen)box.classList.add('folded');update();}
+  }
+  function update(){button.textContent=box.classList.contains('folded')?'展開全文':'收合';button.setAttribute('aria-expanded',String(!box.classList.contains('folded')));}
+  box.expandPrompt=function(){chosen=true;box.classList.remove('folded');if(button)update();};
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(pre);
+  window.addEventListener('resize',measure,{passive:true});
+  document.addEventListener('toggle',measure,true);measure();
+ });
+ // A browser find must also reveal matching text in a clipped prompt.
+ function expandForFind(){boxes.forEach(function(b){b.expandPrompt();});}
+ document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')expandForFind();});
+ document.addEventListener('input',function(e){if(e.target.id==='toc-search'&&e.target.value)expandForFind();});
+})();
+
+/* 行內的完整指令後面加「複製」鈕；只提到檔名或半截指令的不加（2026-12-19） */
+(function(){
+ 'use strict';
+ var START=/^(?:(?:python3?|py|pip3?|pytest|git|ssh|scp|sudo|systemctl|journalctl|npm|claude|codex|winget|curl|export|cp|mkdir|chmod|Set-Location) \S|cd [~.\/\\'"A-Za-z]|open -\S+ \S|\$env:\w+\s*=|\/[a-z][a-z-]+ \S)/;
+ var PART=['python run.py','python minute_run.py','python run.py --compare','systemctl status'];
+ var root=document.querySelector('main')||document.body;
+ function full(text){return START.test(text)&&PART.indexOf(text)<0;}
+ function copy(text,button){
+  function done(ok){button.textContent=ok?'已複製':'請手動選取';clearTimeout(button._t);button._t=setTimeout(function(){button.textContent='複製';},2000);}
+  function fallback(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);button.focus({preventScroll:true});done(ok);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true);},fallback);else fallback();
+ }
+ function make(text,cls){
+  var b=document.createElement('button');b.type='button';b.className=cls;b.textContent='複製';
+  b.setAttribute('aria-live','polite');b.title='複製這段文字';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(text,b);});
+  return b;
+ }
+ var style=document.createElement('style');
+ style.textContent='.cmd-copy{display:inline-block;min-height:30px;min-width:0;margin:2px 2px 2px 6px;padding:1px 10px;font:inherit;font-size:13px;line-height:1.6;vertical-align:middle;white-space:nowrap;cursor:pointer;color:var(--teal,#1f6f6b);background:var(--panel,#fff);border:1px solid var(--teal,#1f6f6b);border-radius:8px}'
+  +'.cmd-copy:hover{background:var(--teal-soft,#e0f0ee)}.cmd-copy:focus-visible{outline:2px solid var(--teal,#1f6f6b);outline-offset:2px}'
+  +'.cmd-pre{position:relative}.cmd-pre>pre{padding-right:84px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:52px;box-sizing:border-box}.cmd-pre>.cmd-copy{position:absolute;top:11px;right:10px;margin:0}'
+  +'@media print{.cmd-copy{display:none!important}.cmd-pre>pre{padding-right:14px}}';
+ document.head.appendChild(style);
+ Array.prototype.slice.call(root.querySelectorAll('code')).forEach(function(code){
+  if(code.closest('pre,a,button,summary,h1,h2,h3,h4,nav,noscript'))return;
+  var text=code.textContent.replace(/\s+/g,' ').trim();
+  if(full(text))code.after(make(text,'cmd-copy'));
+ });
+ Array.prototype.slice.call(root.querySelectorAll('pre')).forEach(function(pre){
+  if(pre.closest('.codebox'))return;
+  var box=document.createElement('div');box.className='cmd-pre';pre.before(box);box.appendChild(pre);
+  box.appendChild(make(pre.textContent.replace(/\n+$/,''),'cmd-copy'));
+ });
+})();
+</script><script src="assets/sidenav.js" data-levels="h2,h3"></script></body></html>

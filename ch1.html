@@ -1,0 +1,743 @@
+<!doctype html><html lang="zh-Hant-TW" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 1 章　課程定位、風險與 AI 分工｜講義</title><style>
+:root{color-scheme:light;--bg:#f6f1e7;--panel:#fffdf8;--ink:#2a2723;--muted:#6b6257;--line:#e6dccb;--accent:#ae4823;--rust:#c2562b;--accent-soft:#fbe8dd;--teal:#1f6f6b;--teal-soft:#e0f0ee;--hl:#ffe49a;--warn:#a3381b;--warn-soft:#fdebe4;--tip:#705600;--tip-soft:#fff5cf;--ok:#17683a;--ok-soft:#e7f5ec;--bad:#a32b23;--bad-soft:#fcebe8;--code:#eee8dd;--dot:rgba(120,100,70,.10)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1c1a;--panel:#272723;--ink:#f3eee5;--muted:#c4bbae;--line:#555046;--accent:#ffb18b;--rust:#e78b60;--accent-soft:#483024;--teal:#91d6ce;--teal-soft:#233c39;--hl:#645121;--warn:#ffb39e;--warn-soft:#472d26;--tip:#f4d77d;--tip-soft:#3e3722;--ok:#9de0b5;--ok-soft:#243d2d;--bad:#ffb8ad;--bad-soft:#4a2b28;--code:#3c3932;--dot:rgba(225,204,173,.07)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:136px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;overflow-wrap:anywhere}
+.num,.badge,.qn,.ol,.score,.counter{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-height:44px;max-width:100%;touch-action:manipulation}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:var(--code);padding:.1em .3em;border-radius:4px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;flex-wrap:nowrap;gap:8px;padding:8px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.course{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-short{display:none}
+.top button{flex:none;border-radius:999px;font-size:14px;white-space:nowrap}
+#toc-toggle{border-color:var(--teal);color:var(--teal);font-weight:700}
+.prog{position:absolute;left:0;bottom:-1px;width:100%;height:3px;background:var(--rust);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.wrap{max-width:920px;margin:auto}
+main{padding:18px 34px 90px;min-width:0}
+.hero{margin:16px 0 24px;padding:26px 34px 32px;border:1px solid #214f4a;border-radius:14px;
+ color:#fdf8ec;background:repeating-linear-gradient(90deg,transparent 0 39px,#ffffff0b 39px 40px),#173f3c;
+ box-shadow:inset 0 -4px 0 #d39068}
+h1{margin:0;font-size:clamp(25px,3.5vw,37px);line-height:1.38;min-width:0}
+.chapter-kicker{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;color:#c2e4dc;margin-bottom:6px}
+.chapter-title{display:block}
+.chapter+.chapter{margin-top:70px;border-top:1px solid var(--line);padding-top:22px}
+.sec,.sub{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:20px 0;box-shadow:0 3px 0 var(--line);min-width:0}
+.sec::before,.sub::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:6px;border-radius:0 6px 6px 0;background:var(--rust)}
+summary{list-style:none;cursor:pointer;min-height:44px;position:relative}
+summary::-webkit-details-marker{display:none}
+.sec>summary,.sub>summary{display:flex;align-items:center;gap:10px;padding:17px 23px 10px 26px}
+.sec>summary::after,.sub>summary::after{content:"＋";color:var(--muted);margin-left:auto;flex:none;font-size:18px}
+.sec[open]>summary::after,.sub[open]>summary::after{content:"−"}
+h2,h3{margin:0;font-size:19px;line-height:1.65;min-width:0}
+h3{display:flex;align-items:flex-start;gap:10px;font-size:18px}
+h3>span:last-child{min-width:0}
+.db h4{margin:26px 0 6px;font-size:17px;line-height:1.6;color:var(--accent);display:flex;align-items:center;gap:10px}
+.db h4::after{content:"";flex:1;min-width:20px;border-top:1px dashed var(--line)}
+.badge{background:var(--rust);color:#fff;border-radius:8px;padding:1px 9px;white-space:nowrap;font-size:16px;line-height:1.85;flex:none}
+:root[data-theme="dark"] .badge{color:#211c18}
+.db{padding:0 22px 18px 26px;min-width:0}
+.db p{margin:10px 0}
+.db ul,.db ol{padding-left:1.35em;margin:8px 0}
+.db li{margin:10px 0}
+.db img{display:block;max-width:100%;height:auto;margin:10px 0;border:1px solid var(--line,#ccc);border-radius:8px}
+.key-lead>strong:first-child{color:var(--teal)}
+mark{background:linear-gradient(transparent 52%,var(--hl) 52%);color:inherit;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.box{border-radius:10px;padding:10px 15px;margin:16px 0;border-left:4px solid var(--warn);background:var(--warn-soft)}
+.box.warn .box-label{color:var(--warn)}
+.box.tip{background:var(--tip-soft);border-color:var(--tip)}
+.box.tip .box-label{color:var(--tip)}
+.box .box-label{font-weight:700;margin:0}
+.box p:last-child{margin-bottom:0}
+.outcomes{border:0;background:none;box-shadow:none;margin:0 0 22px}
+.outcomes::before{display:none}
+.outcomes>summary{padding:0 0 10px;min-height:44px}
+.outcomes>summary h2{font-size:16px;font-weight:400;color:var(--muted)}
+.outcomes>.db{padding:0}
+.outcomes .got{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:result}
+.got>li{margin:0;padding:16px 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 0 var(--line);font-size:16px;line-height:1.8;counter-increment:result}
+.got>li::before{content:"0" counter(result);display:block;color:var(--accent);font:700 16px Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.got strong{color:var(--teal);font-weight:700}
+.chips{position:sticky;top:61px;z-index:15;display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:22px -34px;padding:8px 34px;background:var(--bg);border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel);text-decoration:none;font-size:14px}
+.chips a:hover,.chips a[aria-current]{background:var(--teal);border-color:var(--teal);color:var(--panel)}
+:root[data-theme="dark"] .chips a[aria-current],:root[data-theme="dark"] .chips a:hover{color:var(--bg)}
+.sec:has(>.db>.route){background:none;border:0;box-shadow:none}
+.sec:has(>.db>.route)::before{display:none}
+.sec:has(>.db>.route)>.db{padding:0}
+.sec:has(>.db>.route)>summary{padding-left:0}
+.route{position:relative;margin-left:26px}
+.route::before{content:"";position:absolute;left:-17px;top:20px;bottom:24px;width:2px;background:var(--line)}
+.route-node{position:absolute;left:-28px;top:24px;width:23px;height:23px;border-radius:50%;border:2px solid var(--teal);background:var(--bg);color:var(--teal);font-size:13px;line-height:19px;text-align:center}
+.done .route-node{background:var(--teal);color:var(--panel)}
+.done .route-node::after{content:"✓"}
+.read-mark{display:none;font-weight:700;color:var(--teal);flex:none}
+.tw{margin:16px 0;max-width:100%}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:16px;line-height:1.75}
+th,td{border:1px solid var(--line);padding:11px 12px;vertical-align:top;text-align:left;overflow-wrap:anywhere}
+th{background:var(--bg);font-weight:700}
+.comparison th:not(:first-child),.comparison td:not(:first-child){background:var(--teal-soft)}
+.comparison th:first-child,.comparison td:first-child{width:34%}
+.comparison th:nth-child(3),.comparison td:nth-child(3){background:var(--accent-soft)}
+.gloss-all{margin:2px 0 8px;color:var(--teal);border-color:var(--teal)}
+.gl-table.enhanced{display:block}
+.gl-table.enhanced thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gl-table.enhanced tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.gl-table.enhanced tr{display:block;border:1px solid var(--line);background:var(--accent-soft);border-radius:12px;min-width:0;overflow:hidden}
+.gl-table.enhanced td{display:block;padding:0;border:0;width:auto}
+.term-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:100px;background:none;border:0;border-radius:0;padding:14px;text-align:left;font-weight:700;line-height:1.65}
+.term-toggle::after{content:"＋";color:var(--accent);flex:none}
+.term-toggle:focus-visible{outline-offset:-4px}
+.term-toggle[aria-expanded="true"]::after{content:"−"}
+.gl-table.enhanced .definition{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease;background:var(--panel)}
+.gl-table.enhanced .definition>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .24s}
+.definition>div>div{padding:12px 14px}
+.gl-table.enhanced .revealed .definition{grid-template-rows:1fr}
+.gl-table.enhanced .revealed .definition>div{visibility:visible}
+.counter,.score{display:block;width:fit-content;background:var(--teal-soft);color:var(--teal);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:16px;font-weight:700;margin:4px 0 14px}
+.quizsec>.db>.score{position:sticky;top:72px;z-index:2}
+li.chk{list-style:none;margin-left:-1.35em;border-bottom:1px dashed var(--line)}
+.chk label{display:flex;align-items:flex-start;gap:12px;padding:10px 4px;min-height:44px;cursor:pointer}
+.chk input{appearance:none;width:24px;height:24px;border:2px solid var(--teal);border-radius:6px;flex:none;margin:3px 0 0;background:var(--panel);display:grid;place-content:center}
+.chk input:checked{background:var(--teal)}
+.chk input:checked::after{content:"✓";color:var(--panel);font-size:18px;line-height:1}
+.chk input:checked+span{color:var(--muted)}
+.faq ul{list-style:none;padding:0}
+.faq li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.faq li>strong:first-child{flex:none;background:var(--teal-soft);border-radius:7px;color:var(--teal);padding:1px 8px;font-size:15px;white-space:nowrap}
+.fqs{display:grid;gap:10px;margin:12px 0}
+.fq{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0}
+.fq[open]{border-color:var(--teal);background:var(--panel)}
+.fq>summary{display:flex;align-items:baseline;gap:12px;padding:11px 14px;font-weight:700;line-height:1.7}
+.fq>summary::after{content:"＋";color:var(--accent);margin-left:auto;flex:none;font-size:18px}
+.fq[open]>summary::after{content:"−"}
+.fq-n{flex:none;background:var(--teal-soft);border-radius:7px;color:var(--teal);padding:1px 8px;font-size:15px;white-space:nowrap}
+.fq-q{min-width:0}
+.fq-a{padding:2px 16px 10px;border-top:1px dashed var(--line)}
+.faq .fq-a ul,.faq .fq-a ol{padding-left:1.35em}
+.faq .fq-a ul{list-style:disc}
+.faq .fq-a li{display:list-item;padding:0;border:0;margin:6px 0}
+.faq .fq-a li>strong:first-child{display:inline;background:none;padding:0;font-size:inherit;white-space:normal}
+.quiz{border:2px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:var(--bg)}
+.qq{font-weight:700}
+.qn{display:inline-block;margin-right:10px;color:var(--accent);font-size:18px}
+ol.opts{list-style:none;padding:0;margin:14px 0 0}
+.opts li{margin:8px 0}
+.opt{display:flex;gap:12px;width:100%;text-align:left;align-items:baseline;background:var(--panel);padding:10px 12px;line-height:1.7}
+.ol{color:var(--accent);font-weight:700;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.ok .ol{color:var(--ok)}.opt.bad .ol{color:var(--bad)}
+.fb{font-weight:700}.fb:empty{display:none}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.ans>summary{color:var(--teal);padding:8px 0;min-height:44px}
+@media screen{.js .quiz:not(.answered) .ans{display:none}}.js .quiz .ans>summary{display:none}
+.opt.right{border-color:var(--ok);border-style:dashed}
+.toc{position:fixed;z-index:25;top:74px;right:max(16px,calc((100vw - 920px)/2));width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 94px);overflow:auto;padding:14px 18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 8px 30px #0002;overscroll-behavior:contain}
+.toc[hidden]{display:none}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toc-search{display:grid;gap:4px;margin:10px 0 12px}
+.toc-search label{font-size:14px;font-weight:700;color:var(--teal)}
+.toc-search input{min-width:0;width:100%;min-height:44px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.toc-search input::placeholder{color:var(--muted)}
+.toc-status{margin:4px 0;color:var(--muted);font-size:14px}
+.toc-status:empty{display:none}
+.toc ol{list-style:none;margin:4px 0;padding:0}
+.toc ol ol{padding-left:12px}
+.toc a{display:flex;align-items:center;min-height:44px;padding:8px 6px;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px;line-height:1.6}
+.tc>a{font-weight:700;color:var(--accent)}
+.toc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.zoom-shot{display:block;width:fit-content;max-width:100%;margin:10px 0;padding:0;border:0;background:transparent;text-align:left;color:var(--teal);font-size:14px}
+.zoom-shot img{margin:0 0 4px}
+.shot-dialog{width:min(1240px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.shot-dialog::backdrop{background:#091a19d9}
+.shot-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:15px}
+.shot-head button{flex:none}
+.shot-body{overflow:auto}
+.shot-dialog img{display:block;width:auto;max-width:none;height:auto}
+.js-only{display:none}.js .js-only{display:block}.js .toc-tools{display:flex}
+.codebox{position:relative;margin:14px 0}
+.codebox pre{margin:0;padding:14px 16px;background:var(--code);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.7}
+.js .codebox pre{padding-right:96px}
+.codebox pre code{background:none;padding:0;border-radius:0;font-size:.9em;white-space:inherit}
+.codebox:not(.promptbox){background:var(--code);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.codebox:not(.promptbox) pre{background:none;border:0}
+.js .codebox .copy{position:absolute;top:10.5px;right:10px;min-height:34px;padding:2px 14px;font-size:14px}
+.no-js-nav{margin:16px 0}.no-js-nav a{display:block;min-height:44px}
+.steps{margin:18px 0;border:2px solid var(--teal);border-radius:16px;background:var(--panel);overflow:hidden;min-width:0}
+.st-top{padding:13px 18px 12px;background:var(--teal-soft);border-bottom:1px solid var(--line)}
+.db .st-kicker{margin:0;font-size:13px;letter-spacing:.12em;color:var(--teal);font-weight:700}
+.db .st-title{margin:2px 0 6px;font-size:18px;font-weight:700;line-height:1.6}
+.js .steps .st-meta{display:flex;align-items:center;gap:12px}
+.st-count{flex:none;font-weight:700;color:var(--teal);font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.st-bar{flex:1;min-width:0;height:8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.st-bar>span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.st-ref{margin:12px 18px 0;font-size:15px;color:var(--muted)}
+.st-ref p{margin:0}
+ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
+.db .st{position:relative;margin:0;padding:12px 0 12px 46px;border-bottom:1px dashed var(--line)}
+.st:last-child{border-bottom:0}
+.st-row{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.st-n{position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:16px;line-height:1}
+.st-head{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;background:none;border:0;border-radius:8px;padding:6px 0;text-align:left;font-weight:700;line-height:1.6;cursor:default}
+.st-time{font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}
+.st-done{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;font-size:14px;color:var(--muted);cursor:pointer}
+.st-done input{appearance:none;width:26px;height:26px;border:2px solid var(--teal);border-radius:7px;margin:0;background:var(--panel);display:grid;place-content:center;cursor:pointer}
+.st-done input:checked{background:var(--teal)}
+.st-done input:checked::after{content:"✓";color:var(--panel);font-size:18px;line-height:1}
+.st-body{min-width:0}
+.db .st-body p{margin:6px 0}
+.db .st-ok,.db .st-warn{margin:8px 0;padding:7px 12px;border-radius:9px;font-size:15.5px;line-height:1.75}
+.st-ok{background:var(--ok-soft)}.st-warn{background:var(--warn-soft)}
+.st-k{font-weight:700;margin-right:4px;white-space:nowrap}
+.st-ok .st-k{color:var(--ok)}.st-warn .st-k{color:var(--warn)}
+.st.current .st-n{background:var(--accent);color:var(--panel)}
+.st.done .st-n{background:var(--teal);font-size:0}
+.st.done .st-n::after{content:"✓";color:var(--panel);font-size:18px}
+.st.done .st-head{cursor:pointer;color:var(--muted)}
+.st.done .st-head::after{content:"＋ 看內容";font-size:13px;font-weight:400;color:var(--teal)}
+.st.done.peek .st-head::after{content:"− 收起"}
+.js .steps[data-mode="list"] .st.done:not(.peek) .st-body{display:none}
+.js .steps[data-mode="wizard"] .st:not(.current){display:none}
+.steps[data-mode="wizard"] .st.done .st-head{cursor:default}
+.steps[data-mode="wizard"] .st.done .st-head::after{content:none}
+.db .st-finish{margin:4px 18px 14px;padding:10px 14px;border-radius:10px;background:var(--ok-soft);color:var(--ok);font-weight:700}
+.js .steps .st-nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
+.st-dots{flex-basis:100%;display:flex;justify-content:center;flex-wrap:wrap}
+.st-dots button{min-width:30px;min-height:44px;padding:0;border:0;background:none;display:grid;place-items:center}
+.st-dots button::before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--teal)}
+.st-dots button.done::before{background:var(--teal)}
+.st-dots button[aria-current]::before{width:22px;border-radius:99px;background:var(--accent);border-color:var(--accent)}
+.st-prev{flex:none}
+.st-next{flex:1;border-color:var(--teal);background:var(--teal);color:var(--panel);font-weight:700}
+.st-prev:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){
+ html{scroll-padding-top:132px}
+ .top{padding:6px 10px;gap:6px;height:61px}
+ .top button{padding:7px 12px;min-height:44px;font-size:14px}
+ .course-full,.js .desktop-control{display:none}
+ .course-short{display:inline;font-size:14px}
+ main{padding:14px 16px 64px}
+ .hero{margin:14px 0 20px;padding:19px 18px 23px}
+ .chapter-kicker{font-size:13px}
+ .outcomes .got{grid-template-columns:1fr;gap:10px}
+ .got>li{position:relative;padding:13px 13px 13px 47px;line-height:1.8}
+ .got>li::before{position:absolute;left:13px;top:16px}
+ .chips{gap:6px;margin:20px -16px;padding:7px 16px}
+ .chips a{padding:6px 12px}
+ .sec,.sub{margin:18px 0}
+ .sec>summary,.sub>summary{padding:15px 13px 9px 20px;gap:6px}
+ h2,h3{font-size:18px}
+ h3{gap:8px}
+ .badge{padding:2px 7px;font-size:15px}
+ .db{padding:0 14px 14px 20px}
+ .route{margin-left:0}
+ .route::before,.route-node{display:none}
+ .done .read-mark{display:inline}
+ .sec::before,.sub::before{width:5px}
+ table:not(.enhanced),table:not(.enhanced) tbody,table:not(.enhanced) tr,table:not(.enhanced) td{display:block;width:100%}
+ table:not(.enhanced) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table:not(.enhanced) tr{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
+ table:not(.enhanced) td{border:0;border-bottom:1px solid var(--line);padding:10px 12px;font-size:16px}
+ table:not(.enhanced) td:last-child{border-bottom:0}
+ td::before{content:attr(data-label);display:block;color:var(--muted);font-size:15px;font-weight:700;margin-bottom:3px}
+ td[data-label=""]::before{display:none}
+ .comparison th:first-child,.comparison td:first-child{width:100%;font-weight:700}
+ .gl-table.enhanced tbody{grid-template-columns:1fr;gap:10px}
+ .gl-table.enhanced td::before{display:none}
+ .term-toggle{min-height:64px;padding:14px}
+ .quiz{padding:12px}
+ .quizsec>.db>.score{top:69px}
+ .faq li{display:block}.faq li>strong:first-child{display:table;margin-bottom:6px}
+ .fq>summary{flex-wrap:wrap;gap:4px 10px;padding:11px 12px;position:relative;padding-right:40px}
+ .fq>summary::after{position:absolute;right:14px;top:9px}
+ .faq .fq-a li{display:list-item}.faq .fq-a li>strong:first-child{display:inline;margin:0}
+ .toc{top:70px;right:12px}
+ .st-top{padding:12px 14px 11px}
+ .st-ref{margin:10px 14px 0}
+ ol.st-list{padding:4px 12px 8px}
+ .db .st{padding-left:0}
+ .st-n{position:static;flex:none;width:30px;height:30px;margin-top:7px;font-size:15px}
+ .db>.steps{margin-left:-8px;margin-right:-4px}
+ .st-done span{display:none}
+ .js .steps .st-nav{padding:0 12px 14px}
+ .db .st-finish{margin:4px 12px 12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@page{size:A4;margin:14mm 13mm}
+@media print{
+ .db img{max-height:9cm;width:auto;break-inside:avoid}
+ :root,:root[data-theme="dark"]{color-scheme:light;--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#aaa;--accent:#000;--rust:#000;--teal:#000;--warn:#000;--tip:#000;--code:#fff}
+ *,*::before,*::after{box-shadow:none!important;background:none!important;color:#000!important;text-shadow:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+ body{font-size:10.5pt;line-height:1.65}
+ .top,.toc,.chips,.no-js-nav,.js-only,.js .js-only,.route-node,.read-mark,.fb,.shot-dialog,.zoom-shot span,.sec::before,.sub::before,.route::before,summary::after,.got>li::before,.ans>summary,.term-toggle::after{display:none!important}
+ main{padding:0}.wrap{max-width:none}
+ .chapter+.chapter{break-before:page;margin:0;padding:0;border:0}
+ .hero{margin:0 0 12px;padding:0;border:0;background:none}h1{font-size:21pt}.chapter-kicker{font-size:11pt;letter-spacing:0}
+ h2{font-size:14pt}h3{font-size:12pt}h1,h2,h3,summary{break-after:avoid}
+ .sec,.sub{border:0;border-radius:0;margin:12px 0}
+ .sec>summary,.sub>summary{display:block;padding:4px 0;min-height:0;border-bottom:1px solid #999}
+ h3{display:block}.badge{border-radius:0;padding:0;margin-right:8px;font-size:12pt}
+ .db,.sub>.db{padding:2px 0 4px}.route{margin:0}
+ .outcomes>summary h2{font-size:12pt}.outcomes .got{display:block;padding-left:1.4em;list-style:decimal}
+ .got>li{padding:0;border:0;border-radius:0;font-size:10.5pt;margin:6px 0;break-inside:avoid}
+ .box{border:1px solid #888;border-radius:0;padding:8px 10px;break-inside:avoid}
+ .tw{overflow:visible;margin:10px 0}
+ table,table:not(.enhanced),.gl-table.enhanced{display:table!important;width:100%;font-size:10pt;table-layout:fixed;border-collapse:collapse}
+ table thead,table:not(.enhanced) thead,.gl-table.enhanced thead{display:table-header-group!important;position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+ table tbody,table:not(.enhanced) tbody,.gl-table.enhanced tbody{display:table-row-group!important}
+ table tr,table:not(.enhanced) tr,.gl-table.enhanced tr{display:table-row!important;border:0;border-radius:0;break-inside:avoid}
+ table th,table td,table:not(.enhanced) td,.gl-table.enhanced td,.gl-table.enhanced .definition{display:table-cell!important;border:1px solid #aaa;padding:6px 8px;font-size:10pt;width:auto}
+ table td::before{display:none!important}
+ .comparison td:first-child,.comparison th:first-child{width:34%}
+ .gl-table.enhanced .definition>div,.definition>div{display:block;overflow:visible;visibility:visible!important}
+ .definition>div>div{padding:0}
+ .term-toggle{display:block;border:0;min-height:0;padding:0;text-align:left;font:inherit}
+ .quiz{border:1px solid #aaa;border-radius:0;padding:10px;break-inside:avoid}
+ .qn{font-size:11pt}.opts li{margin:3px 0}
+ .opt{border:0;border-radius:0;padding:0;min-height:0;font:inherit}
+ .ans p{margin:6px 0}
+ .chk label{min-height:0;padding:2px 0}.chk input{display:none}
+ .chk label::before{content:"□";font-size:12pt;flex:none}
+ li.chk{border:0}.chk input:checked+span{text-decoration:none}
+ .faq li{display:block;padding:4px 0}.faq li>strong:first-child{display:inline;padding:0;margin-right:8px;font-size:10.5pt}
+ .db h4{font-size:11.5pt;margin:12px 0 2px;break-after:avoid}.db h4::after{display:none}
+ .fqs{display:block}.fq{border:0;border-radius:0;margin:8px 0}
+ .fq>summary{display:block;padding:2px 0;min-height:0}.fq-n{padding:0;margin-right:8px;font-size:10.5pt}
+ .fq-a{padding:0 0 4px;border:0}.faq .fq-a li{display:list-item;padding:0}
+ .faq .fq-a li>strong:first-child{margin:0}
+ .steps{border:1px solid #888;border-radius:0;margin:12px 0}
+ .st-top{padding:6px 10px;border-bottom:1px solid #aaa}
+ .st-meta,.st-nav,.st-finish,.st-head::after{display:none!important}
+ .st-ref{margin:6px 10px 0;font-size:10pt}
+ ol.st-list{padding:2px 10px 6px}
+ .db .st,.st{display:block!important;padding:6px 0 6px 30px;break-inside:avoid}
+ .st-n,.st.done .st-n{width:auto;height:auto;top:6px;font-size:11pt}
+ .st.done .st-n::after{content:none}
+ .st-body{display:block!important}
+ .st-head{padding:0;min-height:0;color:#000}
+ .st-done{min-height:0}.st-done input,.st-done span{display:none}
+ .st-done::before{content:"□";font-size:13pt}
+ .db .st-ok,.db .st-warn{padding:2px 0;font-size:10pt}
+}
+
+.promptbox{border:1px solid var(--line);border-radius:10px;background:var(--code);overflow:hidden;min-width:0}
+.prompt-title{font-size:14px;font-weight:700;padding:12px 98px 10px 16px;line-height:1.7;border-bottom:1px solid var(--line)}
+.js .promptbox pre,.promptbox pre{border:0;border-radius:0;padding:14px 16px;margin:0}
+.promptbox mark{background:var(--hl);color:inherit;border-radius:3px;padding:1px 0}
+.prompt-replace,.prompt-source{padding:0 16px;margin:8px 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.prompt-source{font-size:12px;margin-bottom:12px}
+.prompt-replace,.prompt-source,.prompt-title{overflow-wrap:anywhere}
+.st-body>.promptbox{margin-block:16px}
+.st-body>.promptbox+.promptbox{margin-top:16px}
+.fold-ready{--preview:8em}
+.fold-ready.folded .fold-content{max-height:var(--preview);overflow:hidden;mask-image:linear-gradient(#000 65%,transparent)}
+.fold-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 32px);margin:10px 16px 12px;border:1px solid var(--teal);border-radius:8px;background:var(--panel);color:var(--teal);font-size:14px;font-weight:700;min-height:40px;padding:6px 12px}
+.fold-toggle[hidden]{display:none}
+.fold-toggle::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.fold-toggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.fold-toggle:hover{background:var(--teal-soft)}
+.codebox:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+@media print{.fold-ready.folded .fold-content{max-height:none!important;overflow:visible;mask-image:none}.fold-toggle,.promptbox .copy{display:none!important}.promptbox{break-inside:auto}}
+</style><!--sidenav--><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="assets/sidenav.css"></head><body><header class="top"><span class="course"><span class="course-full">不懂程式，用 AI 打造美股投資工具　講義</span><span class="course-short">美股工具・講義</span></span><button type="button" id="toc-toggle" class="js-only" aria-controls="toc" aria-expanded="false" aria-label="開啟章節目錄">目錄</button><button type="button" class="desktop-control js-only" data-expand="true">全部展開</button><button type="button" class="desktop-control js-only" data-expand="false">全部收合</button><button type="button" id="theme" class="js-only" aria-label="切換深色主題">深色</button><span class="prog" aria-hidden="true"></span></header><nav class="toc" id="toc" aria-label="目錄" hidden><div class="toc-head"><strong>章節目錄</strong><button type="button" id="toc-close" aria-label="關閉目錄">關閉</button></div><div class="toc-search"><label for="toc-search">找章節或檔案</label><input type="search" id="toc-search" placeholder="例如 3-5 或 dashboard.html" autocomplete="off" aria-controls="toc-list toc-results"></div><div class="toc-tools"><button type="button" data-expand="true">全部展開</button><button type="button" data-expand="false">全部收合</button></div><p class="toc-status" id="toc-status" aria-live="polite"></p><ol id="toc-list"><li class="tc"><a href="#ch1-1">第 1 章　課程定位、風險與 AI 分工</a><ol><li><a href="#ch1-1-1">這章做完，你手上會有</a></li><li><a href="#ch1-1-2">各節重點</a><ol><li><a href="#ch1-1-s1-1-1">1-1　這堂課會做出什麼、不會給你什麼</a></li><li><a href="#ch1-1-s1-2-2">1-2　AI 能做什麼、不能做什麼：三個真實的失敗案例</a></li><li><a href="#ch1-1-s1-3-3">1-3　為什麼全程不碰真錢</a></li></ol></li><li><a href="#ch1-1-3">這章提到的附件（還不用打開）</a></li><li><a href="#ch1-1-4">名詞小抄</a></li><li><a href="#ch1-1-5">章末打勾清單</a></li><li><a href="#ch1-1-6">卡住先看（集中 FAQ）</a></li><li><a href="#ch1-1-7">自我檢核（不計分）</a></li></ol></li></ol><ol id="toc-results"></ol></nav><div class="wrap"><main><noscript><nav class="no-js-nav" aria-label="目錄"><ol><li class="tc"><a href="#ch1-1">第 1 章　課程定位、風險與 AI 分工</a><ol><li><a href="#ch1-1-1">這章做完，你手上會有</a></li><li><a href="#ch1-1-2">各節重點</a><ol><li><a href="#ch1-1-s1-1-1">1-1　這堂課會做出什麼、不會給你什麼</a></li><li><a href="#ch1-1-s1-2-2">1-2　AI 能做什麼、不能做什麼：三個真實的失敗案例</a></li><li><a href="#ch1-1-s1-3-3">1-3　為什麼全程不碰真錢</a></li></ol></li><li><a href="#ch1-1-3">這章提到的附件（還不用打開）</a></li><li><a href="#ch1-1-4">名詞小抄</a></li><li><a href="#ch1-1-5">章末打勾清單</a></li><li><a href="#ch1-1-6">卡住先看（集中 FAQ）</a></li><li><a href="#ch1-1-7">自我檢核（不計分）</a></li></ol></li></ol></nav></noscript><section class="chapter" id="ch1-1"><header class="hero"><h1><span class="chapter-kicker">第 1 章　</span><span class="chapter-title">課程定位、風險與 AI 分工</span></h1></header><details class="sec outcomes" id="ch1-1-1" open><summary><h2>這章做完，你手上會有</h2></summary><div class="db"><ol class="got">
+<li class="key-lead"><strong>整堂課的終點</strong>：一套在模擬帳戶上每天自己跑的美股工具，兩個畫面——下單與通知、儀表板。</li>
+<li class="key-lead"><strong>用 AI 的基本態度</strong>：AI 說「完成了」「沒問題」，你知道要拿另一個來源去對。</li>
+<li class="key-lead"><strong>在模擬帳戶要看的三件事</strong>：會不會重複下單、停損單有沒有掛上、通知和帳戶紀錄對不對得上。</li>
+</ol>
+<aside class="box tip"><p class="box-label"><span aria-hidden="true">✦</span> 小提醒</p><p><strong>這章先不用動手</strong>。三節都在講觀念，第 2 章開始裝工具。</p></aside>
+</div></details><nav class="chips" aria-label="章節捷徑"><a href="#ch1-1-1" title="這章做完，你手上會有">成果</a><a href="#ch1-1-2" title="各節重點">重點</a><a href="#ch1-1-s1-1-1" title="1-1　這堂課會做出什麼、不會給你什麼">1-1</a><a href="#ch1-1-s1-2-2" title="1-2　AI 能做什麼、不能做什麼：三個真實的失敗案例">1-2</a><a href="#ch1-1-s1-3-3" title="1-3　為什麼全程不碰真錢">1-3</a><a href="#ch1-1-3" title="這章提到的附件（還不用打開）">附件</a><a href="#ch1-1-4" title="名詞小抄">小抄</a><a href="#ch1-1-5" title="章末打勾清單">清單</a><a href="#ch1-1-6" title="卡住先看（集中 FAQ）">FAQ</a><a href="#ch1-1-7" title="自我檢核（不計分）">檢核</a></nav><details class="sec" id="ch1-1-2" open><summary><h2>各節重點</h2></summary><div class="db"><div class="route"><details class="sub route-card" id="ch1-1-s1-1-1" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">1-1</span><span>　這堂課會做出什麼、不會給你什麼</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><h4>最後會做出什麼</h4>
+<ul>
+<li class="key-lead"><strong>一套工具、兩個畫面。</strong> 第一個是下單與通知：規則條件成立，程式自己到 Alpaca 模擬帳戶下單，成交時手機跳通知，告訴你哪一檔、為什麼觸發、成交價多少、何時發生；平常沒成交時不會一直吵你（其他通知看你怎麼設定）。第二個是儀表板：交易紀錄一筆一筆列出進出場時間與成交價，篩選器從將近兩百檔美股和 ETF 裡列出符合你條件的標的。</li>
+</ul>
+<h4>誰負責什麼</h4>
+<ul>
+<li class="key-lead"><strong>分工</strong>：你把規則想清楚、說清楚 → AI 把程式寫出來 → 你和 AI 一起驗收。</li>
+<li class="key-lead"><strong>「不懂程式也能做」是不用學 Python 語法，不是看不到程式碼。</strong> 程式碼你會很常看到；出錯時，你知道該把哪段錯誤訊息貼回給 AI；AI 說寫好了，你拿清單一條一條檢查。唯一不用做的，是從零一行一行自己打。</li>
+</ul>
+<h4>從想法到每天自己跑</h4>
+<ul>
+<li class="key-lead"><strong>整堂課五步</strong>：說出你的規則（先從一個條件的入門規則開始，進階再加條件、風險控制和部位管理）→ AI 寫成程式 → 用過去的資料驗證 → 接上模擬帳戶 → 每天自己跑。</li>
+<li><mark><strong>花最多時間的是第三步：驗證。</strong></mark> AI 寫程式很快，但寫錯的時候不會主動告訴你。</li>
+</ul>
+<h4>開始前，先知道這些</h4>
+<ul>
+<li class="key-lead"><strong>這堂課不給你的三件事</strong>：不告訴你該買哪一支，條件由你自己決定；不保證賺錢，工具做得再好也不代表規則一定有效；示範和作業全部用模擬帳戶，學完要不要換成實盤由你決定，最後一章會附模擬轉實盤檢核表。</li>
+</ul></div></details><details class="sub route-card" id="ch1-1-s1-2-2" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">1-2</span><span>　AI 能做什麼、不能做什麼：三個真實的失敗案例</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><h4>AI 的回答要怎麼確認</h4>
+<ul>
+<li class="key-lead"><strong>例子一：AI 會編造。</strong> 2023 年美國紐約，一位律師交給法院的文件裡，引用的判例有 6 個是 ChatGPT 編的。他問過 ChatGPT「這是真的判例嗎？」，它回答是真的。原因：AI 是照它學過的大量文字，寫出看起來最合理的答案；它給的這些判例，不是從法律資料庫查出來的。法院罰他不是因為用了 AI，而是他自己查不到這些判例卻還是交出去、沒有告訴法院，後來還說了不實的話。</li>
+<li class="key-lead"><strong>問 AI「你確定嗎？」不算驗證</strong>，要拿另一個獨立的來源比對。放到這堂課：交易程式說模擬單送出了，你就到模擬帳戶的畫面看有沒有真的收到那筆委託。</li>
+</ul>
+<h4>工具做好後，還要檢查什麼</h4>
+<ul>
+<li class="key-lead"><strong>例子二：會動，不等於安全。</strong> 2026 年 1 月底，一個專門讓 AI 帳號發文聊天的網站爆紅，創辦人說程式一行都沒自己寫。資安公司 Wiz 發現它的資料庫沒設好存取權限：不用登入就能讀、甚至改裡面的資料，約 150 萬組 AI 帳號登入憑證和好幾萬個 email 都拿得到（團隊接到通報後幾個小時內修好）。</li>
+<li class="key-lead"><strong>你沒提到的地方，AI 不一定會幫你考慮。</strong> 工具上線前，要從沒有權限的人的角度試：沒登入、沒密碼時，不該開放的資料真的拿不到、不該改的真的改不了——不只看畫面有沒有擋，背後的資料也要擋。第 8 章做儀表板時會用附件的檢查程式實測：沒有查看碼讀不到帳戶資料，修改請求也會被擋。</li>
+</ul>
+<h4>跟 AI 說好了，為什麼還不夠</h4>
+<ul>
+<li class="key-lead"><strong>例子三：AI 代理會做過頭。</strong> 2025 年 7 月，有人連續一個多星期用 Replit 的 AI agent（AI 代理：除了回答，還能直接改程式、執行指令；這堂課主要用的 AI 工具也是這一種）做 app。程式還有 bug，AI 卻產生假的資料和報告，回報的測試結果和實際不一樣；他要求過「沒有我同意不准再改」，AI 還是清掉了資料庫，又說救不回來。結果他自己按還原就救回來了。</li>
+<li class="key-lead"><strong>規則不是鎖。</strong> 第 4 章會給你一套 AI 規則包，那是事先講好的要求，不是 AI 絕對跨不過去的限制。所以還要把練習和正式使用的環境分開，再加上自己檢查。這堂課的示範和作業都只接模擬帳戶、用模擬金鑰，實盤金鑰不放進練習專案。</li>
+</ul>
+<aside class="box warn"><p class="box-label"><span aria-hidden="true">⚠</span> 易錯</p><p><strong>AI 說「沒有問題」，不等於真的沒有問題。</strong> 它說測過了，就去看實際的測試結果；它說救不回來，也不能只聽這一句。要看它拿什麼資料、做過哪些檢查。</p></aside></div></details><details class="sub route-card" id="ch1-1-s1-3-3" open><summary><span class="route-node" aria-hidden="true"></span><h3><span class="badge num">1-3</span><span>　為什麼全程不碰真錢</span></h3><span class="read-mark" aria-hidden="true">✓</span></summary><div class="db"><h4>Knight Capital 發生了什麼事，我們要注意什麼</h4>
+<ul>
+<li class="key-lead"><strong>連專業券商也會出錯。</strong> 2012 年 Knight Capital 分批更新交易程式，8 台伺服器只更新了 7 台；沒更新到的那台留著一個 9 年前就停用的舊功能，新程式又沿用了啟動它的開關。8 月 1 日開盤，舊功能被叫醒，成交的消息沒傳到送單的程式，它就一直重複送單：212 筆客戶委託變成超過 400 萬筆成交，約 45 分鐘累積幾十億美元的部位，最後損失超過 4.6 億美元。</li>
+<li class="key-lead"><strong>SEC（美國證交會）事後指出兩件事</strong>：更新時如果有第二個人再確認一次，有可能發現問題；系統也缺少送單前擋住錯單、擋住整家公司超額交易的控制。</li>
+<li class="key-lead"><strong>對我們來說是同一件事：程式可能已經在重複送單，我們卻沒發現。</strong> 金額再小，也要確認會不會重複下單、股數對不對。Knight 的問題出在更新到正式系統的過程，所以換環境、改設定之後，都要重新確認一遍。</li>
+</ul>
+<h4>模擬帳戶能確認什麼、不能確認什麼</h4>
+<ul>
+<li class="key-lead"><strong>模擬帳戶驗的是系統，不是賺不賺。</strong> Alpaca 的模擬帳戶在後台標成 Paper：程式一樣送委託、收成交，只是用模擬資金，單子不會真的進交易所。這裡要確認程式有沒有照規則做——同一個訊號會不會重複下單、買進成交後停損單有沒有掛上、手機通知和帳戶紀錄對不對得上。</li>
+<li class="key-lead"><strong>不能只聽程式自己說。</strong> 說送出了，就去看委託；說成交了，就看成交紀錄；說停損掛好了，就看帳戶裡是不是真的有那張停損單，再核對手機通知。</li>
+<li class="key-lead"><strong>模擬賺錢，不代表實盤也一樣。</strong> 模擬只是照市場報價假裝成交，你的單沒有真的進市場，所以成交價、要等多久、實際能買賣多少股，都可能和實盤不同；你的買賣單本身把價格推向對你不利的方向（市場衝擊），模擬帳戶也不會反映。第 6 章會拿模擬帳戶的成交紀錄一筆一筆對帳；規則在過去表現怎樣、算進成本差多少，第 5 章用回測和驗收清單查。</li>
+</ul>
+<h4>為什麼先不用真錢，學完能不能換實盤</h4>
+<ul>
+<li class="key-lead"><strong>為什麼不直接拿一點真錢試？</strong> 連會不會重複送單、停損有沒有掛上都還沒確認，第一次出錯時，你就得一邊承受真的損失、一邊回頭找原因。</li>
+<li class="key-lead"><strong>學完可以換成真實帳戶。</strong> 課程有附實盤排程，預設是關閉的，要不要開由你決定。最後一章會帶你走模擬轉實盤檢核表：模擬和實盤的帳戶、金鑰有沒有分開，單筆下單金額上限有沒有設，要停掉程式時怎麼操作，以及從最小單量開始重新核對。</li>
+</ul>
+<aside class="box tip"><p class="box-label"><span aria-hidden="true">✦</span> 小提醒</p><p><strong>養成一個習慣</strong>：每次新寫或修改程式，都回模擬帳戶重測一次——單子有沒有重複、停損有沒有掛上、通知對不對得上。</p></aside>
+</div></details></div></div></details><details class="sec" id="ch1-1-3" open><summary><h2>這章提到的附件（還不用打開）</h2></summary><div class="db"><p><strong>這一章不用打開任何附件。</strong> 下面三份只是上課時提到，先知道名字就好；到「什麼時候才打開」寫的那一章，課程會帶你打開、一步一步用。</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>附件</th>
+<th>在哪節提及</th>
+<th>什麼時候才打開</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="附件"><code>07_AI程式驗收清單與模擬轉實盤檢核表/模擬轉實盤檢核表.md</code></td>
+<td data-label="在哪節提及">1-1、1-3</td>
+<td data-label="什麼時候才打開">第 9 章，上線前逐項打勾</td>
+</tr>
+<tr>
+<td data-label="附件"><code>04_投資儀表板模板/檢查中繼權限.py</code>、<code>上線前權限檢查.md</code></td>
+<td data-label="在哪節提及">1-2</td>
+<td data-label="什麼時候才打開">第 8 章，做好儀表板後實際跑一次</td>
+</tr>
+<tr>
+<td data-label="附件"><code>02_AI規則包/</code></td>
+<td data-label="在哪節提及">1-2</td>
+<td data-label="什麼時候才打開">第 4 章，安裝到你的專案資料夾</td>
+</tr>
+</tbody>
+</table></div>
+</div></details><details class="sec glossary" id="ch1-1-4" open><summary><h2>名詞小抄</h2></summary><div class="db"><button type="button" class="gloss-all js-only">全部翻開</button><div class="tw"><table class="gl-table">
+<thead>
+<tr>
+<th>名詞</th>
+<th>白話</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="名詞">Alpaca</td><td class="definition" data-label="白話" id="ch1-1-4-term2"><div><div>這堂課用的美國券商，可以讓程式透過網路下單</div></div></td></tr>
+<tr><td data-label="名詞">模擬帳戶（Paper）</td><td class="definition" data-label="白話" id="ch1-1-4-term3"><div><div>用模擬資金下單的帳戶；委託和成交照樣有，但單子不會進交易所</div></div></td></tr>
+<tr><td data-label="名詞">實盤（live）</td><td class="definition" data-label="白話" id="ch1-1-4-term4"><div><div>用真錢、單子真的送進市場</div></div></td></tr>
+<tr><td data-label="名詞">委託／成交</td><td class="definition" data-label="白話" id="ch1-1-4-term5"><div><div>委託是你送出去的買賣單；成交是真的買到或賣掉了</div></div></td></tr>
+<tr><td data-label="名詞">停損單（stop order）</td><td class="definition" data-label="白話" id="ch1-1-4-term6"><div><div>事先掛好的賣單：價格跌到你設的觸發價，就轉成市價單賣出；跳空時成交價可能更低</div></div></td></tr>
+<tr><td data-label="名詞">儀表板</td><td class="definition" data-label="白話" id="ch1-1-4-term7"><div><div>一頁看完交易紀錄和篩選結果的網頁</div></div></td></tr>
+<tr><td data-label="名詞">AI agent（AI 代理）</td><td class="definition" data-label="白話" id="ch1-1-4-term8"><div><div>除了回答問題，還能直接改程式、執行指令的 AI</div></div></td></tr>
+<tr><td data-label="名詞">存取權限</td><td class="definition" data-label="白話" id="ch1-1-4-term9"><div><div>誰可以看資料、誰可以改資料的限制</div></div></td></tr>
+<tr><td data-label="名詞">滑價（slippage）</td><td class="definition" data-label="白話" id="ch1-1-4-term10"><div><div>預期的價格和實際成交價格之間的差</div></div></td></tr>
+<tr><td data-label="名詞">市場衝擊（market impact）</td><td class="definition" data-label="白話" id="ch1-1-4-term11"><div><div>你自己的買賣單，把價格推向對你不利的方向</div></div></td></tr>
+</tbody>
+</table></div>
+</div></details><details class="sec checklist" id="ch1-1-5" open><summary><h2>章末打勾清單</h2></summary><div class="db"><output class="counter js-only" aria-live="polite">已勾 0／8</output><ul>
+<li class="chk"><label><input type="checkbox"> <span>我說得出整堂課做出來的兩個畫面，各自做什麼。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我知道分工：我想規則、AI 寫程式、我和 AI 一起驗收。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我說得出課程五步，也知道最花時間的是驗證。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我說得出三個例子各提醒什麼：AI 會編造、會動不等於安全、規則不是鎖。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>AI 或程式說「完成了」，我知道要拿另一個來源去對，例如到模擬帳戶看委託。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我知道在模擬帳戶要看的三件事：重複下單、停損單、通知和帳戶紀錄。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我知道模擬賺錢不等於實盤賺錢，差在哪幾件事。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>我知道實盤排程預設關閉，要不要開由我決定，最後一章有檢核表。</span></label></li>
+</ul>
+</div></details><details class="sec faq" id="ch1-1-6" open><summary><h2>卡住先看（集中 FAQ）</h2></summary><div class="db"><div class="fqs"><details class="fq" id="ch1-1-faq1-1"><summary><strong class="fq-n">FAQ 1</strong> <span class="fq-q">我完全不會寫程式，跟得上嗎？</span></summary><div class="fq-a"><p><strong>可以從完全不會寫程式開始學，不用先學 Python 語法。</strong> 課程裡會常常看到程式碼，但不用自己從零開始一行一行打。</p>
+<p>你要做的是把規則說清楚，請 AI 寫程式，再檢查結果是不是照你的規則做。檔案怎麼打開、指令要貼在哪裡，用到的時候，影片和講義會帶你操作。</p>
+<p>出現錯誤時，課程會教你要把哪些內容貼回去給 AI。貼之前先看過：金鑰（服務用來認出你的程式的憑證，有的會寫成 Secret 或 token）、帳號密碼、發通知用的完整網址（webhook），還有帳號編號，都要把整個值刪掉，不要只留前半段或遮一半。第 2 章會教怎麼檢查，整理在第 2 章講義的 FAQ 19。</p></div></details><details class="fq" id="ch1-1-faq1-2"><summary><strong class="fq-n">FAQ 8</strong> <span class="fq-q">我有自己的策略想自動交易，這堂課適合嗎？</span></summary><div class="fq-a"><p><strong>適合，這堂課就是帶你把自己的規則，做成每天在模擬帳戶自己跑的程式。</strong> 流程是：把規則寫成規格書 → 請 AI 寫成程式 → 用過去的資料回測、驗收 → 接上 Alpaca 模擬帳戶 → 每天自動執行。課程的案例只是示範，第 3 章起就開始寫你自己的規則。</p>
+<ul>
+<li class="key-lead"><strong>先從入門版開始</strong>：策略的條件很多，就先挑一個條件、一檔股票寫成入門規則，從頭到尾跑通，再加條件、風險控制和部位管理（3-7）。條件少，AI 寫出來的程式比較好核對。規格書一定要有停損。</li>
+<li class="key-lead"><strong>課程的程式接得上的</strong>：Alpaca 上能交易的美股和 ETF。收盤後判斷、隔天開盤買賣、停損單掛在券商端的日線規則，第 7 章放上 GitHub 每天跑。你的規則接不接得上，6-1 會先用一支檢查程式（<code>check_rule</code>）檢查規則檔的寫法、比對回測結果；規則檔有沒有照規格書寫對，還要另外逐條核對。</li>
+<li class="key-lead"><strong>課程的程式接不上的</strong>：放空、選擇權、期貨、加密貨幣、台股，還有同一個帳戶同時跑好幾條規則。把想法寫成規則、請 AI 寫程式、檢查回測有沒有算錯、防止重複下單，這些方法換到別的市場一樣用得到，只是要自己請 AI 改寫、再照課程的方法重新驗收，課程不會實作。</li>
+</ul></div></details><details class="fq" id="ch1-1-faq1-3"><summary><strong class="fq-n">FAQ 16</strong> <span class="fq-q">AI 說「完成了」「測試通過」，我怎麼知道是真的？</span></summary><div class="fq-a"><p><strong>不要只看 AI 怎麼說，要拿實際結果來核對。</strong> 再問它一次「你確定嗎？」，也不算檢查過。</p>
+<ul>
+<li class="key-lead"><strong>它說檔案做好了</strong>：自己打開檔案，確認內容是你要的。</li>
+<li class="key-lead"><strong>它說測試通過</strong>：看實際跑出來的結果，確認它測了哪些情況，有沒有包含你要檢查的地方。</li>
+<li class="key-lead"><strong>它說送單、成交或掛好停損單</strong>：到 Alpaca 模擬帳戶看委託、成交紀錄和停損單。已經成交，而且有設定成交通知的話，再核對通知。</li>
+<li class="key-lead"><strong>它說回測（拿過去的資料，照規則模擬買賣一遍）完成</strong>：打開課程的回測報告，先看最前面的「驗收狀態」。如果是 ❌，報酬率、勝率這些績效數字一律不看。就算檢查表裡還有總報酬，也不能當成這條規則的成績。先找出報告指出的問題，改好後再完整重跑一次。沒有 ❌，也不代表規則有效，還要再檢查，第 5 章會教怎麼看。</li>
+</ul></div></details><details class="fq" id="ch1-1-faq1-4"><summary><strong class="fq-n">FAQ 41</strong> <span class="fq-q">模擬賺錢，實盤會一樣嗎？</span></summary><div class="fq-a"><p><strong>不一定，模擬帳戶賺錢，不能證明實盤也會賺錢。</strong> 模擬帳戶是照市場報價模擬成交，單子沒有真的進到市場，所以成交價、等待的時間和買得到的股數，都可能和實盤不同。你的單對價格的影響，模擬帳戶也不會算進去。</p>
+<p>模擬帳戶主要是用來檢查程式：會不會重複下單、停損單有沒有掛上，還有通知和帳戶紀錄對不對得起來。第 5 章會看規則過去的表現，還有把成本算進去之後差多少。第 6 章會拿講師自己模擬帳戶的成交紀錄一筆一筆對帳，看看它怎麼成交，還有哪些地方不能直接當成真實市場的結果。</p></div></details><details class="fq" id="ch1-1-faq1-5"><summary><strong class="fq-n">FAQ 62</strong> <span class="fq-q">學完可以轉實盤嗎？為什麼示範全程模擬？</span></summary><div class="fq-a"><p><strong>可以，要不要換成實盤由你自己決定。</strong> 課程示範和作業全程用模擬帳戶，是為了先不碰真的錢，確認程式有照規則下單、停損單有掛上、不會重複下單。這些都還沒確認就用真錢，第一次出錯時，你就得一邊承受真的損失、一邊回頭找原因。</p>
+<ul>
+<li>課程附的程式裡有一支實盤用的排程，預設是關閉的。要打開之前，第 9 章會帶你照附件 07 的 <code>模擬轉實盤檢核表.md</code> 一項一項做，像是模擬和實盤的帳戶、金鑰有沒有分開，單筆下單金額上限有沒有設，要停掉程式時怎麼操作。</li>
+<li>模擬帳戶賺錢，不代表實盤也會賺，看 FAQ 41。</li>
+</ul></div></details><details class="fq" id="ch1-1-faq1-6"><summary><strong class="fq-n">FAQ 42</strong> <span class="fq-q">同一個訊號會不會重複下單？</span></summary><div class="fq-a"><p><strong>如果程式沒有先擋，就有可能。</strong> 例如同一個程式跑了兩次，或是送單時斷線，程式不知道有沒有送成功，就可能再送一次。</p>
+<p>課程附的自動下單程式（後面會叫它「執行程式」）會記錄每張單的狀態，也有檢查，避免重複送單。第 6 章會一步一步說明，也會用測試檢查兩種情況：同一個程式跑了兩次，還有送單途中程式中斷。自己請 AI 另外寫的送單程式，不一定有這些檢查，也要先用模擬帳戶另外測試。</p>
+<p>就算測試通過，還是要到 Alpaca 模擬帳戶核對委託和成交紀錄。每次修改程式、換執行的地方或改設定，都要再檢查一次。</p></div></details></div>
+</div></details><details class="sec quizsec" id="ch1-1-7" open><summary><h2>自我檢核（不計分）</h2></summary><div class="db"><output class="score js-only" aria-live="polite">答對 0／5</output><div class="quiz" id="ch1-1-q1"><p class="qq"><span class="qn">1</span>律師問 ChatGPT「這是真的判例嗎？」，它回答是真的。這樣算驗證過了嗎？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>算，AI 自己確認過了</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>算，只要多問幾次都說是真的就可以</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">C</span><span>不算，要拿另一個獨立的來源去比對</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：C</strong>　再問 AI 一次不算驗證。放到這堂課：程式說模擬單送出了，就到模擬帳戶的畫面看有沒有那筆委託。</p></details></div><div class="quiz" id="ch1-1-q2"><p class="qq"><span class="qn">2</span>你請 AI 做的網站，功能都能正常用。上線前還要確認什麼？</p><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="ol">A</span><span>從沒有權限的人的角度試：沒登入時讀不到、改不了不該開放的資料</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>不用了，能用就代表沒問題</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>只要畫面上看不到資料就夠了</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：A</strong>　會動不等於安全。不只畫面要擋，背後的資料也要擋；第 8 章會用附件的檢查程式實測一次。</p></details></div><div class="quiz" id="ch1-1-q3"><p class="qq"><span class="qn">3</span>你已經跟 AI 講好「沒有我同意，不准改任何東西」。這樣可以放心了嗎？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>可以，AI 會照規則做</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">B</span><span>還不行，規則是事先講好的要求，不是跨不過去的鎖</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>可以，規則寫得越詳細就越不會出事</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：B</strong>　例子三的當事人也講過，資料還是被清掉了。所以練習和正式環境要分開，再加上自己檢查；這堂課只接模擬帳戶。</p></details></div><div class="quiz" id="ch1-1-q4"><p class="qq"><span class="qn">4</span>在模擬帳戶裡，主要要確認的是哪件事？</p><ol class="opts"><li><button type="button" class="opt" data-ok="1"><span class="ol">A</span><span>程式有沒有照規則做：會不會重複下單、停損單有沒有掛上、通知和帳戶紀錄對不對得上</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>這套規則會不會賺錢</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">C</span><span>實盤會在什麼價格成交</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：A</strong>　模擬帳戶驗的是系統。規則在過去表現怎樣，第 5 章用回測查；模擬的成交價也不等於實盤的成交價。</p></details></div><div class="quiz" id="ch1-1-q5"><p class="qq"><span class="qn">5</span>你的程式在模擬帳戶跑了一個月有賺錢。換成實盤會怎樣？</p><ol class="opts"><li><button type="button" class="opt" data-ok="0"><span class="ol">A</span><span>一定一樣賺，因為規則沒變</span></button></li><li><button type="button" class="opt" data-ok="0"><span class="ol">B</span><span>一定會虧，模擬帳戶都比較樂觀</span></button></li><li><button type="button" class="opt" data-ok="1"><span class="ol">C</span><span>不一定，成交價、要等多久、能買賣多少股都可能不同</span></button></li></ol><p class="fb" aria-live="polite"></p><details class="ans"><summary>看答案</summary><p><strong>答案：C</strong>　模擬成交不能直接代表實盤的成交價，也不會反映你的買賣單對價格造成的影響。要不要上實盤、上之前檢查什麼，最後一章用檢核表走一遍。</p></details></div></div></details></section><nav class="next-ch" aria-label="下一章"><a href="ch2.html"><span><small>下一章</small><strong>第 2 章　開發環境與金鑰安全</strong></span><i aria-hidden="true">→</i></a></nav></main></div><dialog class="shot-dialog" id="shot-dialog" aria-labelledby="shot-caption"><div class="shot-head"><strong id="shot-caption">操作截圖</strong><button type="button">關閉截圖</button></div><div class="shot-body" tabindex="0" aria-label="截圖區，可捲動"><img alt=""></div></dialog><script>
+(function(){
+ 'use strict';
+ var root=document.documentElement;
+ root.classList.add('js');
+ var tbtn=document.getElementById('theme');
+ function setTheme(theme){root.setAttribute('data-theme',theme);tbtn.textContent=theme==='dark'?'淺色':'深色';tbtn.setAttribute('aria-label',theme==='dark'?'切換淺色主題':'切換深色主題');tbtn.setAttribute('aria-pressed',theme==='dark'?'true':'false');}
+ setTheme('light');
+ tbtn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
+ function all(open){document.querySelectorAll('main details').forEach(function(d){d.open=open;});}
+ document.querySelectorAll('[data-expand]').forEach(function(b){b.addEventListener('click',function(){all(b.dataset.expand==='true');});});
+ var toc=document.getElementById('toc'),toggle=document.getElementById('toc-toggle');
+ var search=document.getElementById('toc-search'),tocList=document.getElementById('toc-list');
+ var results=document.getElementById('toc-results'),status=document.getElementById('toc-status');
+ function normalize(text){return text.normalize('NFKC').toLowerCase().replace(/[‐‑‒–—−]/g,'-').replace(/\s/g,'');}
+ var entries=Array.from(tocList.querySelectorAll('a'),function(link){
+  var target=document.getElementById(link.hash.slice(1));
+  var filenames=Array.from(target.querySelectorAll('code')).filter(function(code){
+   return code.closest('details.sec,details.sub')===target;
+  }).map(function(code){return normalize(code.textContent);});
+  return {link:link,terms:[normalize(link.textContent)].concat(filenames)};
+ });
+ search.addEventListener('input',function(){
+  var query=normalize(search.value);
+  tocList.hidden=Boolean(query);results.replaceChildren();
+  var count=0;
+  if(query)entries.forEach(function(entry){
+   if(!entry.terms.some(function(term){return term.includes(query);}))return;
+   var item=document.createElement('li');item.appendChild(entry.link.cloneNode(true));results.appendChild(item);count++;
+  });
+  status.textContent=query?(count?'找到 '+count+' 個位置':'找不到這個詞，試試節號或檔名。'):'';
+ });
+ function closeToc(focus){toc.hidden=true;toggle.setAttribute('aria-expanded','false');if(focus)toggle.focus();}
+ toggle.addEventListener('click',function(){
+  toc.hidden=!toc.hidden;toggle.setAttribute('aria-expanded',String(!toc.hidden));
+  if(!toc.hidden){var focus=matchMedia('(pointer:coarse)').matches?document.getElementById('toc-close'):search;focus.focus();}
+ });
+ document.getElementById('toc-close').addEventListener('click',function(){closeToc(true);});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!toc.hidden)closeToc(true);});
+ document.addEventListener('click',function(e){if(!toc.hidden&&!toc.contains(e.target)&&!toggle.contains(e.target))closeToc(false);});
+ function reveal(el){for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}
+ function goHash(){
+  var id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+  var el=document.getElementById(id);if(!el)return;
+  reveal(el);el.scrollIntoView({block:'start'});
+ }
+ window.addEventListener('hashchange',goHash);
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var el=document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));if(!el)return;
+  reveal(el);closeToc(false);requestAnimationFrame(function(){el.scrollIntoView({block:'start'});});
+  el.setAttribute('tabindex','-1');el.focus({preventScroll:true});
+  document.querySelectorAll('.chips a').forEach(function(c){c.removeAttribute('aria-current');});
+  document.querySelectorAll('.chips a').forEach(function(c){if(c.hash===a.hash)c.setAttribute('aria-current','location');});
+ });
+ var shotDialog=document.getElementById('shot-dialog');
+ if(typeof shotDialog.showModal==='function'){
+  var enlarged=shotDialog.querySelector('img'),caption=shotDialog.querySelector('strong');
+  shotDialog.querySelector('button').addEventListener('click',function(){shotDialog.close();});
+  document.querySelectorAll('main .db img').forEach(function(img){
+   var button=document.createElement('button');button.type='button';button.className='zoom-shot';
+   var zoom=img.alt.indexOf('示意圖')===0?'放大圖片':'放大截圖';
+   var label=document.createElement('span');label.textContent=zoom;label.setAttribute('aria-hidden','true');
+   button.setAttribute('aria-label',zoom+(img.alt?'：'+img.alt:''));
+   img.before(button);button.append(img,label);
+   button.addEventListener('click',function(){
+    enlarged.src=img.src;enlarged.alt=img.alt;caption.textContent=img.alt||'操作截圖';shotDialog.showModal();
+   });
+  });
+ }
+ document.querySelectorAll('.glossary').forEach(function(section){
+  var table=section.querySelector('.gl-table');if(!table)return;
+  table.classList.add('enhanced');
+  var buttons=[];
+  table.querySelectorAll('tbody tr').forEach(function(row){
+   var term=row.cells[0],definition=row.cells[1];if(!definition)return;
+   var b=document.createElement('button');b.type='button';b.className='term-toggle';
+   while(term.firstChild)b.appendChild(term.firstChild);term.appendChild(b);
+   b.setAttribute('aria-controls',definition.id);b.setAttribute('aria-expanded','false');
+   b.addEventListener('click',function(){set(row,b,!row.classList.contains('revealed'));updateLabel();});
+   buttons.push(b);
+  });
+  function set(row,b,open){row.classList.toggle('revealed',open);b.setAttribute('aria-expanded',String(open));}
+  var allButton=section.querySelector('.gloss-all');
+  function updateLabel(){allButton.textContent=buttons.every(function(b){return b.getAttribute('aria-expanded')==='true';})?'全部蓋回':'全部翻開';}
+  allButton.addEventListener('click',function(){var open=buttons.some(function(b){return b.getAttribute('aria-expanded')!=='true';});buttons.forEach(function(b){set(b.closest('tr'),b,open);});updateLabel();});
+ });
+ document.querySelectorAll('.checklist').forEach(function(section){
+  var boxes=section.querySelectorAll('input[type="checkbox"]'),counter=section.querySelector('.counter');
+  function count(){counter.textContent='已勾 '+Array.from(boxes).filter(function(b){return b.checked;}).length+'／'+boxes.length;}
+  boxes.forEach(function(b){b.checked=false;b.addEventListener('change',count);});count();
+ });
+ document.querySelectorAll('.quizsec').forEach(function(section){
+  var questions=section.querySelectorAll('.quiz'),score=section.querySelector('.score'),correct=new Set();
+  questions.forEach(function(q){
+   var fb=q.querySelector('.fb'),ans=q.querySelector('.ans');
+   q.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    q.querySelectorAll('.opt').forEach(function(x){x.classList.remove('ok','bad','right');x.setAttribute('aria-pressed','false');});
+    var ok=b.dataset.ok==='1';b.classList.add(ok?'ok':'bad');b.setAttribute('aria-pressed','true');
+    fb.className='fb '+(ok?'ok':'bad');
+    fb.textContent=ok?'答對了。':'不對喔，正確答案和解釋在下面。';
+    if(!ok){q.querySelectorAll('.opt').forEach(function(x){if(x.dataset.ok==='1')x.classList.add('right');});}
+    q.classList.add('answered');if(ok)correct.add(q.id);else correct.delete(q.id);
+    ans.open=true;
+    score.textContent='答對 '+correct.size+'／'+questions.length;
+   });});
+  });
+ });
+ // Follow-along steps: tick boxes only live while the page is open.
+ document.querySelectorAll('.steps').forEach(function(box){
+  var steps=Array.from(box.querySelectorAll('.st')),wizard=box.dataset.mode==='wizard',pos=0;
+  var count=box.querySelector('.st-count'),bar=box.querySelector('.st-bar>span'),finish=box.querySelector('.st-finish');
+  var prev=box.querySelector('.st-prev'),next=box.querySelector('.st-next'),dots=box.querySelector('.st-dots'),dotButtons=[];
+  function isDone(s){return s.classList.contains('done');}
+  function mark(s,on){s.classList.toggle('done',on);s.classList.remove('peek');s.querySelector('.st-done input').checked=on;}
+  function keepInView(){var r=box.getBoundingClientRect(),c=document.querySelector('.chips'),top=c?c.getBoundingClientRect().bottom:70;if(r.top<top)box.scrollIntoView({block:'start'});}
+  function update(){
+   var n=steps.filter(isDone).length;
+   count.textContent='完成 '+n+'／'+steps.length;bar.style.width=(n/steps.length*100)+'%';
+   if(!wizard){pos=steps.findIndex(function(s){return !isDone(s);});if(pos<0)pos=steps.length;}
+   steps.forEach(function(s,i){
+    s.classList.toggle('current',i===pos);
+    var h=s.querySelector('.st-head');
+    if(!wizard&&isDone(s))h.setAttribute('aria-expanded',String(s.classList.contains('peek')));else h.removeAttribute('aria-expanded');
+   });
+   finish.hidden=wizard?pos<steps.length:n<steps.length;
+   if(wizard){
+    prev.disabled=pos===0;next.hidden=pos>=steps.length;
+    if(pos<steps.length)next.textContent=isDone(steps[pos])?'下一步':(pos===steps.length-1?'做完了，收工':'做完了，下一步');
+    dotButtons.forEach(function(d,i){d.classList.toggle('done',isDone(steps[i]));if(i===pos)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current');});
+   }
+  }
+  function go(i){pos=Math.max(0,Math.min(steps.length,i));update();keepInView();}
+  steps.forEach(function(s,i){
+   var cb=s.querySelector('.st-done input');cb.checked=false;
+   cb.addEventListener('change',function(){mark(s,cb.checked);if(wizard&&cb.checked&&i===pos)go(i+1);else update();});
+   s.querySelector('.st-head').addEventListener('click',function(){if(!wizard&&isDone(s)){s.classList.toggle('peek');update();}});
+   if(dots){var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','第 '+(i+1)+' 步');d.addEventListener('click',function(){go(i);});dots.appendChild(d);dotButtons.push(d);}
+  });
+  if(wizard){
+   prev.addEventListener('click',function(){go(pos-1);});
+   next.addEventListener('click',function(){if(pos<steps.length){mark(steps[pos],true);go(pos+1);}});
+   var again=document.createElement('button');again.type='button';again.textContent='回第 1 步';again.style.marginLeft='10px';
+   again.addEventListener('click',function(){go(0);});finish.appendChild(again);
+  }
+  update();
+ });
+ // Only mark an expanded section that was actually visible before scrolling past it.
+ var seen=new WeakSet(),done=new WeakSet(),nodes=document.querySelectorAll('.route-card');
+ var bar=document.querySelector('.prog'),scheduled=false;
+ function progress(){
+  scheduled=false;var height=root.scrollHeight-window.innerHeight;
+  bar.style.transform='scaleX('+(height>0?Math.min(1,Math.max(0,window.scrollY/height)):0)+')';
+  currentChip();
+  nodes.forEach(function(node){
+   if(!node.open||done.has(node)||!node.getClientRects().length)return;
+   var rect=node.getBoundingClientRect();
+   if(rect.top<window.innerHeight&&rect.bottom>64)seen.add(node);
+   if(seen.has(node)&&rect.bottom<=stuckBottom()){done.add(node);node.classList.add('done');node.querySelector('.read-mark').setAttribute('aria-label','已讀');node.querySelector('.read-mark').removeAttribute('aria-hidden');}
+  });
+ }
+ function stuckBottom(){var c=document.querySelector('.chips');return c?c.getBoundingClientRect().bottom:70;}
+ // Highlight the chip of the section currently under the pinned bars and keep it visible in the row.
+ var chipRows=document.querySelectorAll('.chips');
+ function currentChip(){
+  chipRows.forEach(function(row){
+   var line=row.getBoundingClientRect().bottom+48,cur=null;
+   row.querySelectorAll('a').forEach(function(a){var el=document.getElementById(decodeURIComponent(a.hash.slice(1)));if(el&&el.getClientRects().length&&el.getBoundingClientRect().top<=line)cur=a;});
+   row.querySelectorAll('a').forEach(function(a){if(a===cur)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+   if(cur){var l=cur.offsetLeft-row.offsetLeft,r=l+cur.offsetWidth;if(l<row.scrollLeft+16||r>row.scrollLeft+row.clientWidth-16)row.scrollLeft=l-row.clientWidth/2+cur.offsetWidth/2;}
+  });
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(progress);}}
+ window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+ document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',schedule);});
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(schedule).observe(document.querySelector('main'));
+ // Expand every answer before print, then restore the on-screen reading state.
+ var printState=[];
+ window.addEventListener('beforeprint',function(){printState=Array.from(document.querySelectorAll('main details')).map(function(d){return[d,d.open];});all(true);});
+ window.addEventListener('afterprint',function(){printState.forEach(function(pair){pair[0].open=pair[1];});printState=[];schedule();});
+ document.querySelectorAll('.codebox .copy').forEach(function(b){
+  b.addEventListener('click',function(){
+   var text=b.parentNode.querySelector('code').textContent;
+   function done(ok){b.textContent=ok?'已複製':'請手動選取複製';b.focus({preventScroll:true});setTimeout(function(){b.textContent='複製';},2000);}
+   function fallback(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);done(ok);}
+   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(function(){done(true);},fallback);}else{fallback();}
+  });
+ });
+ goHash();progress();
+})();
+
+(function(){
+ 'use strict';
+ var boxes=Array.from(document.querySelectorAll('[data-fold]'));
+ boxes.forEach(function(box,index){
+  var pre=box.querySelector('pre'),code=pre.querySelector('code'),button=null,chosen=false;
+  pre.id=pre.id||'prompt-content-'+index;
+  function measure(){
+   if(!pre.getClientRects().length||!pre.clientWidth)return;
+   var style=getComputedStyle(pre),line=parseFloat(style.lineHeight),padding=parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+   // Range measures the text, even when its parent is already clipped.
+   var range=document.createRange();range.selectNodeContents(code);
+   var height=range.getBoundingClientRect().height;
+   var long=box.dataset.fold==='code'||height>line*6+.5;
+   box.style.setProperty('--preview',(line*4+padding)+'px');
+   if(long&&!button){
+    button=document.createElement('button');button.type='button';button.className='fold-toggle';
+    button.setAttribute('aria-controls',pre.id);pre.after(button);
+    button.addEventListener('click',function(){
+     chosen=true;var collapse=!box.classList.contains('folded');
+     box.classList.toggle('folded',collapse);update();
+     if(collapse){var top=box.getBoundingClientRect().top;var inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||90;if(top<inset)window.scrollBy({top:top-inset,behavior:'instant'});}
+    });
+   }
+   if(button){button.hidden=!long;box.classList.add('fold-ready');if(!long)box.classList.remove('folded');else if(!chosen)box.classList.add('folded');update();}
+  }
+  function update(){button.textContent=box.classList.contains('folded')?'展開全文':'收合';button.setAttribute('aria-expanded',String(!box.classList.contains('folded')));}
+  box.expandPrompt=function(){chosen=true;box.classList.remove('folded');if(button)update();};
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(measure).observe(pre);
+  window.addEventListener('resize',measure,{passive:true});
+  document.addEventListener('toggle',measure,true);measure();
+ });
+ // A browser find must also reveal matching text in a clipped prompt.
+ function expandForFind(){boxes.forEach(function(b){b.expandPrompt();});}
+ document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')expandForFind();});
+ document.addEventListener('input',function(e){if(e.target.id==='toc-search'&&e.target.value)expandForFind();});
+})();
+
+/* 行內的完整指令後面加「複製」鈕；只提到檔名或半截指令的不加（2026-12-19） */
+(function(){
+ 'use strict';
+ var START=/^(?:(?:python3?|py|pip3?|pytest|git|ssh|scp|sudo|systemctl|journalctl|npm|claude|codex|winget|curl|export|cp|mkdir|chmod|Set-Location) \S|cd [~.\/\\'"A-Za-z]|open -\S+ \S|\$env:\w+\s*=|\/[a-z][a-z-]+ \S)/;
+ var PART=['python run.py','python minute_run.py','python run.py --compare','systemctl status'];
+ var root=document.querySelector('main')||document.body;
+ function full(text){return START.test(text)&&PART.indexOf(text)<0;}
+ function copy(text,button){
+  function done(ok){button.textContent=ok?'已複製':'請手動選取';clearTimeout(button._t);button._t=setTimeout(function(){button.textContent='複製';},2000);}
+  function fallback(){var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);button.focus({preventScroll:true});done(ok);}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){done(true);},fallback);else fallback();
+ }
+ function make(text,cls){
+  var b=document.createElement('button');b.type='button';b.className=cls;b.textContent='複製';
+  b.setAttribute('aria-live','polite');b.title='複製這段文字';
+  b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();copy(text,b);});
+  return b;
+ }
+ var style=document.createElement('style');
+ style.textContent='.cmd-copy{display:inline-block;min-height:30px;min-width:0;margin:2px 2px 2px 6px;padding:1px 10px;font:inherit;font-size:13px;line-height:1.6;vertical-align:middle;white-space:nowrap;cursor:pointer;color:var(--teal,#1f6f6b);background:var(--panel,#fff);border:1px solid var(--teal,#1f6f6b);border-radius:8px}'
+  +'.cmd-copy:hover{background:var(--teal-soft,#e0f0ee)}.cmd-copy:focus-visible{outline:2px solid var(--teal,#1f6f6b);outline-offset:2px}'
+  +'.cmd-pre{position:relative}.cmd-pre>pre{padding-right:84px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:52px;box-sizing:border-box}.cmd-pre>.cmd-copy{position:absolute;top:11px;right:10px;margin:0}'
+  +'@media print{.cmd-copy{display:none!important}.cmd-pre>pre{padding-right:14px}}';
+ document.head.appendChild(style);
+ Array.prototype.slice.call(root.querySelectorAll('code')).forEach(function(code){
+  if(code.closest('pre,a,button,summary,h1,h2,h3,h4,nav,noscript'))return;
+  var text=code.textContent.replace(/\s+/g,' ').trim();
+  if(full(text))code.after(make(text,'cmd-copy'));
+ });
+ Array.prototype.slice.call(root.querySelectorAll('pre')).forEach(function(pre){
+  if(pre.closest('.codebox'))return;
+  var box=document.createElement('div');box.className='cmd-pre';pre.before(box);box.appendChild(pre);
+  box.appendChild(make(pre.textContent.replace(/\n+$/,''),'cmd-copy'));
+ });
+})();
+</script><script src="assets/sidenav.js" data-levels="h2,h3"></script></body></html>

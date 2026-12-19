@@ -1,0 +1,85 @@
+/* 左側可收合目錄（講義網站用） */
+:root{--sn-w:292px}
+.sn{position:fixed;z-index:40;top:0;left:0;bottom:0;width:var(--sn-w);max-width:86vw;display:flex;flex-direction:column;
+ background:var(--panel,#fbfcfe);color:var(--ink,#222);border-right:1px solid var(--line,#d6dee8);
+ font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;font-size:15px;line-height:1.55;
+ transform:translateX(-102%);transition:transform .22s ease;box-shadow:none}
+html.sn-open .sn{transform:none}
+html.sn-open.sn-overlay .sn{box-shadow:4px 0 24px #0003}
+html.sn-open.sn-docked{padding-left:var(--sn-w)}
+html.sn-docked .sn-backdrop{display:none}
+.sn-head{display:flex;align-items:center;gap:8px;padding:10px 10px 8px 14px;border-bottom:1px solid var(--line,#d6dee8)}
+.sn-home{flex:1;min-width:0;font-weight:700;color:var(--teal,#1f3a5f);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn-home:hover{text-decoration:underline}
+.sn-x{flex:none;min-height:40px;min-width:40px;padding:4px 10px;border:1px solid var(--line,#d6dee8);border-radius:8px;
+ background:var(--panel,#fff);color:var(--ink,#222);font:inherit;font-size:14px;cursor:pointer}
+.sn-x:hover{border-color:var(--teal,#1f3a5f)}
+.sn-pages{border-bottom:1px solid var(--line,#d6dee8);padding:4px 10px 6px 14px}
+.sn-pages>summary{cursor:pointer;padding:6px 0;color:var(--muted,#555);font-size:14px;list-style:none}
+.sn-pages>summary::-webkit-details-marker{display:none}
+.sn-pages>summary{box-sizing:border-box;position:relative;border:1px solid var(--teal,#1f6f6b);border-radius:8px;padding:10px 32px 10px 12px;margin:6px 0;background:var(--panel,#fff);min-height:44px}
+.sn-pages>summary::after{content:"";position:absolute;right:14px;top:16px;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.sn-pages[open]>summary::after{transform:translateY(4px) rotate(225deg)}
+.sn-pages>summary:hover{background:var(--teal-soft,#e0f0ee)}
+.sn-pages>summary:focus-visible,.sn button:focus-visible,.sn a:focus-visible{outline:2px solid var(--teal,#1f6f6b);outline-offset:2px}
+.sn-pages{flex-shrink:0;max-height:52vh;overflow:auto}
+/* 打開「切換講義」時只留章節清單，本頁段落先藏起來；收合再出現 */
+.sn-pages[open]{flex:1;max-height:none;border-bottom:0}
+.sn-pages[open]~.sn-toc{display:none}
+.sn-home-pages{flex:1;max-height:none}
+.sn-home-pages>summary{display:none}
+.sn-pages>summary b{color:var(--ink,#222)}
+.sn-pages ol{list-style:none;margin:2px 0 6px;padding:0}
+.sn-pages a{display:block;padding:5px 8px;border-radius:6px;color:var(--ink,#222);text-decoration:none;font-size:14px}
+.sn-pages a:hover{background:var(--teal-soft,#eaf1f8)}
+.sn-pages a[aria-current="page"]{background:var(--teal-soft,#eaf1f8);color:var(--teal,#1f3a5f);font-weight:700}
+.sn-label{margin:10px 14px 2px;font-size:13px;color:var(--muted,#666);letter-spacing:.05em}
+.sn-toc{flex:1;overflow:auto;overscroll-behavior:contain;padding:2px 8px 28px 10px}
+.sn-toc ol{list-style:none;margin:0;padding:0}
+.sn-toc a{display:block;padding:6px 8px;border-radius:6px;border-left:3px solid transparent;color:var(--ink,#222);text-decoration:none}
+.sn-toc a:hover{background:var(--teal-soft,#eaf1f8)}
+.sn-toc .l2>a{font-weight:700;margin-top:4px}
+.sn-toc .l3>a{padding-left:20px;font-size:14px}
+.sn-toc .l4>a{padding-left:34px;font-size:13.5px;color:var(--muted,#555)}
+.sn-toc a.on{border-left-color:var(--rust,#e8a33d);background:var(--teal-soft,#eaf1f8);color:var(--teal,#1f3a5f)}
+.sn-row{display:flex;align-items:flex-start;min-width:0}
+.sn-row>a{flex:1;min-width:0}
+.sn-row:has(.sn-branch)>a{padding-left:2px}
+.sn-toc .l2>.sn-row>a{font-weight:700;margin-top:4px}
+.sn-toc .l3>.sn-row>a{font-size:14px}
+.sn-toc .l4>.sn-row>a{font-size:13.5px;color:var(--muted,#555)}
+.sn-toc ol ol{padding-left:16px}
+.sn-toc li{margin:0}
+.sn-branch{position:relative;flex:none;width:30px;min-height:40px;margin:0;padding:0;border:0;border-radius:6px;background:transparent;color:var(--teal,#1f6f6b);cursor:pointer}
+.sn-branch::before{content:"";display:block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:auto}
+.sn-branch[aria-expanded=true]::before{transform:rotate(45deg)}
+.sn-branch:hover{background:var(--teal-soft,#e0f0ee)}
+.sn [hidden]{display:none!important}
+.sn-theme{font-size:12px;padding:4px 6px}
+.sn-open-btn{position:fixed;z-index:38;left:0;top:42%;display:flex;align-items:center;gap:6px;
+ writing-mode:vertical-rl;padding:12px 7px;border:1px solid var(--line,#c9d6e4);border-left:0;border-radius:0 10px 10px 0;
+ background:var(--panel,#fff);color:var(--teal,#1f3a5f);font:700 14px/1 "Microsoft JhengHei","PingFang TC",sans-serif;letter-spacing:.2em;
+ cursor:pointer;box-shadow:2px 2px 10px #0002}
+.sn-open-btn:hover{border-color:var(--teal,#1f3a5f)}
+html.sn-open .sn-open-btn{display:none}
+.sn-backdrop{position:fixed;z-index:39;inset:0;background:#0005;display:none}
+html.sn-open.sn-overlay .sn-backdrop{display:block}
+html.sn-overlay.sn-open body{overflow:hidden}
+@media (max-width:1099px){
+ .sn-open-btn{top:auto;bottom:16px;left:12px;writing-mode:horizontal-tb;letter-spacing:.05em;padding:12px 16px;border:1px solid var(--line,#c9d6e4);border-radius:999px;box-shadow:0 4px 16px #0003}
+}
+@media (prefers-reduced-motion:reduce){.sn{transition:none}}
+@media print{.sn,.sn-open-btn,.sn-backdrop{display:none!important}html.sn-open.sn-docked{padding-left:0}}
+
+/* 章末：下一章 */
+.next-ch{margin:28px 0 12px}
+.next-ch a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border:1px solid var(--teal,#1f6f6b);border-radius:14px;
+ background:var(--panel,#fff);color:var(--ink,#222);text-decoration:none}
+.next-ch a:hover{background:var(--teal-soft,#e0f0ee)}
+.next-ch a:focus-visible{outline:2px solid var(--teal,#1f6f6b);outline-offset:3px}
+.next-ch span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.next-ch small{font-size:14px;color:var(--muted,#666)}
+.next-ch strong{font-size:19px;line-height:1.5;color:var(--teal,#1f6f6b)}
+.next-ch i{flex:none;font-style:normal;font-size:26px;line-height:1;color:var(--teal,#1f6f6b)}
+@media (max-width:1099px){.next-ch{margin-bottom:72px}}
+@media print{.next-ch{display:none}}
