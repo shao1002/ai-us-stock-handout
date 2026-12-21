@@ -329,6 +329,7 @@ ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
 .prompt-title{font-size:14px;font-weight:700;padding:12px 98px 10px 16px;line-height:1.7;border-bottom:1px solid var(--line)}
 .js .promptbox pre,.promptbox pre{border:0;border-radius:0;padding:14px 16px;margin:0}
 .promptbox mark{background:var(--hl);color:inherit;border-radius:3px;padding:1px 0}
+.promptbox mark[data-n]::before{content:attr(data-n);font-weight:700;color:var(--accent);margin:0 3px 0 2px}
 .prompt-replace,.prompt-source{padding:0 16px;margin:8px 0;font-size:13px;line-height:1.65;color:var(--muted)}
 .prompt-source{font-size:12px;margin-bottom:12px}
 .prompt-replace,.prompt-source,.prompt-title{overflow-wrap:anywhere}
@@ -461,7 +462,7 @@ ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
 <p>出現錯誤時，課程會教你要把哪些內容貼回去給 AI。貼之前先看過：金鑰（服務用來認出你的程式的憑證，有的會寫成 Secret 或 token）、帳號密碼、發通知用的完整網址（webhook），還有帳號編號，都要把整個值刪掉，不要只留前半段或遮一半。第 2 章會教怎麼檢查，整理在第 2 章講義的 FAQ 19。</p></div></details><details class="fq" id="ch1-1-faq1-2"><summary><strong class="fq-n">FAQ 8</strong> <span class="fq-q">我有自己的策略想自動交易，這堂課適合嗎？</span></summary><div class="fq-a"><p><strong>適合，這堂課就是帶你把自己的規則，做成每天在模擬帳戶自己跑的程式。</strong> 流程是：把規則寫成規格書 → 請 AI 寫成程式 → 用過去的資料回測、驗收 → 接上 Alpaca 模擬帳戶 → 每天自動執行。課程的案例只是示範，第 3 章起就開始寫你自己的規則。</p>
 <ul>
 <li class="key-lead"><strong>先從入門版開始</strong>：策略的條件很多，就先挑一個條件、一檔股票寫成入門規則，從頭到尾跑通，再加條件、風險控制和部位管理（3-7）。條件少，AI 寫出來的程式比較好核對。規格書一定要有停損。</li>
-<li class="key-lead"><strong>課程的程式接得上的</strong>：Alpaca 上能交易的美股和 ETF。收盤後判斷、隔天開盤買賣、停損單掛在券商端的日線規則，第 7 章放上 GitHub 每天跑。你的規則接不接得上，6-1 會先用一支檢查程式（<code>check_rule</code>）檢查規則檔的寫法、比對回測結果；規則檔有沒有照規格書寫對，還要另外逐條核對。</li>
+<li class="key-lead"><strong>課程的程式接得上的</strong>：Alpaca 上能交易的美股和 ETF。收盤後判斷、隔天開盤買賣、停損單掛在券商端的日線規則，第 7 章放上 GitHub 每天跑；每幾分鐘就要判斷一次的盤中規則，在第 7 章後半的選修延伸章節，放到整天開著的主機上跑。你的規則接不接得上，6-1 會先用一支檢查程式（<code>check_rule</code>）檢查規則檔的寫法、比對回測結果；規則檔有沒有照規格書寫對，還要另外逐條核對。</li>
 <li class="key-lead"><strong>課程的程式接不上的</strong>：放空、選擇權、期貨、加密貨幣、台股，還有同一個帳戶同時跑好幾條規則。把想法寫成規則、請 AI 寫程式、檢查回測有沒有算錯、防止重複下單，這些方法換到別的市場一樣用得到，只是要自己請 AI 改寫、再照課程的方法重新驗收，課程不會實作。</li>
 </ul></div></details><details class="fq" id="ch1-1-faq1-3"><summary><strong class="fq-n">FAQ 16</strong> <span class="fq-q">AI 說「完成了」「測試通過」，我怎麼知道是真的？</span></summary><div class="fq-a"><p><strong>不要只看 AI 怎麼說，要拿實際結果來核對。</strong> 再問它一次「你確定嗎？」，也不算檢查過。</p>
 <ul>

@@ -47,7 +47,11 @@ details.fig summary{cursor:pointer;color:#a0601a;font-weight:bold}.top{backgroun
 <td>監控早上、收盤後的工作是否完成</td>
 <td>自己專案的 API key（可讀寫的那一把）、兩個心跳檢查</td>
 </tr>
-
+<tr>
+<td>Oracle Cloud</td>
+<td>第 7 章盤中版的常駐主機</td>
+<td>一台免費主機，盤中執行程式整天在上面跑</td>
+</tr>
 </tbody>
 </table>
 <p><strong>第幾章看哪一小節</strong>（這份照平台分節；上課照下表，做到哪一章開到哪一節就好）：</p>
@@ -67,8 +71,8 @@ details.fig summary{cursor:pointer;color:#a0601a;font-weight:bold}.top{backgroun
 </tr>
 <tr>
 <td>6-1 第一筆模擬委託</td>
-<td>四、Alpaca</td>
-<td>A1 → A2 → A3</td>
+<td>四、Alpaca；（選用）二、Discord</td>
+<td>A1 → A2 → A3；在自己電腦上就想收到 Discord 通知的話，再做 D1 → D2 → D3（先開 #交易通知），把 webhook 填進執行程式資料夾的 <code>.env</code></td>
 </tr>
 <tr>
 <td>7-1 放上 GitHub</td>
@@ -85,9 +89,21 @@ details.fig summary{cursor:pointer;color:#a0601a;font-weight:bold}.top{backgroun
 <td>六、Healthchecks；三、Cloudflare</td>
 <td>H1 → C1 → C2.1～C2.6</td>
 </tr>
-
-
-
+<tr>
+<td>7-5 盤中另開模擬帳戶</td>
+<td>四、Alpaca</td>
+<td>A5</td>
+</tr>
+<tr>
+<td>7-5 盤中主機</td>
+<td>一、GitHub；七、Oracle</td>
+<td>G7（repo 的 <code>執行程式</code> 裡看不到 <code>intraday.py</code> 才要做：把附件 03 新版重新上傳）→ O1 註冊 → O2 → O3 → O4</td>
+</tr>
+<tr>
+<td>7-6 換規則</td>
+<td>一、GitHub；七、Oracle</td>
+<td>新規則檔照 G7「只換一支規則檔」放進 repo → O4「同一台主機換規則」</td>
+</tr>
 <tr>
 <td>8-3 財報早報</td>
 <td>一、GitHub；二、Discord</td>
@@ -208,17 +224,17 @@ details.fig summary{cursor:pointer;color:#a0601a;font-weight:bold}.top{backgroun
 <li>在同一個財報 repo 新增 <code>SEC_USER_AGENT</code>，由本人填自己的英文名字和聯絡 email，例如 <code>Wang Xiaoming wang@example.com</code>（只能用英文字母、數字和 email，填中文名字會整班查不到），再依 D2 表格新增三個 webhook Secrets。識別內容可能含 email，請勿截圖或分享。（圖 S23a）排程、追蹤清單和怎麼核對，照 8-3 做。<div class="fig"><div class="tag">圖 S23a</div><a href="圖/S23a_1_Secrets%E5%88%86%E9%A0%81%E6%8C%89New_repository_secret.png" target="_blank"><img alt="S23a_1_Secrets分頁按New_repository_secret.png" loading="lazy" src="圖/S23a_1_Secrets%E5%88%86%E9%A0%81%E6%8C%89New_repository_secret.png"/></a><a href="圖/S23a_2_%E5%A1%AB%E5%90%8D%E7%A8%B1%E8%88%87%E5%80%BC%E6%8C%89Add_secret.png" target="_blank"><img alt="S23a_2_填名稱與值按Add_secret.png" loading="lazy" src="圖/S23a_2_%E5%A1%AB%E5%90%8D%E7%A8%B1%E8%88%87%E5%80%BC%E6%8C%89Add_secret.png"/></a></div></li>
 </ol>
 <h3 id="G7">G7．改了規則或程式之後，更新已經建好的 repo</h3>
-<p>repo 建好之後，有兩種情況要再上傳：換成改過的規則檔，或課程附件 03 的程式有新版。都在 GitHub 網頁上做，不用重建 repo，Secrets、workflow 都不用重設。</p>
+<p>repo 建好之後，有兩種情況要再上傳：換成改過的規則檔，或課程附件 03 的程式有新版（例如第 7 章後半要用的盤中程式）。都在 GitHub 網頁上做，不用重建 repo，Secrets、workflow 都不用重設。</p>
 <p><strong>只換一支規則檔</strong>（最常見）</p>
 <ol>
-<li>規則檔先回測過、對過。日線規則照執行程式 README「跑自己的規則」（回測、<code>check_rule</code> 兩項都過）。正本是 project 那一份，改完再複製到 <code>C:\mtdev\回測引擎\rules\</code>（Mac 是 <code>~/mtdev/回測引擎/rules/</code>）。</li>
+<li>規則檔先回測過、對過。日線規則照執行程式 README「跑自己的規則」（回測、<code>check_rule</code> 兩項都過）；盤中規則（5 分 K、盤中碰到突破價就買）<code>check_rule</code> 本來就接不上，回測過就好，放上主機時用第七節 O4 換規則第 5 步的 <code>--check</code> 檢查。正本是 project 那一份，改完再複製到 <code>C:\mtdev\回測引擎\rules\</code>（Mac 是 <code>~/mtdev/回測引擎/rules/</code>）。</li>
 <li>打開 GitHub 上的 repo，依序點進 <code>回測引擎</code> → <code>rules</code>。</li>
 <li>按右上方的 <strong>Add file</strong> → <strong>Upload files</strong>。</li>
-<li>把規則檔（例如 <code>my_rule.py</code>）拖進上傳區。檔名和 repo 裡原本那支一樣，提交後就換成新的內容。</li>
+<li>把規則檔（例如 <code>my_rule.py</code>）拖進上傳區。檔名和 repo 裡原本那支一樣，提交後就換成新的內容。盤中規則用 7-4 的 <code>my_intraday_rule.py</code>，不要叫 <code>my_rule.py</code>：日線和盤中放在同一個 <code>rules</code> 資料夾，同名會把日線的規則蓋掉，日線的執行程式就停了；第一次放上去是新增一支檔。</li>
 <li>按 <strong>Commit changes</strong>。</li>
 <li>在 repo 裡點開這支檔，看一下內容是新的。</li>
 </ol>
-<p>日線的執行程式下一班就會用新的規則檔。換成不同名字的規則，日線 workflow 的 <code>RULE</code> 也要跟著改。</p>
+<p>日線的執行程式下一班就會用新的規則檔。盤中規則改了內容，就算檔名沒變，也照第七節 O4「同一台主機換一支規則」的六步換上去（先停程式、確認帳上是空的，再 <code>git pull</code>），不要只 <code>git pull</code>、重啟就算了。換成不同名字的規則，日線 workflow 或盤中主機設定檔的 <code>RULE</code> 也要跟著改。</p>
 <p><strong>課程附件 03 的程式有新版</strong></p>
 <ol>
 <li>7-1 建過的 <code>C:\mtdev\上傳用</code> 先改名成「上傳用_舊」（或刪掉），再照 G3 前半段第 1～5 步，用新版附件 03 做一份新的「上傳用」副本：移除兩個 <code>tests/</code>、移走 <code>分鐘回測</code> 和 <code>財報程式</code>、打開 <code>.env.example</code> 確認金鑰和 webhook 都沒填值。自己的規則檔照第 2 步放進去。</li>
@@ -307,7 +323,7 @@ details.fig summary{cursor:pointer;color:#a0601a;font-weight:bold}.top{backgroun
 <li>打開 <code>#系統通知</code>，確認收到「設定完成」，以及「之後成交會發到 #交易通知，異常會發到這裡」的文字。（圖 S24）若仍送到交易頻道，先核對 Secret 名稱與值的來源頻道。<div class="fig"><div class="tag">圖 S24</div><a href="圖/S24_%E7%B3%BB%E7%B5%B1%E9%80%9A%E7%9F%A5%E6%94%B6%E5%88%B0%E8%A8%AD%E5%AE%9A%E5%AE%8C%E6%88%90.png" target="_blank"><img alt="S24_系統通知收到設定完成.png" loading="lazy" src="圖/S24_%E7%B3%BB%E7%B5%B1%E9%80%9A%E7%9F%A5%E6%94%B6%E5%88%B0%E8%A8%AD%E5%AE%9A%E5%AE%8C%E6%88%90.png"/></a></div></li>
 <li>財報三個 webhook 設好後，照 8-3 跑一班：到 Actions 看那一班有沒有成功，再看訊息有沒有送到對的頻道。沒有新財報的日子也會送一則「今天沒有新財報」，一樣要看到這則才算送到。</li>
 </ol>
-<p>webhook 外流時，回到原 webhook 設定刪掉它，再建立新的，照 D2 表每個位置換新；只刪掉一則 Discord 訊息不會讓 webhook 失效。刪除是在同一個 Webhooks 列表點開那個 webhook，裡面的刪除按鈕。</p>
+<p>webhook 外流時，回到原 webhook 設定刪掉它，再建立新的，照 D2 表每個位置換新（做了 7-5 的，主機的設定檔 <code>~/mt-host/&lt;代號&gt;.env</code> 也要換，改完重啟程式）；只刪掉一則 Discord 訊息不會讓 webhook 失效。刪除是在同一個 Webhooks 列表點開那個 webhook，裡面的刪除按鈕。</p>
 <h2 id="p3">三、Cloudflare：先開帳號，分清楚兩支 Worker</h2>
 <h3 id="C1">C1．建立帳號</h3>
 <ol>
@@ -571,7 +587,7 @@ details.fig summary{cursor:pointer;color:#a0601a;font-weight:bold}.top{backgroun
 </ol>
 <ul>
 <li>token 不用重建：第 2 步選的就是這個 repo，模擬和實盤是同一個 repo 裡的兩支 workflow。</li>
-<li><strong>停用（殺手開關）照舊</strong>：Actions → 左邊點「實盤」→ 右上角「…」→ <strong>Disable workflow</strong>。Worker 每一班叫之前都會先看那一支是不是停用了，停用的就不叫、也不發失敗通知；要恢復時不要直接按 <strong>Enable workflow</strong>，先照「模擬轉實盤檢核表」對應的步驟（第 7 項演練中測試的照第 7 項，其他照開頭「重新啟用先分流」）。</li>
+<li><strong>停用（殺手開關）照舊</strong>：Actions → 左邊點「實盤」→ 右上角「…」→ <strong>Disable workflow</strong>，在跳出來的確認視窗再按一次 <strong>Disable workflow</strong>，頁面出現已停用的提示才算停好。Worker 每一班叫之前都會先看那一支是不是停用了，停用的就不叫、也不發失敗通知；要恢復時不要直接按 <strong>Enable workflow</strong>，先照「模擬轉實盤檢核表」對應的步驟（第 7 項演練中測試的照第 7 項，其他照開頭「重新啟用先分流」）。</li>
 <li>不上實盤了：把 <code>LIVE_WORKFLOW</code> 改回 <code>""</code>、按 <strong>Deploy</strong>（部署）。</li>
 <li>盤中成交即時通知只查模擬帳戶，上了實盤也一樣；實盤的停損成交照舊在下一班執行程式那則通知看到。</li>
 </ul>
@@ -632,20 +648,20 @@ python run.py --rule volume_breakout_qqq --phase setup
 <h3 id="A4">A4．需要重產時，先列所有使用位置</h3>
 <p>遺失 Secret 或疑似外流需要重產時，照下面做：</p>
 <ol>
-<li>先列出同一個 Paper 帳戶金鑰用過的地方：本機執行程式 <code>.env</code>、<code>C:\mtdev\project\.env</code>（填過也一起換）、每個執行程式 repo 的兩個 Alpaca Secrets、外部觸發 Worker <code>mt-dispatch</code> 的兩個 Alpaca Secrets、每支儀表板 Worker 的兩個 Alpaca Secrets、有部署價格提醒的話 <code>price-alert</code> 的兩個 Alpaca Secrets；自己另寫的工具也列入。（圖 S45）<details class="fig"><summary>再看一次圖 S45</summary><a href="圖/S45_%E8%A8%98%E4%BA%8B%E6%9C%AC%E9%96%8Benv_%E5%80%BC%E9%83%BD%E7%A9%BA%E7%99%BD.png" target="_blank"><img alt="S45_記事本開env_值都空白.png" loading="lazy" src="圖/S45_%E8%A8%98%E4%BA%8B%E6%9C%AC%E9%96%8Benv_%E5%80%BC%E9%83%BD%E7%A9%BA%E7%99%BD.png"/></a></details></li>
+<li>先列出同一個 Paper 帳戶金鑰用過的地方：本機執行程式 <code>.env</code>、<code>C:\mtdev\project\.env</code>（填過也一起換）、每個執行程式 repo 的兩個 Alpaca Secrets、外部觸發 Worker <code>mt-dispatch</code> 的兩個 Alpaca Secrets、每支儀表板 Worker 的兩個 Alpaca Secrets、有部署價格提醒的話 <code>price-alert</code> 的兩個 Alpaca Secrets；要重產的是盤中那個模擬帳戶（A5 另外開的）時，列主機的設定檔 <code>~/mt-host/&lt;代號&gt;.env</code>；自己另寫的工具也列入。（圖 S45）<details class="fig"><summary>再看一次圖 S45</summary><a href="圖/S45_%E8%A8%98%E4%BA%8B%E6%9C%AC%E9%96%8Benv_%E5%80%BC%E9%83%BD%E7%A9%BA%E7%99%BD.png" target="_blank"><img alt="S45_記事本開env_值都空白.png" loading="lazy" src="圖/S45_%E8%A8%98%E4%BA%8B%E6%9C%AC%E9%96%8Benv_%E5%80%BC%E9%83%BD%E7%A9%BA%E7%99%BD.png"/></a></details></li>
 <li>避開排程班次換金鑰；券商端的持倉與停損單不受影響。換完立刻更新所有使用位置。（圖 S43）疑似外流則按 2-1 先作廢，不為了等候而保留已外流的金鑰。<details class="fig"><summary>再看一次圖 S43</summary><a href="圖/S43_%E5%B7%A6%E4%B8%8A%E8%A7%92Paper_Trading.png" target="_blank"><img alt="S43_左上角Paper_Trading.png" loading="lazy" src="圖/S43_%E5%B7%A6%E4%B8%8A%E8%A7%92Paper_Trading.png"/></a></details></li>
 <li>在 <strong>同一個 Paper 帳戶</strong>的 API Keys 按 <strong>Regenerate</strong>，確認提示後產生新一組。（圖 S46）舊的一組會失效；這不是刪除帳戶或重設餘額。<details class="fig"><summary>再看一次圖 S46</summary><a href="圖/S46_API_Keys%E7%94%A2%E7%94%9F%E6%8C%89%E9%88%95.png" target="_blank"><img alt="S46_API_Keys產生按鈕.png" loading="lazy" src="圖/S46_API_Keys%E7%94%A2%E7%94%9F%E6%8C%89%E9%88%95.png"/></a></details></li>
-<li>由本人立刻存好新的 Key／Secret，更新第 1 步列出的每一個位置；Worker 更新 Secrets 後要 Deploy。（圖 S09、S38）<details class="fig"><summary>再看一次圖 S09</summary><a href="圖/S09_1_%E5%A1%AB%E5%A5%BD%E5%90%8D%E7%A8%B1_%E8%B2%BC%E5%80%BC%E5%89%8D.png" target="_blank"><img alt="S09_1_填好名稱_貼值前.png" loading="lazy" src="圖/S09_1_%E5%A1%AB%E5%A5%BD%E5%90%8D%E7%A8%B1_%E8%B2%BC%E5%80%BC%E5%89%8D.png"/></a><a href="圖/S09_2_%E4%B8%89%E5%80%8BSecret%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8.png" target="_blank"><img alt="S09_2_三個Secret名稱列表.png" loading="lazy" src="圖/S09_2_%E4%B8%89%E5%80%8BSecret%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8.png"/></a></details><details class="fig"><summary>再看一次圖 S38</summary><a href="圖/S38_1_%E4%B8%89%E5%80%8B%E5%90%8D%E7%A8%B1%E9%83%BD%E5%8B%BESecret.png" target="_blank"><img alt="S38_1_三個名稱都勾Secret.png" loading="lazy" src="圖/S38_1_%E4%B8%89%E5%80%8B%E5%90%8D%E7%A8%B1%E9%83%BD%E5%8B%BESecret.png"/></a><a href="圖/S38_2_%E9%83%A8%E7%BD%B2%E5%BE%8C%E4%B8%89%E5%80%8B%E9%83%BD%E6%98%AFSecret.png" target="_blank"><img alt="S38_2_部署後三個都是Secret.png" loading="lazy" src="圖/S38_2_%E9%83%A8%E7%BD%B2%E5%BE%8C%E4%B8%89%E5%80%8B%E9%83%BD%E6%98%AFSecret.png"/></a></details></li>
-<li>依使用位置清單逐一核對連線：本機重跑 setup、每個 repo 重跑帳戶設定，<code>mt-dispatch</code> 照 C2.5 再跑一次自我測試，儀表板 Worker 做附件 04 的正常查詢與權限檢查；確認全部連得上才恢復後續操作。（圖 S48、S41）<details class="fig"><summary>再看一次圖 S48</summary><a href="圖/S48_setup%E8%BC%B8%E5%87%BA%E4%B8%89%E8%A1%8C.png" target="_blank"><img alt="S48_setup輸出三行.png" loading="lazy" src="圖/S48_setup%E8%BC%B8%E5%87%BA%E4%B8%89%E8%A1%8C.png"/></a></details><details class="fig"><summary>再看一次圖 S41</summary><a href="圖/S41_%E4%B8%89%E9%A0%85%E6%AC%8A%E9%99%90%E6%AA%A2%E6%9F%A5%E9%83%BD%E9%80%9A%E9%81%8E.png" target="_blank"><img alt="S41_三項權限檢查都通過.png" loading="lazy" src="圖/S41_%E4%B8%89%E9%A0%85%E6%AC%8A%E9%99%90%E6%AA%A2%E6%9F%A5%E9%83%BD%E9%80%9A%E9%81%8E.png"/></a></details></li>
+<li>由本人立刻存好新的 Key／Secret，更新第 1 步列出的每一個位置；Worker 更新 Secrets 後要 Deploy，主機的設定檔改完要重啟程式（<code>sudo systemctl restart mt-intraday-&lt;代號&gt;</code>），正在跑的程式不會自己換成新的。（圖 S09、S38）<details class="fig"><summary>再看一次圖 S09</summary><a href="圖/S09_1_%E5%A1%AB%E5%A5%BD%E5%90%8D%E7%A8%B1_%E8%B2%BC%E5%80%BC%E5%89%8D.png" target="_blank"><img alt="S09_1_填好名稱_貼值前.png" loading="lazy" src="圖/S09_1_%E5%A1%AB%E5%A5%BD%E5%90%8D%E7%A8%B1_%E8%B2%BC%E5%80%BC%E5%89%8D.png"/></a><a href="圖/S09_2_%E4%B8%89%E5%80%8BSecret%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8.png" target="_blank"><img alt="S09_2_三個Secret名稱列表.png" loading="lazy" src="圖/S09_2_%E4%B8%89%E5%80%8BSecret%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8.png"/></a></details><details class="fig"><summary>再看一次圖 S38</summary><a href="圖/S38_1_%E4%B8%89%E5%80%8B%E5%90%8D%E7%A8%B1%E9%83%BD%E5%8B%BESecret.png" target="_blank"><img alt="S38_1_三個名稱都勾Secret.png" loading="lazy" src="圖/S38_1_%E4%B8%89%E5%80%8B%E5%90%8D%E7%A8%B1%E9%83%BD%E5%8B%BESecret.png"/></a><a href="圖/S38_2_%E9%83%A8%E7%BD%B2%E5%BE%8C%E4%B8%89%E5%80%8B%E9%83%BD%E6%98%AFSecret.png" target="_blank"><img alt="S38_2_部署後三個都是Secret.png" loading="lazy" src="圖/S38_2_%E9%83%A8%E7%BD%B2%E5%BE%8C%E4%B8%89%E5%80%8B%E9%83%BD%E6%98%AFSecret.png"/></a></details></li>
+<li>依使用位置清單逐一核對連線：本機重跑 setup、每個 repo 重跑帳戶設定，<code>mt-dispatch</code> 照 C2.5 再跑一次自我測試，儀表板 Worker 做附件 04 的正常查詢與權限檢查，主機照第七節 O4 的「常用指令」跑一次 <code>--check</code>；確認全部連得上才恢復後續操作。（圖 S48、S41）<details class="fig"><summary>再看一次圖 S48</summary><a href="圖/S48_setup%E8%BC%B8%E5%87%BA%E4%B8%89%E8%A1%8C.png" target="_blank"><img alt="S48_setup輸出三行.png" loading="lazy" src="圖/S48_setup%E8%BC%B8%E5%87%BA%E4%B8%89%E8%A1%8C.png"/></a></details><details class="fig"><summary>再看一次圖 S41</summary><a href="圖/S41_%E4%B8%89%E9%A0%85%E6%AC%8A%E9%99%90%E6%AA%A2%E6%9F%A5%E9%83%BD%E9%80%9A%E9%81%8E.png" target="_blank"><img alt="S41_三項權限檢查都通過.png" loading="lazy" src="圖/S41_%E4%B8%89%E9%A0%85%E6%AC%8A%E9%99%90%E6%AA%A2%E6%9F%A5%E9%83%BD%E9%80%9A%E9%81%8E.png"/></a></details></li>
 </ol>
-<h3 id="A5">A5．另開一個模擬帳戶（示範專用帳戶，選用）</h3>
-<p>一個模擬帳戶一次只跑一條規則。執行程式 README「示範模式」建議的示範專用帳戶是選用的，課程 6-1、7-2 用同一個帳戶示範也可以。同一個 Alpaca 登入可以再開模擬帳戶，不用重新註冊。</p>
+<h3 id="A5">A5．另開一個模擬帳戶（7-5 盤中要用；示範專用帳戶選用）</h3>
+<p>一個模擬帳戶一次只跑一條規則：放上主機的盤中規則（7-5）要和第 6 章日線那個帳戶分開。執行程式 README「示範模式」建議的示範專用帳戶是選用的，課程 6-1、7-2 用同一個帳戶示範也可以。同一個 Alpaca 登入可以再開模擬帳戶，不用重新註冊。</p>
 <ol>
 <li>登入後台，點左上角目前的模擬帳戶編號（顯示 Paper 與帳號的地方），打開帳戶選單。</li>
 <li>選 <strong>Open New Paper Account</strong>（開新模擬帳戶），照畫面上的欄位填好再建立。模擬資金建立後就不能改，要改只能另開一個。官方：<a href="https://docs.alpaca.markets/us/docs/paper-trading">Paper Trading</a>。</li>
 <li>從同一個選單切到新帳戶，確認左上角顯示的是新帳戶、而且是 Paper。</li>
 <li>先準備好要放金鑰的位置，再照 A2 第 4、5 步在<strong>新帳戶</strong>產生金鑰。每個模擬帳戶有自己的一組金鑰，不能和第 6 章那個帳戶的混用。</li>
-<li>依用途放金鑰：示範專用照執行程式 README「示範模式」，GitHub Secrets 填 <code>DEMO_ALPACA_API_KEY</code>、<code>DEMO_ALPACA_SECRET_KEY</code>，再到 Actions 跑「示範（測試訊號）」選 <code>setup</code>（在自己電腦上是 <code>--phase demo-setup</code>，不是 <code>--phase setup</code>）。</li>
+<li>依用途放金鑰：示範專用照執行程式 README「示範模式」，GitHub Secrets 填 <code>DEMO_ALPACA_API_KEY</code>、<code>DEMO_ALPACA_SECRET_KEY</code>，再到 Actions 跑「示範（測試訊號）」選 <code>setup</code>（在自己電腦上是 <code>--phase demo-setup</code>，不是 <code>--phase setup</code>）；盤中帳戶照第七節 O2（7-5）放進主機設定檔，再照 O2 的 E4 跑一次 <code>--setup</code>，由課程程式把這個帳戶的放空關掉、槓桿改成 1 倍（和 A3 同一組設定）。盤中程式每天開盤前也會再查一次，沒關就當天不進場，並發一則系統通知。</li>
 <li>在 A4 的金鑰位置清單多記一列：哪一個帳戶、金鑰放在哪裡。</li>
 </ol>
 <h2 id="p5">五、Tiingo：申請自己的 token，交給回測終端機</h2>
@@ -714,11 +730,479 @@ python run.py --rule volume_breakout_qqq --phase setup
 <p>這是第 7 章的心跳服務，選用但建議設定；沒設就沒有這個警報。程式早上和收盤後的工作完成才回報，超過寬限還沒收到心跳時寄 DOWN 信，之後補回報再寄 UP 信。</p>
 <ol>
 <li>打開 <a href="https://healthchecks.io/">Healthchecks.io</a>，選 <strong>Sign Up</strong>（註冊），填自己的 email，按 <strong>Email Me a Link</strong>（寄登入連結給我），再到自己的信箱點登入連結。（圖 S54）<div class="fig"><div class="tag">圖 S54</div><a href="圖/S54_1_Healthchecks%E5%8F%B3%E4%B8%8A%E8%A7%92Sign_Up.png" target="_blank"><img alt="S54_1_Healthchecks右上角Sign_Up.png" loading="lazy" src="圖/S54_1_Healthchecks%E5%8F%B3%E4%B8%8A%E8%A7%92Sign_Up.png"/></a><a href="圖/S54_2_%E5%A1%ABemail%E5%AF%84%E7%99%BB%E5%85%A5%E9%80%A3%E7%B5%90.png" target="_blank"><img alt="S54_2_填email寄登入連結.png" loading="lazy" src="圖/S54_2_%E5%A1%ABemail%E5%AF%84%E7%99%BB%E5%85%A5%E9%80%A3%E7%B5%90.png"/></a></div></li>
-<li>登入後選自己的專案，點上方的 <strong>Settings</strong>（頁面標題是 Project Settings，專案設定），找到 <strong>API Access</strong>（API 存取）那一區。每個專案有各自的 API key，在這裡建立。進入後若已經有金鑰，不要截圖或分享這一頁。（圖 S55）<div class="fig"><div class="tag">圖 S55</div><a href="圖/S55_Project_Settings%E7%9A%84API_Access.png" target="_blank"><img alt="S55_Project_Settings的API_Access.png" loading="lazy" src="圖/S55_Project_Settings%E7%9A%84API_Access.png"/></a></div></li>
-<li>API Access 有三列：<strong>API key</strong>、<strong>API key (read-only)</strong>、<strong>Ping key</strong>。在第一列 <strong>API key</strong>（可讀寫的那一把）按 <strong>Create</strong>，跳出的視窗只會顯示這一次，先複製（開頭是 <code>hcw_</code>），再按 <strong>OK, I copied the key</strong>。不能用 API key (read-only)（唯讀）那一列，也不要拿 Ping key 代替；視窗關掉前沒複製到，就在同一列按 <strong>Revoke</strong> 撤銷，再按 <strong>Create</strong> 重建。視窗關掉之後網頁上就看不到值，需要保管就存進自己的密碼管理器。值只由自己保管，不貼給 AI，也不要截圖或分享顯示金鑰的視窗。（圖 S56）<div class="fig"><div class="tag">圖 S56</div><a href="圖/S56_API_key%E9%82%A3%E4%B8%80%E5%88%97%E6%8C%89Create.png" target="_blank"><img alt="S56_API_key那一列按Create.png" loading="lazy" src="圖/S56_API_key%E9%82%A3%E4%B8%80%E5%88%97%E6%8C%89Create.png"/></a></div></li>
+<li>登入後選自己的專案。第一次進來時，裡面會有一個網站幫你建好的範例檢查，課程用不到，點它右邊的三個點 → <strong>Remove</strong>（移除）刪掉，免得等一下跟程式建的檢查搞混。再點上方的 <strong>Settings</strong>（頁面標題是 Project Settings，專案設定），找到 <strong>API Access</strong>（API 存取）那一區。每個專案有各自的 API key，在這裡建立。進入後若已經有金鑰，不要截圖或分享這一頁。（圖 S55）<div class="fig"><div class="tag">圖 S55</div><a href="圖/S55_Project_Settings%E7%9A%84API_Access.png" target="_blank"><img alt="S55_Project_Settings的API_Access.png" loading="lazy" src="圖/S55_Project_Settings%E7%9A%84API_Access.png"/></a></div></li>
+<li>API Access 有三列：<strong>API key</strong>、<strong>API key (read-only)</strong>、<strong>Ping key</strong>。在第一列 <strong>API key</strong>（可讀寫的那一把）按 <strong>Create</strong>，跳出的視窗只會顯示這一次，先複製（開頭是 <code>hcw_</code>），再按 <strong>OK, I copied the key</strong>。不能用 API key (read-only)（唯讀）那一列，也不要拿 Ping key 代替；視窗關掉前沒複製到，就在同一列按 <strong>Revoke</strong> 撤銷，再按 <strong>Create</strong> 重建。這把 key 到 7-5 放上 Oracle 主機時還要再填一次，視窗關掉之後網頁上就看不到值，需要保管就存進自己的密碼管理器。值只由自己保管，不貼給 AI，也不要截圖或分享顯示金鑰的視窗。（圖 S56）<div class="fig"><div class="tag">圖 S56</div><a href="圖/S56_API_key%E9%82%A3%E4%B8%80%E5%88%97%E6%8C%89Create.png" target="_blank"><img alt="S56_API_key那一列按Create.png" loading="lazy" src="圖/S56_API_key%E9%82%A3%E4%B8%80%E5%88%97%E6%8C%89Create.png"/></a></div></li>
 <li>到執行程式 repo 的 <strong>Settings → Secrets and variables → Actions → Secrets → New repository secret</strong>，Name 填 <code>HEALTHCHECKS_API_KEY</code>，Secret 貼剛剛複製的 API key（<code>hcw_</code> 開頭），按 <strong>Add secret</strong>。存好後回列表確認名稱。（圖 S09）<details class="fig"><summary>再看一次圖 S09</summary><a href="圖/S09_1_%E5%A1%AB%E5%A5%BD%E5%90%8D%E7%A8%B1_%E8%B2%BC%E5%80%BC%E5%89%8D.png" target="_blank"><img alt="S09_1_填好名稱_貼值前.png" loading="lazy" src="圖/S09_1_%E5%A1%AB%E5%A5%BD%E5%90%8D%E7%A8%B1_%E8%B2%BC%E5%80%BC%E5%89%8D.png"/></a><a href="圖/S09_2_%E4%B8%89%E5%80%8BSecret%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8.png" target="_blank"><img alt="S09_2_三個Secret名稱列表.png" loading="lazy" src="圖/S09_2_%E4%B8%89%E5%80%8BSecret%E5%90%8D%E7%A8%B1%E5%88%97%E8%A1%A8.png"/></a></details></li>
-<li>再跑 G5 的「帳戶設定（第一次用）」，回 Healthchecks 的檢查列表，確認多出規則名稱加 <code>open</code>、<code>close</code> 的兩個檢查，排定美東 09:33、16:43，寬限 6 小時；時間與寬限由課程程式設定，不必自己重建。（圖 S57）<div class="fig"><div class="tag">圖 S57</div><a href="圖/S57_open%E5%92%8Cclose%E5%85%A9%E5%80%8B%E6%AA%A2%E6%9F%A5.png" target="_blank"><img alt="S57_open和close兩個檢查.png" loading="lazy" src="圖/S57_open%E5%92%8Cclose%E5%85%A9%E5%80%8B%E6%AA%A2%E6%9F%A5.png"/></a></div></li>
+<li>再跑 G5 的「帳戶設定（第一次用）」，回 Healthchecks 的檢查列表，確認多出規則名稱加 <code>open</code>、<code>close</code> 的兩個檢查（規則名稱裡的底線 <code>_</code> 會換成連字號 <code>-</code>，例如 <code>volume-breakout-qqq-open</code>），排定美東 09:33、16:43，寬限 6 小時；時間與寬限由課程程式設定，不必自己重建。（圖 S57）<div class="fig"><div class="tag">圖 S57</div><a href="圖/S57_open%E5%92%8Cclose%E5%85%A9%E5%80%8B%E6%AA%A2%E6%9F%A5.png" target="_blank"><img alt="S57_open和close兩個檢查.png" loading="lazy" src="圖/S57_open%E5%92%8Cclose%E5%85%A9%E5%80%8B%E6%AA%A2%E6%9F%A5.png"/></a></div></li>
 </ol>
 <p>DOWN、UP 信會寄到你註冊用的 email：註冊時的預設專案會自動帶這個 email，不用另外設定。萬一檢查列表上方的 <strong>Integrations</strong>（整合）旁邊有紅色驚嘆號、兩個檢查的 Integrations 欄是空的，代表這個專案沒有任何通知管道，DOWN 時不會寄信。這通常是用了自己另開的專案，另開的專案不會自動帶 email。處理方式：點 <strong>Integrations</strong>，在 <strong>Email</strong> 那一列按 <strong>Add Integration</strong>（新增整合），填自己的 email，按 <strong>Save Integration</strong>（儲存）。填的如果不是登入用的那個 email，要到那個信箱點確認信，確認後才收得到通知。</p>
 <p>帳戶設定這一班會先報到一次，所以兩個檢查一建好就是綠色。綠色只代表 key 設對了、連得上；排程的班有沒有照時間來，之後幾天看每個檢查最後一次報到的時間（接 7-3 核對正常班次與通知）。官方：<a href="https://healthchecks.io/docs/api/#authentication">API key 與讀寫權限</a>、<a href="https://healthchecks.io/docs/configuring_prometheus/">API Access 位置</a>、<a href="https://healthchecks.io/docs/">心跳與檢查狀態</a>、<a href="https://healthchecks.io/docs/configuring_notifications/">通知管道要在每個專案各自設定</a>。</p>
+<h2 id="p7">七、Oracle Cloud：第 7 章盤中版的常駐主機</h2>
+<p>日線照舊在 GitHub Actions 跑；盤中的規則要整個交易時段一直看盤，所以放在一台一直開著的 Oracle 免費主機上。停損單掛在 Alpaca 那邊，主機停掉時還在。不過，<strong>當沖規則（例如案例 1 均線交叉 5 分 K）的停損單只到當天收盤</strong>，收盤前賣出也要靠主機上的程式。主機停掉後，如果收盤前還沒賣光，剩下的持股會留到下一個交易日，而且停損單已經失效。</p>
+<p><strong>收到主機的 DOWN 信時</strong>（跑當沖規則時；大約 11 分鐘沒有回報就會寄），照這個順序做（跟講義 7-5 同一個順序）：</p>
+<ul>
+<li>①<strong>先看主機回來了沒有</strong>：到 Healthchecks 看這個檢查是不是已經變回綠色（或收到 UP 信）。還沒恢復，就到 Oracle 主控台 Compute → Instances 看主機狀態，是 Stopped 就按 Start，等幾分鐘再看一次 Healthchecks；這段時間先不要自己動單。恢復了就不用動，程式重開後會從 Alpaca 讀回持股、補掛停損，自己接手。</li>
+<li>②<strong>等了還是沒恢復，看盤中用的那個模擬帳戶的 Positions</strong>：這個帳戶只跑這一條規則，有持股就要處理。</li>
+<li>③<strong>再看現在有沒有開盤</strong>：開盤中，就在收盤前處理，越早越保險；已經收盤，就等下一次正常開盤，開盤後從①重新看一次。</li>
+<li>④<strong>要處理時</strong>：先看 Orders，如果除了停損單，還有別的賣單在等成交，就等它成交，不要再送一張。沒有的話，停損單還掛著就先取消，等狀態變成 canceled（已取消），再重新整理 Positions；持股還在才賣掉。最後確認賣單是 filled（已成交）、持股變成零、Orders 裡這一檔沒有掛著的單。取消停損單是在 Orders 點那張單，按取消的按鈕（字樣照畫面）；賣掉持股是在 Positions 點那一檔，按 <strong>Liquidate</strong>（平倉）再確認。</li>
+</ul>
+<h3 id="O1">O1．註冊 Oracle 免費帳號</h3>
+<p>先準備好三樣：一個 email、一支手機（註冊要填手機號碼）、一張信用卡。金融卡也可以，但卡上要有 Visa、Mastercard 這類卡組織的標誌，而且刷卡不用輸入 PIN 碼；預付卡、虛擬卡、一次性卡號都不能用。卡片只用來驗證身分：可能會看到一筆小額的暫時扣款，那是驗證用的，之後會自動取消；只要不升級成付費帳號，就不會真的扣錢。</p>
+<ol>
+<li>打開 <a href="https://signup.oraclecloud.com">Oracle Cloud 註冊頁</a>，選國家，填姓名和 email。</li>
+<li>按 <strong>I am human</strong>（我是真人），照畫面完成驗證，再按 <strong>Verify my email</strong>（驗證我的 email）。</li>
+<li>到信箱找主旨「Confirm your Oracle cloud account」的信，按信裡的 <strong>Click Here</strong>，回到註冊頁。這個連結 30 分鐘內有效，過期就從第 1 步重來一次。</li>
+<li>設密碼，照頁面上的規則（8～40 個字，要有大寫、小寫、數字和符號；不能含自己的姓名或 email，也不能有空白和 <code>` ~ &lt; &gt; \</code> 這幾個符號），再輸入一次確認。公司名稱可以不填。</li>
+<li><strong>Cloud account name</strong>（雲端帳號名稱）：自己取一個英文名字，用來識別你的帳號，先記下來。</li>
+<li><strong>Home Region</strong>（主區域）：選離你近的，例如 <strong>Japan East (Tokyo)</strong>。<strong>選了就不能改</strong>，免費的主機也只能開在這個區域。</li>
+<li>畫面出現 <strong>Terms of Use</strong>（使用條款），看過按 <strong>Continue</strong>（繼續）；接著填地址和手機號碼，再按 <strong>Continue</strong>。</li>
+<li>按 <strong>Add payment verification method</strong>（新增付款驗證方式）→ <strong>Credit Card</strong>（信用卡），填卡片資料，按 <strong>Finish</strong>（完成）。</li>
+<li>勾選同意條款，按 <strong>Start my free trial</strong>（開始免費試用）。</li>
+<li>等它開通。開通好畫面會自己跳到 Oracle 的主控台，信箱也會收到一封歡迎信（Get Started）。</li>
+</ol>
+<p>註冊好之後要知道的：</p>
+<ul>
+<li>一個 email 只能註冊一個帳號，官方也規定一個人只能有一個免費帳號，不要另外再開第二個。</li>
+<li>開通後有一段試用期，會送一筆試用額度，最長 30 天，額度用完會提早結束。試用期結束不用做任何事：帳號照常能用，免費方案的主機（這門課用的那台）照常在跑；只有用試用額度開的付費資源會被收回。</li>
+<li>主控台裡會看到 <strong>Upgrade</strong>（升級）的按鈕，這門課不用升級。</li>
+<li>免費的小主機（<code>VM.Standard.E2.1.Micro</code>）一個帳號最多開 2 台。連續 7 天 CPU 和網路的使用率都低於 20%，Oracle 可能判定它閒置、把它收回。主機被收回，程式就停了，所以第六節的 Healthchecks 一定要設，程式沒有回報時才會寄信提醒你。</li>
+<li>註冊好就接著開主機。官方寫帳號放著 30 天以上沒用，可能被當成棄用而停用。</li>
+</ul>
+<p>官方：<a href="https://docs.oracle.com/en-us/iaas/Content/GSG/Tasks/signingup_topic-Sign_Up_for_Free_Oracle_Cloud_Promotion.htm">註冊步驟</a>、<a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm">Free Tier 說明</a>、<a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Always Free 資源與閒置回收</a>、<a href="https://www.oracle.com/cloud/free/faq/">Free Tier FAQ</a>。</p>
+<h3 id="O2">O2．開主機到程式跑起來（演練模式）</h3>
+<p>先準備好這幾樣，再開始：</p>
+<ul>
+<li>Oracle 帳號（O1 註冊好）。</li>
+<li>盤中專用的 Alpaca 模擬帳戶和它的金鑰（第四節 A5；和第 6 章日線那個帳戶分開）。</li>
+<li>Discord 的兩個 webhook：交易通知、系統通知（第二節 D3；和日線共用頻道也可以）。</li>
+<li>Healthchecks 的 API key（第六節 H1 那一把，可讀寫的）。7-3 沒有另外存下來的話，網頁上已經看不到值：到同一個專案的 Settings → API Access，在「API key」那一列按 Revoke 再按 Create 建一把新的；先到 7-1 那個 repo 把 Secret <code>HEALTHCHECKS_API_KEY</code> 換成新的，再跑一次「帳戶設定（第一次用）」。打開這次的執行紀錄，確認規則名稱加 <code>open</code>、<code>close</code> 兩行都寫「[心跳] … 已回報」；再回 Healthchecks，確認這兩個檢查的 Events 都多了一筆這次的 OK，才拿同一把填進主機設定檔（檢查原本就是綠色，光看顏色看不出新 key 有沒有用）。舊的那把一撤銷，日線那邊沒換就不會再回報。</li>
+<li>7-1 建的那個私人 repo（第一節 G2）。repo 裡要有盤中程式：在 repo 的 <code>執行程式</code> 裡看得到 <code>intraday.py</code>、<code>回測引擎/rules</code> 裡看得到 <code>ma_cross_5min_spy.py</code>。7-1 上傳的附件 03 已經包含盤中程式；看不到的話（7-1 上傳的是比較早的版本），照第一節 G7「課程附件 03 的程式有新版」把附件 03 重新上傳一次。</li>
+</ul>
+<p>金鑰和 webhook 不用貼給 AI：提示詞會請 AI 帶你自己在主機上填。</p>
+<p>把下面框裡整段複製（從「我要在 Oracle 雲端主機上」到最後一行），貼給你平常用的 AI，先把「我的狀況」那幾個［］改成你的情況。AI 會一步一步帶你做；每一步做完，把畫面上的結果貼回去給它看。第一次大約一兩個小時（等主機開好、系統更新的時間不一定）。</p>
+<pre><code>我要在 Oracle 雲端主機上，架起課程的「盤中執行程式」（只跑 Alpaca 模擬帳戶）。請你一步一步帶我做：每一步先用一兩句話說要做什麼，給我要貼的指令，等我把畫面上的結果貼回來，確認沒問題才走下一步。
+
+你一定要遵守的規矩：
+1. 不要叫我把任何金鑰、密碼、webhook 網址貼給你。要填這些的地方，請我自己在主機上用 nano 打開檔案填；你只告訴我每一格去哪裡找。
+2. 不要叫我關掉防火牆，也不要開放 SSH 以外任何連入的埠（這支程式只往外連，不需要任何連入的埠）。
+3. 不要教我用任何方法讓 CPU 一直忙（例如為了不讓免費主機被回收）。
+4. 指令一次給一小段。出錯時先看我貼回來的錯誤再決定，不要猜。
+5. 這台主機只跑 Alpaca 的模擬帳戶（Paper）。
+6. 下面寫好的指令照抄給我，除非我貼回來的結果顯示它在我的主機上不適用，再說明原因後改。
+7. 這台主機必須是新開、只跑這支程式的。如果我說要裝在已經在跑別的程式的主機上，先停下來，不要做 B、C 段（會改到系統設定、影響原本的程式）。
+8. 不要用 root 跑這支程式。
+9. 登入時如果看到「New release ... available. Run 'do-release-upgrade'」，不要升級（課程照 Ubuntu 24.04 做）。
+
+我的狀況：
+- 我的電腦：［Windows／Mac］
+- GitHub 上放課程程式碼的私人 repo（7-1 建的那一個）：［帳號/repo 名稱］
+- 這台主機要跑的規則（回測引擎 rules 資料夾裡的檔名，不含 .py）：［課程的均線交叉 5 分 K 填 ma_cross_5min_spy；綜合範例盤中版填 composite_rank_breakout_intraday］
+- 這是不是我自己寫的規則：［課程案例填「不是」，自己寫的填「是」］
+- 這個盤中模擬帳戶的代號（英文小寫、可以有 -，之後當服務和設定檔的名字；一個帳戶一個代號，之後換規則也沿用）：［例如 paper-a］
+（下面的 &lt;代號&gt; 都換成這一格，&lt;規則檔名&gt; 換成規則那一格）
+
+要做的事（照順序）：
+
+A. 開主機
+A1. 我的電腦還沒有 SSH 金鑰的話，先帶我在自己電腦上產生（Windows 在 PowerShell、Mac 在終端機）：
+      ssh-keygen -t ed25519 -f ~/.ssh/mt-intraday -C mt-intraday
+    問密碼可以直接按兩次 Enter。公鑰是 .ssh 資料夾裡的 mt-intraday.pub。
+    如果出現找不到資料夾（No such file or directory），先建 .ssh 資料夾（Windows：mkdir $HOME\.ssh；Mac：mkdir -p ~/.ssh）再跑一次。
+    （Windows 的 PowerShell：這份裡所有在我自己電腦上打的指令，~ 都改成 $HOME，例如 $HOME\.ssh\mt-intraday。）
+A2. 在 Oracle 主控台 Compute → Instances → Create instance 建一台：
+    - Name：填 mt-intraday（登入後的提示字元會顯示這個名字）。
+    - Image：Canonical Ubuntu 24.04（不要選 Minimal、不要選 aarch64）。盤中程式要 Python 3.11 以上，24.04 內建 3.12。
+    - Shape：Virtual machine → Specialty and previous generation → VM.Standard.E2.1.Micro（有 Always Free-eligible 標籤，記憶體 1 GB）。
+    - Networking：Assign a public IPv4 address 要開；安全清單維持預設（TCP 只開 22；另外兩條 ICMP 是 Oracle 預設的，留著不要刪）。
+    - Add SSH keys：上傳 mt-intraday.pub。
+    - 開出來說 Out of capacity：那時沒空位，隔幾小時再按一次 Create。
+    Oracle 的 Ubuntu 映像用的是 iptables，不要開 UFW（會和 Oracle 預設的規則衝突）。登入的使用者名稱是 ubuntu。
+A3. 先跟我講清楚：Oracle 官方寫，連續 7 天 CPU（第 95 百分位）和網路使用率都低於 20%，就算閒置、可能被回收。這支程式整天在跑、但很省資源，照這個標準會被算成閒置。所以一定要設 Healthchecks（E 段那一格）：收到警報時，先到 Oracle 主控台看主機還在不在、是不是被停了，把它啟動；不要用任何方法讓 CPU 一直忙。
+
+B. 登入與基本安全
+B1. 從我的電腦登入：ssh -i ~/.ssh/mt-intraday ubuntu@&lt;主機 IP&gt;
+B2. 關掉密碼登入（只准金鑰）。先查現在的設定：
+      sudo sshd -T | grep -iE '^(passwordauthentication|kbdinteractiveauthentication)'
+    兩行都是 no（Oracle 的 Ubuntu 映像預設就是這樣），B2 就做完了，跳到 C。有一行是 yes 才往下做。
+    先確認我現在是用金鑰登入的：
+      test -s ~/.ssh/authorized_keys &amp;&amp; echo "有金鑰"
+    在另一個視窗用 ssh -i ~/.ssh/mt-intraday -o PreferredAuthentications=publickey ubuntu@&lt;主機 IP&gt; 登得進去，才往下。
+    這個視窗保持開著，改完再另開一個視窗確認還登得進來，才關舊視窗：
+      printf 'PasswordAuthentication no\nKbdInteractiveAuthentication no\n' | sudo tee /etc/ssh/sshd_config.d/00-mt-no-password.conf
+      sudo sshd -t &amp;&amp; sudo systemctl reload ssh
+    萬一新視窗登不進去，在還開著的舊視窗還原：
+      sudo rm /etc/ssh/sshd_config.d/00-mt-no-password.conf &amp;&amp; sudo systemctl reload ssh
+
+C. 基本設定
+C1. 先開 2 GB 的 swap（記憶體不夠時拿硬碟借用的空間；1 GB 的主機一定要開，而且要在更新系統之前開）。已經有 swap（free -h 的 Swap 那列不是 0）就跳過：
+      sudo fallocate -l 2G /swapfile
+      sudo chmod 600 /swapfile
+      sudo mkswap /swapfile
+      sudo swapon /swapfile
+      echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+      echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-swappiness.conf
+      free -h
+C2. 更新系統（中間跳出紫色的「要重啟哪些服務」畫面，直接按 Enter 用預設值）：
+      sudo apt update &amp;&amp; sudo NEEDRESTART_MODE=a apt -y upgrade
+    看到 Could not get lock：剛開機的主機正在自動更新，等 5～10 分鐘再跑一次，不要刪鎖檔。
+    更新完如果有 /var/run/reboot-required 這個檔，就 sudo reboot，等 1 分鐘再登入。
+C3. python3 --version   （要 3.11 以上）
+C4. sudo apt -y install git   （顯示 already the newest 是正常的）
+C5. 時區設成台灣（只影響紀錄顯示的時間，看紀錄時和 Discord 通知的時間對得上；程式判斷開收盤看的是 Alpaca 的市場時鐘，不看主機時區）：
+      sudo timedatectl set-timezone Asia/Taipei
+      timedatectl
+
+D. 讓主機讀得到我的 repo（用唯讀的部署金鑰）
+D1. 在主機上產生一把這個 repo 專用的金鑰（不設密碼，主機要能自己抓）：
+      ssh-keygen -t ed25519 -N "" -f ~/.ssh/mt_course_deploy -C "mt-intraday-host"
+D2. 設一個別名，之後用這把金鑰連 GitHub：
+      printf 'Host github-mt-course\n  HostName github.com\n  User git\n  IdentityFile ~/.ssh/mt_course_deploy\n  IdentitiesOnly yes\n' &gt;&gt; ~/.ssh/config
+      chmod 600 ~/.ssh/config
+      cat ~/.ssh/mt_course_deploy.pub
+D3. 帶我到 GitHub 的 repo 頁面 → Settings → Deploy keys → Add deploy key：Title 填 mt-intraday-host，Key 貼上一步印出來的那一行，不要勾 Allow write access，按 Add key。
+D4. 測試：ssh -T git@github-mt-course
+    第一次會問要不要信任 GitHub：先對照 GitHub 文件「GitHub's SSH key fingerprints」公布的 ED25519 指紋，一樣才打 yes；看到 successfully authenticated 就對了。
+D5. 抓程式碼，建一個捷徑：
+      git clone git@github-mt-course:&lt;帳號&gt;/&lt;repo&gt;.git ~/mt-course
+      ln -s ~/mt-course/執行程式 ~/mt-exec
+      ls ~/mt-exec/intraday.py ~/mt-course/回測引擎/rules/&lt;規則檔名&gt;.py
+    兩個檔都列得出來才往下（repo 裡要同時有「執行程式」和「回測引擎」兩個資料夾）。列不出來，多半是 repo 裡少了盤中程式或規則檔，先回自己電腦補上傳，再到主機 cd ~/mt-course &amp;&amp; git pull。這支程式只用 Python 內建的模組，不用 pip install。
+
+E. 設定檔（金鑰只放這裡）
+E1. mkdir -p ~/mt-host
+    cp ~/mt-exec/host/intraday.env.example ~/mt-host/&lt;代號&gt;.env
+    chmod 600 ~/mt-host/&lt;代號&gt;.env
+E2. nano ~/mt-host/&lt;代號&gt;.env  —— 我自己填，你告訴我每一格去哪裡找：
+    - DRY_RUN 先維持 true（演練：不送單；買進、賣出的交易通知只寫進主機的執行紀錄，不發到 Discord）；DRILL 保持 false
+    - RULE：規則檔名（不含 .py）；OWN_RULE：課程案例填 false，自己寫的規則填 true
+    - ALPACA_API_KEY、ALPACA_SECRET_KEY：盤中專用的 Alpaca 模擬帳戶金鑰（和日線那個帳戶分開；到 Alpaca 後台切到那個模擬帳戶再產生）
+    - DISCORD_WEBHOOK_URL、DISCORD_SYSTEM_WEBHOOK_URL：交易通知、系統通知兩個頻道的 webhook（和日線共用頻道也可以）
+    - HEALTHCHECKS_API_KEY：Healthchecks 專案設定頁 API Access 裡「API key」那一列的那一把（不是 API key (read-only)：程式要用它自己建立檢查）。一定要填：主機掛了、被回收、斷網，只有它會通知我
+    - 其他格保持空白或預設
+    每一格寫成「名稱=值」，同一行後面不能接註解。存檔：Ctrl+O、Enter、Ctrl+X
+E3. ls -l ~/mt-host/&lt;代號&gt;.env   （開頭要是 -rw-------）
+E4. 把這個模擬帳戶的放空關掉、槓桿改成 1 倍（只改帳戶設定，一張單都不送）：
+      python3 ~/mt-exec/intraday.py --env-file ~/mt-host/&lt;代號&gt;.env --setup
+    要看到「放空：已關閉」「槓桿上限：1 倍」，最後一行是「帳戶設定完成」。寫「連不上 Alpaca」、後面括號寫「金鑰錯了」的，回 E2 把金鑰改好再跑一次；沒有這個括號的，多半是網路或 Alpaca 那邊暫時連不上，等幾分鐘再跑一次。
+
+F. 檢查（只讀，一張單都不送）
+      python3 ~/mt-exec/intraday.py --env-file ~/mt-host/&lt;代號&gt;.env --check
+    最後一行是「檢查完成：可以開始跑」才往下；寫「上面的 ⚠ 要先處理」，就照標 ⚠ 的那幾行修好，再檢查一次。
+    中間會寫「Alpaca 模擬帳戶：連得上」「放空：已關閉；槓桿上限：1 倍」和今天幾點開盤、幾點收盤前平倉（美東時間）；週末、假日跑會寫「今天休市」，是正常的。
+    RULE 打錯、規則檔不在 回測引擎/rules 裡，這一步就會說「找不到規則檔」或「規則檔不能用」。
+
+G. 裝成系統服務（開機自動啟動、掛了自動重啟）
+      sed "s#__USER__#$USER#g; s#__HOME__#$HOME#g; s#__NAME__#&lt;代號&gt;#g" ~/mt-exec/host/mt-intraday.service | sudo tee /etc/systemd/system/mt-intraday-&lt;代號&gt;.service &gt; /dev/null
+      sudo systemctl daemon-reload
+      sudo systemctl enable --now mt-intraday-&lt;代號&gt;
+      systemctl status mt-intraday-&lt;代號&gt; --no-pager
+      journalctl -u mt-intraday-&lt;代號&gt; -n 30 --no-pager
+    status 要是 active (running)，紀錄裡要看到這一句才算裝好（剛啟動的幾秒內可能還沒印出來，隔幾秒再看一次 journalctl）：
+      盤中執行程式已啟動：&lt;規則檔名&gt;／演練（不送單）
+    如果是 failed、紀錄裡寫「設定不對」「規則檔不能用」「不能啟動」：照那句話修好設定檔，再 sudo systemctl restart mt-intraday-&lt;代號&gt;。（這幾種錯誤程式會故意不自動重啟，免得一直重試。）
+
+H. 確認它會自己顧好自己（花 10 分鐘做一次；在美東盤後或週末做，不要在盤中做）
+H1. 重啟：sudo systemctl restart mt-intraday-&lt;代號&gt;，再看 journalctl -u mt-intraday-&lt;代號&gt; -n 30 --no-pager，有 Stopped、再 Started 的紀錄，systemctl status 又是 active (running)。
+H2. 被強制結束會自己回來：sudo systemctl kill -s SIGKILL mt-intraday-&lt;代號&gt;，等 40 秒，systemctl status mt-intraday-&lt;代號&gt; --no-pager 又是 active (running)。
+H3. 重開機會自己回來：sudo reboot，等 2 分鐘重新登入，systemctl status mt-intraday-&lt;代號&gt; --no-pager 是 active (running)，free -h 的 Swap 還在。
+H4. 在 Healthchecks 找到規則的檢查，首次啟動時程式會自動建立。名稱是規則檔名（底線 _ 換成 -）加上 -intraday-pulse，例如 ma_cross_5min_spy → ma-cross-5min-spy-intraday-pulse。點進去，看右邊的 Events 是否持續出現 OK。程式休市等待時約每 30 秒確認一次 Alpaca 連線，成功就回報心跳。超過 1 分鐘沒收到回報時會顯示黃色 Late（晚到）。連續 11 分鐘沒收到回報時會顯示紅色 Down（中斷），並透過已連接的通知方式發出警報。
+
+全部做完後，請幫我整理一份「我的主機資料」：主機 IP、登入指令、上面每一段做了什麼、之後常用的指令（看紀錄、重啟、停下來、更新程式）。不要把任何金鑰寫進去。
+</code></pre>
+<p>做完之後：</p>
+<ol>
+<li>照 O3 逐項打勾。</li>
+<li>先用演練跑一個交易日。演練時買進、賣出的交易通知不會發到 Discord，只寫進主機的執行紀錄（主機異常的系統通知照發），所以先在執行紀錄核對記下來的買賣都對了，再照 O4「從演練改成真的送單」把 <code>DRY_RUN</code> 改成 <code>false</code>。</li>
+</ol>
+<h3 id="O3">O3．部署完逐項打勾</h3>
+<p>部署完、之後每次改設定，逐項打勾；每一項都要是「是」。<code>&lt;代號&gt;</code> 換成你建置時給這個模擬帳戶取的代號（例如 paper-a）。下面的指令都在主機上打（先照 O4 開頭那一行登入）。</p>
+<p><strong>一、登入與網路</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>檢查</th>
+<th>怎麼看</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>只能用 SSH 金鑰登入，密碼登入關掉了</td>
+<td>跑下方「指令 1」，兩行都要是 <code>no</code></td>
+<td>雲端主機一開機就會被人掃密碼</td>
+</tr>
+<tr>
+<td>2</td>
+<td>沒有開 SSH 以外任何連入的埠</td>
+<td>Oracle 主控台：主機頁 → 子網路 → 安全清單，TCP 的連入規則只有 22（另外兩條 ICMP 是 Oracle 預設的，留著不要刪）</td>
+<td>這支程式只往外連（Alpaca、Discord、GitHub、Healthchecks），不需要別人連進來</td>
+</tr>
+<tr>
+<td>3</td>
+<td>沒有開 UFW</td>
+<td><code>sudo ufw status</code> 是 <code>inactive</code>，或顯示 <code>command not found</code>（Oracle 的映像本來就沒裝，也算對）</td>
+<td>Oracle 的 Ubuntu 映像用 iptables，開 UFW 會和預設規則衝突</td>
+</tr>
+</tbody>
+</table>
+<p>指令 1：</p>
+<pre><code>sudo sshd -T | grep -iE 'passwordauthentication|kbdinteractiveauthentication'
+</code></pre>
+<p><strong>二、金鑰</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>檢查</th>
+<th>怎麼看</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>設定檔權限是 600</td>
+<td><code>ls -l ~/mt-host/&lt;代號&gt;.env</code> 開頭是 <code>-rw-------</code>；權限太寬，程式會拒絕啟動</td>
+<td>主機上其他帳號讀不到你的金鑰</td>
+</tr>
+<tr>
+<td>5</td>
+<td>金鑰只在主機的設定檔裡</td>
+<td>沒有貼給 AI、沒有放進 GitHub、沒有出現在截圖或影片</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GitHub 部署金鑰是唯讀</td>
+<td>repo → Settings → Deploy keys：主機那一把標著 Read-only，沒有寫 Read/write</td>
+<td>主機萬一被入侵，也改不了你的 repo</td>
+</tr>
+<tr>
+<td>7</td>
+<td>盤中用的是自己另一個模擬帳戶</td>
+<td>第四節 A4 的金鑰位置清單：主機設定檔那一列，是 A5 另外開的模擬帳戶，不是日線 GitHub Secrets 那個帳戶</td>
+<td>兩支程式在同一個帳戶買賣，持股、停損單會互相打架</td>
+</tr>
+</tbody>
+</table>
+<p><strong>三、不會送錯單</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>檢查</th>
+<th>怎麼看</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>剛裝好時是演練</td>
+<td><code>grep '^DRY_RUN=' ~/mt-host/&lt;代號&gt;.env</code> 印出 <code>DRY_RUN=true</code>；<code>--check</code> 寫「演練（不送單）」</td>
+<td>先在執行紀錄核對一個交易日，再改 <code>false</code>（O4）</td>
+</tr>
+<tr>
+<td>9</td>
+<td>只跑模擬帳戶，放空、槓桿關掉了</td>
+<td><code>--check</code> 寫「Alpaca 模擬帳戶：連得上」「放空：已關閉；槓桿上限：1 倍」，最後一行是「檢查完成：可以開始跑」</td>
+<td>金鑰連到的不是模擬帳戶，程式不會啟動；放空或槓桿沒關，程式當天不進場（照 O2 的 E4 跑 <code>--setup</code> 設好）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>一個帳戶只跑一支</td>
+<td><code>ls ~/mt-host/*.env</code> 列出的每一份設定檔，各對應 A4 清單上不同的模擬帳戶</td>
+<td>程式也會擋：同一個帳戶開第二支，會拒絕啟動</td>
+</tr>
+<tr>
+<td>11</td>
+<td>不是用 root 跑</td>
+<td><code>systemctl show mt-intraday-&lt;代號&gt; -p User</code> 不是 <code>User=root</code></td>
+<td>規則檔是可以執行任何指令的 Python，用 root 跑會影響整台主機；用 root 啟動程式也會直接拒絕</td>
+</tr>
+<tr>
+<td>12</td>
+<td>主機是新開、專用的</td>
+<td>這台主機上沒有別的程式</td>
+<td>建置步驟會改系統設定（SSH、swap）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>四、主機自己的健康</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>檢查</th>
+<th>怎麼看</th>
+<th>為什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>Healthchecks 有近期的 OK 回報</td>
+<td>Healthchecks 網頁上有「規則檔名（<code>_</code> 換成 <code>-</code>）＋<code>-intraday-pulse</code>」那一條，點進去看 Events 的 OK 是否持續更新。超過 1 分鐘沒回報會顯示黃色 Late，連續 11 分鐘沒回報才會顯示紅色 Down</td>
+<td>主機掛了、斷網、被 Oracle 回收，<strong>只有它會通知你</strong>，主機那邊不會有任何訊息</td>
+</tr>
+<tr>
+<td>14</td>
+<td>swap 有開</td>
+<td><code>free -h</code> 的 Swap 那一列約 2.0Gi</td>
+<td>1 GB 的小主機記憶體很緊</td>
+</tr>
+<tr>
+<td>15</td>
+<td>開機會自動啟動</td>
+<td><code>systemctl is-enabled mt-intraday-&lt;代號&gt;</code> 是 <code>enabled</code></td>
+<td>主機重開機後，不用你登入程式就會跑</td>
+</tr>
+<tr>
+<td>16</td>
+<td>沒有用任何方法讓 CPU 一直忙</td>
+<td>—</td>
+<td>為了不讓免費主機被回收而讓 CPU 一直忙，等於繞過服務商的規定；靠 Healthchecks 警報、主機被停了自己去主控台啟動才對</td>
+</tr>
+</tbody>
+</table>
+<h3 id="O4">O4．日常操作</h3>
+<p>先登入主機：<code>ssh -i ~/.ssh/mt-intraday ubuntu@&lt;主機 IP&gt;</code>（Windows 的 PowerShell 把 <code>~</code> 改成 <code>$HOME</code>）。<code>&lt;代號&gt;</code> 換成你建置時給這個模擬帳戶取的代號（例如 paper-a）。</p>
+<p><strong>常用指令</strong></p>
+<table>
+<thead>
+<tr>
+<th>想做什麼</th>
+<th>指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看它現在有沒有在跑</td>
+<td><code>systemctl status mt-intraday-&lt;代號&gt; --no-pager</code></td>
+</tr>
+<tr>
+<td>看最近 50 行紀錄</td>
+<td><code>journalctl -u mt-intraday-&lt;代號&gt; -n 50 --no-pager</code></td>
+</tr>
+<tr>
+<td>看今天一整天的紀錄</td>
+<td><code>journalctl -u mt-intraday-&lt;代號&gt; --since today --no-pager</code></td>
+</tr>
+<tr>
+<td>一邊跑一邊看（Ctrl+C 離開，不會停掉程式）</td>
+<td><code>journalctl -u mt-intraday-&lt;代號&gt; -f</code></td>
+</tr>
+<tr>
+<td>重新檢查設定（只讀，不送單）</td>
+<td><code>python3 ~/mt-exec/intraday.py --env-file ~/mt-host/&lt;代號&gt;.env --check</code></td>
+</tr>
+<tr>
+<td>重新關掉放空、槓桿改 1 倍（收到「模擬帳戶的放空或槓桿沒有關」時）</td>
+<td><code>python3 ~/mt-exec/intraday.py --env-file ~/mt-host/&lt;代號&gt;.env --setup</code></td>
+</tr>
+<tr>
+<td>重啟</td>
+<td><code>sudo systemctl restart mt-intraday-&lt;代號&gt;</code></td>
+</tr>
+<tr>
+<td>停下來（不再自動啟動）</td>
+<td><code>sudo systemctl disable --now mt-intraday-&lt;代號&gt;</code></td>
+</tr>
+<tr>
+<td>再開回來</td>
+<td><code>sudo systemctl enable --now mt-intraday-&lt;代號&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>紀錄要貼給別人或 AI 之前，先看一眼：<code>webhooks/</code> 後面只能是 <code>***</code>（程式會遮掉，自己再確認一次）。</p>
+<p>「停下來」停的是程式，主機照樣開著。在 Oracle 主控台把主機停止（Stop）也一樣占免費名額，要騰出名額得終止（Terminate）；終止前先把要留的東西備份下來。</p>
+<p><strong>紀錄裡會看到、不用處理的訊息</strong></p>
+<table>
+<thead>
+<tr>
+<th>紀錄裡寫</th>
+<th>意思</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收盤後算明天的觀察名單失敗（第 1 次）：DataNotReady: 今天的日線還沒到齊…成交量對不上</td>
+<td>美東收盤後 Alpaca 的日線還在補齊，程式 10 分鐘後自己再算，最多 3 次。通常第 2、3 次就算出來；第 3 次還有幾檔沒到齊，就排除那幾檔照算，Discord 收到「收盤後有標的日線到最後都不齊：那幾檔今天不算訊號」。遇到別種錯誤、連試 3 次都失敗，才會收到「明天盤中不進場：收盤後沒算成觀察名單」；持股的停損單照常有效</td>
+</tr>
+<tr>
+<td>[pulse] 回報失敗：…timed out</td>
+<td>跟 Healthchecks 回報心跳的那一次連線逾時，下一次就好。Healthchecks 要超過 11 分鐘沒收到回報才發警報，偶爾一筆不會觸發</td>
+</tr>
+<tr>
+<td>今天盤中不進場：觀察名單不能用（Discord 系統通知）</td>
+<td>只有要觀察名單的規則（例如綜合範例盤中版）才會收到；均線交叉這類不用名單的不會。剛從演練改成送單、或剛換成這類規則，還沒算出第一份名單的那一天收到，是正常的（見下面「從演練改成真的送單」第 5 點）。其他日子收到才要看紀錄</td>
+</tr>
+<tr>
+<td>持倉狀態檔對帳：券商端已經沒有 &lt;股票代號&gt; 的持倉，從狀態檔拿掉</td>
+<td>那一檔的停損單或停利單在 Alpaca 成交了（Discord 會發成交通知），程式在美東開盤前對帳時，把它從自己的紀錄拿掉</td>
+</tr>
+</tbody>
+</table>
+<p><strong>從演練改成真的送單（到模擬帳戶）</strong></p>
+<ol>
+<li>演練跑過至少一個交易日。演練時買進、賣出的交易通知不會發到 Discord，只寫進主機的執行紀錄，前面標【演練中】：用上面「看今天一整天的紀錄」那一行，看記下來的買賣都對。</li>
+<li>設定檔裡有金鑰，不整個打開，只用一行指令改、再印出那一行確認：<pre><code>sed -i 's/^DRY_RUN=.*/DRY_RUN=false/' ~/mt-host/&lt;代號&gt;.env
+grep '^DRY_RUN=' ~/mt-host/&lt;代號&gt;.env
+</code></pre>
+最後只印出一行 <code>DRY_RUN=false</code>。</li>
+<li>跑 <code>--check</code>，送單那一行要寫「會真的送單到模擬帳戶」，最後一行是「檢查完成：可以開始跑」。<code>--check</code> 也會印收盤前平倉的時間；只有均線交叉這種當天進出的規則會在那時候賣光，綜合範例盤中版不會。</li>
+<li>重啟：<code>sudo systemctl restart mt-intraday-&lt;代號&gt;</code>。紀錄裡要看到「盤中執行程式已啟動：&lt;規則檔名&gt;／送單模式（模擬帳戶）」（規則檔名就是設定檔 <code>RULE</code> 填的那一個，例如 <code>ma_cross_5min_spy</code>）。</li>
+<li><strong>要觀察名單的規則（例如綜合範例盤中版），要等送單那邊算出第一份名單，下一個交易日才開始進場</strong>：演練和送單的工作資料夾是分開的，送單那邊一開始沒有名單。程式在交易日美東收盤 30 分鐘後（16:30）算隔天的名單；收盤後、美東午夜前重啟的，一啟動就會把隔天的名單算好。所以想從哪個交易日開始送單，就在<strong>它前一個交易日的美東午夜之前</strong>重啟好（台灣時間是隔天中午 13:00，美國夏令時間是 12:00）。過了這個時間才重啟（例如美東週六才改），下一個交易日沒有名單、不進場（Discord 會收到「今天盤中不進場：觀察名單不能用」），那天收盤後才算出第一份。均線交叉這類不用名單的規則，改完後的第一個交易日就開始判斷。</li>
+<li><code>DRILL</code> 保持 <code>false</code>。打開的話，觀察名單裡的股票一查到價就當成碰到突破價、照名次直接買進，不是一般的進場條件。</li>
+</ol>
+<p><strong>更新程式（repo 有新版本時）</strong></p>
+<p>這一段是課程附件 03 的程式有新版時用。只有自己的盤中規則改了內容（檔名沒變也一樣），照下面「同一台主機換一支規則」的六步做，不要只 <code>git pull</code>、重啟。</p>
+<p>repo 先照第一節 G7 更新好，再到主機上做。在美東盤後做：</p>
+<pre><code>cd ~/mt-course &amp;&amp; git pull
+python3 ~/mt-exec/intraday.py --env-file ~/mt-host/&lt;代號&gt;.env --check
+sudo systemctl restart mt-intraday-&lt;代號&gt;
+</code></pre>
+<p><code>--check</code> 最後一行是「檢查完成：可以開始跑」才重啟。</p>
+<p>主機上跑兩個服務（兩個代號、兩個模擬帳戶）時，它們共用同一份程式：<code>git pull</code> 一次，<strong>兩個代號都要各跑一次 <code>--check</code>、各重啟一次</strong>。只重啟一個，另一個還在跑舊版，哪天重開機才會突然換成新版。</p>
+<p><strong>同一台主機換一支規則（7-6）</strong></p>
+<p>同一個模擬帳戶同一時間只跑一支規則，所以換規則是同一份設定檔、同一個服務，只換 <code>RULE</code>。每個交易日開盤前 5 分鐘，程式會檢查一次帳上：還有舊規則留下的持股或掛單，新的那支就拒絕啟動（服務變 failed、不會自己再開，紀錄寫原因；清空後要自己再啟動一次），所以<strong>要先停、確認帳上是空的，再換</strong>。照 7-6 的六步：</p>
+<ol>
+<li><strong>新規則先在自己的電腦回測過</strong>（第 5 章七項檢查都看過），再照第一節 G7「只換一支規則檔」放進主機抓程式的那個 repo。</li>
+<li><strong>停程式，同時暫停舊規則的心跳檢查</strong>：<code>sudo systemctl stop mt-intraday-&lt;代號&gt;</code>；接著到 Healthchecks 網頁，把舊規則那一條 <code>…-intraday-pulse</code> 按 <strong>Pause</strong>（暫停）。不暫停的話，停掉後大約 11 分鐘沒收到回報，就會開始寄警報信。用上面「停下來」把整支停掉時，也一樣要暫停。</li>
+<li><strong>確認帳上是空的</strong>：到 Alpaca 這個模擬帳戶的 Positions、Orders，確認沒有持股、沒有掛著的單。均線交叉每天收盤前會自己賣光，收盤後停掉，帳上本來就是空的。舊規則會持有好幾天（例如綜合範例盤中版）的話，第 2、3 步要<strong>在正常盤的時間裡</strong>做：先停程式（它還在跑，會把撤掉的停損單補掛回去），再撤掉掛著的停損、停利單，等兩張都顯示 canceled（已取消）再把持股賣掉（還沒取消完就賣，券商會說可賣的股數不夠），最後確認持股是零、Orders 沒有掛著的單。收盤後才送的賣單要等下一個交易日開盤才成交，開盤前 5 分鐘程式檢查時帳上還有持股，新規則就不會啟動。</li>
+<li><strong>抓新規則、只改 <code>RULE</code> 那一行</strong>：設定檔裡有金鑰，不整個打開，用一行指令改、再單獨印出那一行確認：<pre><code>cd ~/mt-course &amp;&amp; git pull
+ls ~/mt-course/回測引擎/rules/&lt;新規則檔名&gt;.py
+sed -i 's/^RULE=.*/RULE=&lt;新規則檔名&gt;/' ~/mt-host/&lt;代號&gt;.env
+grep '^RULE=' ~/mt-host/&lt;代號&gt;.env
+</code></pre>
+換成<strong>自己寫的</strong>盤中規則，同一個設定檔的 <code>OWN_RULE</code> 也要改成 <code>true</code>；從自己的規則換回課程的規則，就改回 <code>false</code>。沒改的話，第 5 步的檢查會說不認得這支規則：<pre><code>sed -i 's/^OWN_RULE=.*/OWN_RULE=true/' ~/mt-host/&lt;代號&gt;.env
+grep -E '^(RULE|OWN_RULE)=' ~/mt-host/&lt;代號&gt;.env
+</code></pre>
+主機上有兩個服務的話，<code>git pull</code> 也換掉了另一個服務的程式，照上面「更新程式」讓它也 <code>--check</code>、重啟。</li>
+<li><strong>檢查過再啟動</strong>：跑 <code>--check</code>，規則那一行是新規則、最後一行「檢查完成：可以開始跑」，再 <code>sudo systemctl start mt-intraday-&lt;代號&gt;</code>；<code>systemctl status</code> 是 active (running)，<code>journalctl -u mt-intraday-&lt;代號&gt; -n 30 --no-pager</code> 有「盤中執行程式已啟動：&lt;新規則檔名&gt;」。<code>--check</code> 不看帳上有沒有持股，看到「可以開始跑」還不算換成功。</li>
+<li><strong>下一個交易日，看三個地方確認真的換好</strong>：只看 #系統通知不夠，沒收到通知不代表程式一定有在跑。
+<ul>
+<li>Discord #系統通知：沒有「盤中執行程式沒有啟動」，也沒有其他異常通知。</li>
+<li>Healthchecks：新規則的名字加 <code>-intraday-pulse</code> 那一條（程式自己建的），Events 一直有 OK。</li>
+<li>主機的執行紀錄：開盤以後跑 <code>journalctl -u mt-intraday-&lt;代號&gt; --since today --no-pager | tail -n 40</code>，今天開盤前後有新規則在做事的紀錄。要觀察名單的規則，開盤前 5 分鐘會印一行「接回今天的進度」（帳上檢查通過才印；還沒算出第一份名單的那一天不會印，見「從演練改成真的送單」第 5 點）。均線交叉這種看分鐘 K 棒的規則不會印這一行，改看當天收盤前平倉之後，交易頻道有沒有收到一則「當日摘要」。</li>
+</ul>
+</li>
+</ol>
+<p>想兩支同時跑：要兩個模擬帳戶、兩個代號（兩份設定檔、兩個服務，金鑰各用各的），而且兩支要跑不同的規則：心跳檢查的名稱照規則檔名取，兩個帳戶跑同一支規則會共用一條，其中一支停掉也不會寄信。講師的主機同時跑過均線交叉和綜合範例盤中版兩支。</p>
+<p><strong>收到 Healthchecks 警報時</strong></p>
+<ol>
+<li>先照第七節開頭「收到主機的 DOWN 信時」那個順序：先看主機回來了沒有，還沒恢復才看帳上、處理持股。</li>
+<li>到 Oracle 主控台 Compute → Instances 看主機狀態。是 <strong>Stopped</strong>（可能是 Oracle 維護，或被判定閒置回收）：點進去按 <strong>Start</strong>，等狀態變成 Running 再登入，看 <code>systemctl status</code> 是不是 active (running)。程式開機會自己啟動，持股、掛著的單都從 Alpaca 讀回來。主機整個不見了，就要照 O2 重建一台。</li>
+<li>狀態是 <strong>Running</strong> 但登不進去：主控台按 <strong>Reboot</strong>。</li>
+<li>主機好好的、服務是 failed：看 <code>journalctl -u mt-intraday-&lt;代號&gt; -n 50 --no-pager</code> 最後幾行寫什麼，照著修。</li>
+<li>主機停著的那段時間，收盤前平倉、收盤後推停損價這些要程式在跑才做得到的事都沒做；而且<strong>當沖規則（均線交叉）的停損單只到當天收盤</strong>。主機回來後先到 Alpaca 看一下持股和 Orders。程式每天美東開盤前會跟 Alpaca 對帳，券商端已經賣掉的，會自己從紀錄拿掉。</li>
+</ol>
+<p>先知道的限制：</p>
+<ul>
+<li>只跑模擬帳戶；盤中用自己另一個模擬帳戶，不和日線共用。</li>
+<li>Oracle 免費主機連續 7 天 CPU、網路都很低，可能被判定閒置而回收：一定要設 Healthchecks（第六節）。主控台看到狀態是 Stopped 就按 Start；整台不見了就要重建。</li>
+<li>免費的即時資料只有 IEX（一部分交易所的成交），K 棒和全市場的會有一點差異。</li>
+</ul>
 <script src="../assets/sidenav.js" data-levels="h2,h3,h4"></script><script src="../assets/copy_command.js"></script></body></html>

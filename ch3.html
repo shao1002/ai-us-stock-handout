@@ -329,6 +329,7 @@ ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
 .prompt-title{font-size:14px;font-weight:700;padding:12px 98px 10px 16px;line-height:1.7;border-bottom:1px solid var(--line)}
 .js .promptbox pre,.promptbox pre{border:0;border-radius:0;padding:14px 16px;margin:0}
 .promptbox mark{background:var(--hl);color:inherit;border-radius:3px;padding:1px 0}
+.promptbox mark[data-n]::before{content:attr(data-n);font-weight:700;color:var(--accent);margin:0 3px 0 2px}
 .prompt-replace,.prompt-source{padding:0 16px;margin:8px 0;font-size:13px;line-height:1.65;color:var(--muted)}
 .prompt-source{font-size:12px;margin-bottom:12px}
 .prompt-replace,.prompt-source,.prompt-title{overflow-wrap:anywhere}
@@ -479,7 +480,7 @@ ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
 | 欄位 | 白話問法 | 要寫到哪裡 |
 |---|---|---|
 | 標的 | 挑什麼？ | 代號清單，或篩選清單的條件＋清單來源與日期。標的是今天回頭挑的（包括只挑一支），要註明「已知它存活到現在，回測結果偏樂觀」 |
-| 週期 | 看多久？ | K 棒週期（日線、1 小時…）、指標計算期間與算法、回測資料起訖日、樣本內／樣本外切點日期（v1 就定，之後不動）、回測用的資料來源與實際執行時算訊號的資料來源（各自寫明涵蓋單一交易所或全市場） |
+| 週期 | 看多久？ | K 棒週期（日線、1 小時…）、指標計算期間與算法（近期高低點、均線這類指標，要寫明含不含當天那一根）、回測資料起訖日、樣本內／樣本外切點日期（v1 就定，之後不動）、回測用的資料來源與實際執行時算訊號的資料來源（各自寫明涵蓋單一交易所或全市場） |
 | 進場 | 什麼時候買？ | 條件公式與判斷時點：K 棒收盤確認（下一根才成交），或盤中碰到價格就成交（寫成交價假設）；多個條件時寫明「全部成立」或「任一成立」。有成交量條件時，當天的量和比較基準、回測和執行，都用同一個涵蓋範圍的資料 |
 | 出場 | 什麼時候賣？ | 停利、訊號反轉、持有天數上限等條件公式；同一根 K 棒同時觸發停損和其他出場條件時，停損優先 |
 | 停損 | 跌了怎麼辦？ | 以價格計算的出場條件（固定百分比，或依波動度例如 ATR 倍數），加上「停損單的管理方式」四件事（見下方） |
@@ -564,7 +565,7 @@ ol.st-list{list-style:none;margin:0;padding:6px 18px 10px}
 - 資料來源（Alpaca 免費方案）：只拿得到 15 分鐘以前的資料。不指定結束時間不會報錯，只會安靜地停在 15 分鐘前，所以日線訊號要在收盤 15 分鐘後才算；明確指定的結束時間落在最近 15 分鐘內會回 403，日線的 `end` 只寫日期也會被當成落在這段時間內而回 403，要寫完整時間戳。即時報價、快照這類端點，免費方案只有單一交易所 IEX。
 - 價格：執行端向券商抓 K 線時，要指定分割調整，例如 Alpaca bars 的 `adjustment` 參數。
 </code></pre><button type="button" class="copy js-only" aria-live="polite">複製</button><p class="prompt-source">課程附件：01_策略規格書模板 → 策略規格書模板.md</p></div></div></li><li class="st" id="ch3-1-steps4-5"><div class="st-row"><span class="st-n num">5</span><button type="button" class="st-head" aria-controls="ch3-1-steps4-5-b"><span class="st-t">一輪一輪回答</span></button><label class="st-done"><input type="checkbox" aria-label="第 5 步做完了"><span>做完</span></label></div><div class="st-body" id="ch3-1-steps4-5-b"><p>AI 一次最多問三題；所有數字由你填，它舉例只會寫 XXX 和 N。AI 用選擇題問的時候，選項剛好符合就選；不符合就選「其他」，自己打。AI 問「什麼時候成交」的時候，影片選的是「碰到就成交」，你的第一支，買進和賣出都請選隔天開盤成交的那一種。
-AI 複述你的答案時，逐項核對；寫錯的地方（例如停損用哪個價格算）先更正，再往下答。它沒有複述的話，請它把目前記下的答案列一次再核對。</p></div></li><li class="st" id="ch3-1-steps4-6"><div class="st-row"><span class="st-n num">6</span><button type="button" class="st-head" aria-controls="ch3-1-steps4-6-b"><span class="st-t">檢查、確認、存檔</span></button><label class="st-done"><input type="checkbox" aria-label="第 6 步做完了"><span>做完</span></label></div><div class="st-body" id="ch3-1-steps4-6-b"><p>用章末打勾清單第 2～6 條檢查。都過了，就複製下面這兩行貼給 AI，把「你的規則名稱」換成自己的。第二行是回測的起訖日和樣本切點，要抓了資料才算得出來，所以先照預設。影片這份被 AI 誤填成進階，所以另外補了「層級改成入門」；你的規則照自己的內容分類，不用照抄。</p>
+AI 複述你的答案時，逐項核對；寫錯的地方（例如停損用哪個價格算）先更正，再往下答。它沒有複述的話，請它把目前記下的答案列一次再核對。</p></div></li><li class="st" id="ch3-1-steps4-6"><div class="st-row"><span class="st-n num">6</span><button type="button" class="st-head" aria-controls="ch3-1-steps4-6-b"><span class="st-t">檢查、確認、存檔</span></button><label class="st-done"><input type="checkbox" aria-label="第 6 步做完了"><span>做完</span></label></div><div class="st-body" id="ch3-1-steps4-6-b"><p>用章末打勾清單第 2～6 條檢查（就是影片簡報上驗收卡那五條）。都過了，就複製下面這兩行貼給 AI，把「你的規則名稱」換成自己的。第二行是回測的起訖日和樣本切點，要抓了資料才算得出來，所以先照預設。影片這份被 AI 誤填成進階，所以另外補了「層級改成入門」；你的規則照自己的內容分類，不用照抄。</p>
 <div class="codebox"><pre class="fold-content"><code>確認。請把這份規格書存成 specs 資料夾裡的「你的規則名稱_v1.md」，格式照模板，狀態寫已凍結、凍結日期寫今天，先不要寫程式。
 另外：回測起訖日和樣本切點先照預設規則，等第一次抓資料時再填上實際日期。</code></pre><button type="button" class="copy js-only">複製</button></div><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 專案資料夾裡多了 <code>specs</code>，裡面有你的 v1。</p><p>網頁版 AI：請它把規格書完整印出來，複製到記事本；在專案資料夾裡按右鍵 →「新增」→「資料夾」建 <code>specs</code>，記事本按「檔案 → 另存新檔」存進 <code>specs</code>，檔名填「你的規則名稱_v1.md」，存檔類型選「所有檔案」、編碼選 UTF-8（Mac 的文字編輯先選「格式 → 製作純文字格式」）。存完如果檔名後面多了 <code>.txt</code>，照 2-2 按右鍵「重新命名」把它刪掉。</p></div></li><li class="st" id="ch3-1-steps4-7"><div class="st-row"><span class="st-n num">7</span><button type="button" class="st-head" aria-controls="ch3-1-steps4-7-b"><span class="st-t">拿案例對照</span></button><label class="st-done"><input type="checkbox" aria-label="第 7 步做完了"><span>做完</span></label></div><div class="st-body" id="ch3-1-steps4-7-b"><p>打開「06_投資規則案例庫」，挑和你的規則最接近的那個案例資料夾，打開裡面的策略規格書，和你的 v1 並排看。做突破、寫成收盤後判斷的，對照「01_策略規格書模板」裡的 <code>填寫範例_突破近期高點.md</code>；寫成隔天盤中碰到就買的，開「06_投資規則案例庫」→「02_突破近期高點」→ <code>策略規格書_突破近期高點_v1.md</code>。影片對照的是這份案例 2 盤中觸價版。</p><p class="st-ok"><span class="st-k"><span aria-hidden="true">✓</span> 做對會看到</span> 找到兩份寫法不一樣的地方，想想是你本來就打算這樣寫，還是回答問題時沒想到。</p><p class="st-warn"><span class="st-k"><span aria-hidden="true">⚠</span> 注意</span> 這份案例不要複製進你的專案資料夾，AI 看到會直接照抄。</p></div></li></ol><p class="st-finish" hidden>7 步都做完了。</p></section>
 <h4>為什麼一句話不夠，怎麼問清楚</h4>
@@ -775,7 +776,7 @@ AI 複述你的答案時，逐項核對；寫錯的地方（例如停損用哪�
 <li class="chk"><label><input type="checkbox"> <span>規格書裡每個數字都是我自己填的，或標了「預設」而且我看過。</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>進場、出場都寫清楚什麼時候判斷、怎麼成交（突破要寫「前 N 天含不含買進那一天」）；第一支寫成收盤後判斷、隔天開盤買。</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>停損用價格算，而且寫明掛在券商端。</span></label></li>
-<li class="chk"><label><input type="checkbox"> <span>「不做什麼」那格有寫。</span></label></li>
+<li class="chk"><label><input type="checkbox"> <span>「不做什麼」那格有寫，而且至少想過兩件事：要不要放空、買了之後要不要加碼。</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>我說「確認」後才讓 AI 存檔，v1 標了「已凍結」和日期；知道改規則要另存 v2。</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>我的篩選器對過帳，也查過符合、不符合、資料不足、門檻剛好相等四種情況。</span></label></li>
 <li class="chk"><label><input type="checkbox"> <span>拿到一份篩選結果，我會先問：清單是哪一天、怎麼挑的？條件是看結果之前寫的嗎？數字是哪一天才看得到的？</span></label></li>
